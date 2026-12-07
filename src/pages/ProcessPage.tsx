@@ -38,22 +38,32 @@ const steps = [
   },
 ]
 
-const capabilityGroups = [
+const capabilityGroups: {
+  title: string
+  items: string[]
+  links?: { label: string; href: string }[]
+}[] = [
   {
     title: 'AI SYSTEMS',
     items: ['Agent fleets and role design', 'Reusable skill libraries', 'Approval and human review layers', 'Runtime configuration'],
   },
   {
     title: 'AUTOMATION',
-    items: ['Scheduled workflows', 'Data and news pipelines', 'Failure triage and monitoring'],
+    items: ['Scheduled workflows (Paused, nothing scheduled today)', 'Data and news pipelines', 'Failure triage and monitoring'],
   },
   {
     title: 'INTEGRATION',
-    items: ['CRM wiring (Twenty, GraphQL)', 'Registry and search data', 'Desktop plugin surfaces'],
+    items: ['CRM wiring (API and GraphQL)', 'Registry and search data', 'Desktop plugin surfaces'],
   },
   {
     title: 'DESIGN',
     items: ['Brand systems', 'Presentations and proposals', 'Websites and campaign creative'],
+    links: [
+      { label: 'Brand Identity', href: '#/projects/brand-identity' },
+      { label: 'Presentation Design', href: '#/projects/presentation-design' },
+      { label: 'Social Media', href: '#/projects/social-media' },
+      { label: 'Websites', href: '#/projects/websites' },
+    ],
   },
 ]
 
@@ -108,6 +118,20 @@ export default function ProcessPage() {
                     </li>
                   ))}
                 </ul>
+                {group.links && (
+                  <ul className="space-y-2 mt-3">
+                    {group.links.map((link) => (
+                      <li key={link.href}>
+                        <a
+                          href={link.href}
+                          className="text-sm text-white/80 underline underline-offset-4 hover:text-white transition-colors"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>

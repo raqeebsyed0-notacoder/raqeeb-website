@@ -1,8 +1,7 @@
-import { useState, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ExternalLink, Layers } from 'lucide-react'
 import PageLayout from './PageLayout'
-import { HTMLEmbedViewer } from './html-embed-viewer'
 import { getAiProjects, getCategoryBySlug, type AiProject } from '../data/portfolio'
 
 /** Poster frames ship beside each video as <video-basename>-poster.jpg. */
@@ -27,16 +26,16 @@ interface AiProjectDetailProps {
 }
 
 export default function AiProjectDetail({ project, categorySlug }: AiProjectDetailProps) {
-  const categoryTitle = getCategoryBySlug(categorySlug)?.title || 'AI & Automation'
+  const categoryTitle = getCategoryBySlug(categorySlug)?.title || 'AI and Automations'
   const allProjects = getAiProjects()
   const idx = allProjects.findIndex((p) => p.slug === project.slug)
   const prev = idx > 0 ? allProjects[idx - 1] : null
   const next = idx !== -1 && idx < allProjects.length - 1 ? allProjects[idx + 1] : null
 
-  const [activeDiagramUrl, setActiveDiagramUrl] = useState<string | null>(null)
-  // Resolve against the current project so prev/next navigation cannot leave a stale viewer open.
-  const activeDiagram = project.links.find((link) => link.url === activeDiagramUrl)
   const primaryDiagram = project.links.find((link) => link.type === 'diagram')
+  const eyebrowParts = project.eyebrow.split(' · ')
+  const eyebrowHead = eyebrowParts.length > 1 ? eyebrowParts.slice(0, -1).join(' · ') : project.eyebrow
+  const eyebrowTail = eyebrowParts.length > 1 ? eyebrowParts[eyebrowParts.length - 1] : null
 
   return (
     <PageLayout>
@@ -55,7 +54,7 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
               {project.status}
             </span>
             <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">
-              {project.eyebrow}
+              {eyebrowHead}{eyebrowTail && <span className="hidden sm:inline"> · {eyebrowTail}</span>}
             </span>
           </div>
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-wide uppercase font-normal leading-[1.1] mb-5">
@@ -101,22 +100,25 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
 
         <Section title="Architecture">
           {project.architecture && (
-            <figure className="rounded-xl overflow-hidden bg-neutral-950 border border-neutral-800">
+            <figure className="mx-auto w-full max-w-6xl rounded-xl overflow-hidden bg-neutral-950 border border-neutral-800">
               <img
                 src={project.architecture}
                 alt={`System architecture diagram for ${project.title}`}
-                className="w-full h-auto block"
+                width={project.architectureWidth}
+                height={project.architectureHeight}
+                className="mx-auto block h-auto w-full object-contain"
               />
               <figcaption className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-t border-neutral-800">
                 <span className="text-sm text-white/50">System architecture diagram</span>
                 {primaryDiagram && (
-                  <button
-                    type="button"
-                    onClick={() => setActiveDiagramUrl(primaryDiagram.url)}
+                  <a
+                    href={primaryDiagram.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs text-white/70 hover:text-white transition-colors"
                   >
-                    Open interactive viewer <Layers className="w-3.5 h-3.5" />
-                  </button>
+                    Open diagram <Layers className="w-3.5 h-3.5" />
+                  </a>
                 )}
               </figcaption>
             </figure>
@@ -154,7 +156,7 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
                       </span>
                       {isDiagram ? (
                         <span className="text-[10px] uppercase tracking-widest text-white/40 group-hover:text-white transition-colors">
-                          Open viewer ↗
+                          Open diagram ↗
                         </span>
                       ) : (
                         <ExternalLink className="w-4 h-4 text-white/40 group-hover:text-white transition-colors" />
@@ -165,16 +167,7 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
                     </h3>
                   </>
                 )
-                return isDiagram ? (
-                  <button
-                    key={link.url}
-                    type="button"
-                    onClick={() => setActiveDiagramUrl(link.url)}
-                    className={cardClass}
-                  >
-                    {content}
-                  </button>
-                ) : (
+                return (
                   <a
                     key={link.url}
                     href={link.url}
@@ -186,31 +179,6 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
                   </a>
                 )
               })}
-            </div>
-          )}
-          {activeDiagram && (
-            <div className="mt-6 rounded-xl border border-neutral-800 bg-neutral-950 p-4 sm:p-6">
-              <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
-                <h3 className="text-sm font-semibold text-white">{activeDiagram.label}</h3>
-                <div className="flex items-center gap-3 shrink-0">
-                  <a
-                    href={activeDiagram.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs text-white/60 hover:text-white transition-colors"
-                  >
-                    New tab <ExternalLink className="w-3 h-3" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setActiveDiagramUrl(null)}
-                    className="px-3 py-1 text-xs text-white/70 hover:text-white border border-white/20 rounded-lg bg-neutral-900 hover:bg-neutral-800 transition"
-                  >
-                    ✕ Close viewer
-                  </button>
-                </div>
-              </div>
-              <HTMLEmbedViewer src={activeDiagram.url} title={activeDiagram.label} />
             </div>
           )}
         </Section>

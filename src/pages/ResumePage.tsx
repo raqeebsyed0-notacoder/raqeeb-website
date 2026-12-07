@@ -1,8 +1,8 @@
 import PageLayout from '../components/PageLayout'
-import { Download, Mail, Phone, MapPin } from 'lucide-react'
+import { Mail, Phone, MapPin } from 'lucide-react'
 
 const summary =
-  'I build working AI systems: agent fleets with defined roles, reusable skill libraries, CRM-connected lead pipelines, operations consoles and human approval layers. Design and sales background: I define the problem in business terms before choosing a tool.'
+  'I build working AI systems: agent fleets with defined roles, reusable skill libraries, lead pipelines whose state lives in the product tables, operations consoles and human approval layers. Design and sales background: I define the problem in business terms before choosing a tool.'
 
 const sections = [
   {
@@ -10,9 +10,12 @@ const sections = [
     items: [
       'Agent Fleet: nine agent seats and an orchestration lane under one governed board',
       'Skills Library: versioned, reusable agent procedures',
-      'LeadJin: KSA lead discovery, verification and CRM pipeline',
+      'LeadJin: KSA lead discovery, verification and pipeline tracking in its own tables',
       'OrIO Operations: rig, well and job-cycle console with reconciliation',
       'Approval Inbox: human review in front of irreversible agent actions',
+      'Paperclip Plugin: connects the agent runtime to the work board (Running)',
+      'Hermes Runtime Integration: runtime configuration with recorded runs (Running)',
+      'Automations: scheduled workflows and pipelines (Paused, nothing scheduled today)',
     ],
   },
   {
@@ -50,12 +53,12 @@ const sections = [
   },
 ]
 
-// Verbatim from public/Raqeeb_Hussain_Resume.pdf (pdftotext), via the audited brief.
+// Experience lines held as page catalogue data from the audited brief.
 const experience = [
-  'Senior Graphic Designer, Euphoria Experiences — Jan 2026 to Present, Dammam, KSA',
-  'Visual Communications & Pre-Sales Specialist, White Graphics Advertising Co. — Nov 2024 to Jan 2026, Dammam, KSA',
-  'Senior Creative & Marketing Specialist, Tawasol Advertising Agency / Mounts & Seas Entertainments — Jan 2023 to Oct 2023, KSA & India',
-  'Marketing Communications Specialist, Learn Bay / Eloappz / D Third Eye Studio — Aug 2020 to Dec 2022, India',
+  'Senior Graphic Designer, Euphoria Experiences, Jan 2026 to Present, Dammam, KSA',
+  'Visual Communications & Pre-Sales Specialist, White Graphics Advertising Co., Nov 2024 to Jan 2026, Dammam, KSA',
+  'Senior Creative & Marketing Specialist, Tawasol Advertising Agency / Mounts & Seas Entertainments, Jan 2023 to Oct 2023, KSA & India',
+  'Marketing Communications Specialist, Learn Bay / Eloappz / D Third Eye Studio, Aug 2020 to Dec 2022, India',
 ]
 
 export default function ResumePage() {
@@ -132,19 +135,6 @@ export default function ResumePage() {
           </p>
         </section>
 
-        <div className="mt-12 pt-8 border-t border-white/10">
-          <a
-            href="Raqeeb_Hussain_Resume.pdf"
-            download
-            className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black text-sm tracking-wide uppercase hover:bg-white/90 transition-colors"
-          >
-            <Download size={16} />
-            Download Full Resume (PDF)
-          </a>
-          <p className="text-xs text-white/50 mt-3">
-            This PDF is the design-era version of the resume.
-          </p>
-        </div>
       </div>
     </PageLayout>
   )

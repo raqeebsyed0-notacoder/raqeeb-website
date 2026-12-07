@@ -49,7 +49,7 @@ export default function ProjectDetailPage() {
           <p className="text-lg text-white/70 mt-4 max-w-2xl">{project.lede}</p>
         </div>
 
-        {/* Live site preview — front page visible, click opens full site */}
+        {/* Linked site preview: front page visible, click opens the linked site */}
         {project.liveUrl && project.liveFront && (
           <div className="mb-12">
             <a
@@ -61,14 +61,14 @@ export default function ProjectDetailPage() {
               <div className="overflow-hidden">
                 <img
                   src={project.liveFront}
-                  alt={`${project.title} live front page. Click to open full site`}
+                  alt={`${project.title} front page. Click to open the linked site`}
                   className="w-full h-auto object-cover object-top aspect-[16/10] group-hover:scale-[1.01] transition-transform duration-500"
                 />
               </div>
               <div className="flex items-center justify-between px-5 py-4">
-                <span className="text-sm text-white/60">Live front page. Click to open the full website</span>
+                <span className="text-sm text-white/60">Front page. Click to open the linked site</span>
                 <span className="flex items-center gap-2 text-sm text-white group-hover:text-red-400 transition-colors">
-                  Visit live site <ExternalLink className="w-4 h-4" />
+                  Visit site <ExternalLink className="w-4 h-4" />
                 </span>
               </div>
             </a>

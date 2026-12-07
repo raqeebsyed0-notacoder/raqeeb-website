@@ -10,11 +10,43 @@ const categoryGridColumns: Record<string, string> = {
   'websites': 'grid-cols-1 sm:grid-cols-2 md:grid-cols-4',
 }
 
+const designSectionCopy: Record<
+  string,
+  { count: string; sentence: string; capabilities: string }
+> = {
+  'brand-identity': {
+    count: '2 projects',
+    sentence:
+      'Brand identity is a system, not a logo file: a mark, a palette, a type scale, and the written rules that keep them consistent once a team starts using them.',
+    capabilities:
+      'Capabilities: logo and wordmark construction, colour palette, type pairing and type scale, layout system, application examples, and a full identity document as the deliverable.',
+  },
+  'presentation-design': {
+    count: '8 projects',
+    sentence:
+      'A presentation carries a decision. The job is to make the argument visible in the order the audience needs it, in slides that survive being read aloud, projected, or left behind as a document.',
+    capabilities:
+      'Capabilities: technical proposal layout systems, event presentation design for projection, brand proposal design, corporate brochure layout, and reading order across long documents.',
+  },
+  'social-media': {
+    count: '11 projects',
+    sentence:
+      'Campaign creative is a constraint problem: one message, one product, one grid, and a brand that must stay recognisable after the fourth asset. Campaigns are kept as sets rather than singles.',
+    capabilities:
+      'Capabilities: campaign set design, one message carried across formats, grid discipline for feed, story and square, and brand consistency across a set.',
+  },
+  'websites': {
+    count: '4 projects',
+    sentence:
+      'Website work here is design and layout direction: structure, hierarchy and the visual system a build team can implement. Where a live site exists, it is linked.',
+    capabilities:
+      'Capabilities: positioning and page structure, information hierarchy, visual system and layout direction, and desktop scale captures for build handover.',
+  },
+}
+
 const designCategories = categories.filter((c) => c.id !== 'ai')
 
 export default function ProjectsPage() {
-
-
   return (
     <PageLayout>
       <div className="max-w-7xl mx-auto">
@@ -29,14 +61,6 @@ export default function ProjectsPage() {
           </p>
         </div>
 
-
-
-
-
-
-
-
-
         <section className="mb-24">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl tracking-wide uppercase font-normal">AI &amp; Automation</h2>
@@ -49,84 +73,63 @@ export default function ProjectsPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {aiProjects.map((p) => (
-              <Link
+              <div
                 key={p.slug}
-                to={`/projects/ai/${p.slug}`}
                 className="group flex flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0a0a0a] transition-all hover:border-white/30 hover:bg-neutral-950"
               >
-                <div className="aspect-video overflow-hidden bg-neutral-900 relative">
-                  <img
-                    src={p.architecture}
-                    alt={`${p.title} architecture diagram`}
-                    className="h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-lg font-semibold text-white group-hover:text-red-400 transition-colors">
-                      {p.title}
-                    </h3>
-                    <span className="text-[10px] uppercase tracking-widest text-white/50 border border-white/10 rounded px-2 py-0.5">
-                      {p.status}
-                    </span>
+                <Link to={`/projects/ai/${p.slug}`} className="flex flex-col flex-1">
+                  <div className="aspect-video overflow-hidden bg-[#090f20]">
+                    <img
+                      src={p.architectureCard}
+                      alt={`${p.title} architecture diagram`}
+                      className="h-full w-full object-contain"
+                      loading="lazy"
+                    />
                   </div>
-                  <p className="mt-1 text-sm text-white/70">{p.role}</p>
-                  <p className="mt-2 text-sm text-white/70 line-clamp-2">
-                    {p.lede}
-                  </p>
-
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    {p.links?.map((link) =>
-                      link.type === 'repo' ? (
-                        <a
-                          key={link.label}
-                          href={link.url}
-                          target="_blank"
-                          rel="noopener"
-                          className="flex items-center gap-1.5 text-xs text-red-400 font-medium"
-                        >
-                          <svg
-                            width="14"
-                            height="14"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                          </svg>
-                          {link.label}
-                        </a>
-                      ) : (
-                        <a
-                          key={link.label}
-                          href={link.url}
-                          className="flex items-center gap-1.5 text-xs text-red-400 font-medium"
-                        >
-                          <svg
-                            width="14"
-                            height="14"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <polygon points="5 3 19 12 5 21 5 3" />
-                          </svg>
-                          {link.label}
-                        </a>
-                      )
-                    )}
-                    {p.demos?.filter((d) => d.url).map((demo) => (
+                  <div className="flex flex-1 flex-col p-5 pb-0">
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-lg font-semibold text-white group-hover:text-red-400 transition-colors">
+                        {p.title}
+                      </h3>
+                      <span className="text-[10px] uppercase tracking-widest text-white/50 border border-white/10 rounded px-2 py-0.5">
+                        {p.status}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-sm text-white/70">{p.role}</p>
+                    <p className="mt-2 text-sm text-white/70 line-clamp-2">
+                      {p.summary}
+                    </p>
+                  </div>
+                </Link>
+                <div className="px-5 pb-5 pt-3 flex flex-wrap items-center gap-2">
+                  {p.links?.map((link) =>
+                    link.type === 'repo' ? (
                       <a
-                        key={demo.label}
-                        href={demo.url}
+                        key={link.label}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener"
+                        className="flex items-center gap-1.5 text-xs text-red-400 font-medium"
+                      >
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                        </svg>
+                        {link.label}
+                      </a>
+                    ) : (
+                      <a
+                        key={link.label}
+                        href={link.url}
                         className="flex items-center gap-1.5 text-xs text-red-400 font-medium"
                       >
                         <svg
@@ -141,24 +144,46 @@ export default function ProjectsPage() {
                         >
                           <polygon points="5 3 19 12 5 21 5 3" />
                         </svg>
-                        {demo.label}
+                        {link.label}
                       </a>
-                    ))}
-                  </div>
+                    )
+                  )}
+                  {p.demos?.filter((d) => d.url).map((demo) => (
+                    <a
+                      key={demo.label}
+                      href={demo.url}
+                      className="flex items-center gap-1.5 text-xs text-red-400 font-medium"
+                    >
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <polygon points="5 3 19 12 5 21 5 3" />
+                      </svg>
+                      {demo.label}
+                    </a>
+                  ))}
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         </section>
 
-        {/* Design projects — grouped by the four design categories */}
+        {/* Design projects: grouped by the four design categories */}
         {designCategories.map((category) => {
           const categoryProjects = projects.filter(
             (p) => p.category === category.id
           )
+          const sectionCopy = designSectionCopy[category.slug]
           return (
             <section key={category.id} className="mb-24">
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center justify-between mb-4">
                 <h2 className="text-2xl tracking-wide uppercase font-normal">
                   {category.title}
                 </h2>
@@ -169,6 +194,19 @@ export default function ProjectsPage() {
                   View All →
                 </Link>
               </div>
+              {sectionCopy ? (
+                <div className="mb-6 max-w-3xl">
+                  <p className="text-xs uppercase tracking-widest text-white/50">
+                    {sectionCopy.count}
+                  </p>
+                  <p className="mt-2 text-base text-white/80">
+                    {sectionCopy.sentence}
+                  </p>
+                  <p className="mt-2 text-sm text-white/60">
+                    {sectionCopy.capabilities}
+                  </p>
+                </div>
+              ) : null}
               <div
                 className={`grid ${categoryGridColumns[category.slug]} gap-4`}
               >
@@ -178,11 +216,26 @@ export default function ProjectsPage() {
                     to={`/projects/${category.slug}/${p.slug}`}
                     className="group flex flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0a0a0a] transition-all hover:border-white/30 hover:bg-neutral-950"
                   >
-                    <div className="aspect-video overflow-hidden bg-neutral-900 relative">
+                    <div
+                      className={
+                        p.slug === 'euphoria-experiences-brand'
+                          ? 'overflow-hidden bg-neutral-900 relative'
+                          : 'aspect-video overflow-hidden bg-neutral-900 relative'
+                      }
+                      style={
+                        p.slug === 'euphoria-experiences-brand'
+                          ? { aspectRatio: '900 / 354' }
+                          : undefined
+                      }
+                    >
                       <img
-                        src={p.thumbnail}
+                        src={p.cardImage}
                         alt={`${p.title} project cover`}
-                        className="h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                        className={
+                          p.slug === 'euphoria-experiences-brand'
+                            ? 'h-full w-full object-contain'
+                            : 'h-full w-full object-cover object-top'
+                        }
                         loading="lazy"
                       />
                     </div>

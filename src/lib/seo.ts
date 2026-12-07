@@ -23,27 +23,27 @@ export interface RouteMeta {
 // Audited page copy: .audit-2026-11-28/report/content_main.json -> pages.* (seo_title / meta).
 const PAGES: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Raqeeb Hussain — AI Implementation Specialist | Agent Systems, Automation & Integration',
+    title: 'Raqeeb Hussain: AI Implementation Specialist | Agent Systems, Automation & Integration',
     description:
       'AI implementation specialist in Dammam, Saudi Arabia. I build agent workflows, automation pipelines and integrations, with a design and business background. Work: LeadJin, OrIO, Agent Fleet, Approval Inbox.',
   },
   '/about': {
-    title: 'About Raqeeb Hussain — AI Implementation Specialist in Dammam',
+    title: 'About Raqeeb Hussain: AI Implementation Specialist in Dammam',
     description:
       'From visual communication and client-facing sales to AI implementation: how Raqeeb Hussain designs and builds agent systems, automation and integrations.',
   },
   '/process': {
-    title: 'How I Work — AI Implementation Process | Raqeeb Hussain',
+    title: 'How I Work: AI Implementation Process | Raqeeb Hussain',
     description:
       'Seven steps from problem to running system: diagnose, define, design, build with AI agents, integrate, verify, operate.',
   },
   '/projects': {
-    title: 'Work — AI Systems and Design Projects | Raqeeb Hussain',
+    title: 'Work: AI Systems and Design Projects | Raqeeb Hussain',
     description:
       'Eight AI systems and twenty-five design projects: agent fleets, CRM lead generation, operations consoles, approval layers, brand identity, presentations and campaigns.',
   },
   '/resume': {
-    title: 'Resume — Raqeeb Hussain, AI Implementation Specialist',
+    title: 'Resume: Raqeeb Hussain, AI Implementation Specialist',
     description:
       'Resume of Raqeeb Hussain: AI implementation, agent systems, automation and integration, on a foundation of brand and communication design. Dammam, Saudi Arabia.',
   },

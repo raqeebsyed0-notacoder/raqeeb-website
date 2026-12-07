@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react'
+import { useState, useRef, useCallback, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import type { ReactNode } from 'react'
 
@@ -23,6 +23,7 @@ interface SqueezeCarouselProps {
   label?: string
   className?: string
   categorySlug?: string
+  onActiveSlideChange?: (index: number) => void
 }
 
 export default function SqueezeCarousel({
@@ -35,6 +36,7 @@ export default function SqueezeCarousel({
   label,
   className = '',
   categorySlug,
+  onActiveSlideChange,
 }: SqueezeCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [isAnimating, setIsAnimating] = useState(false)
@@ -74,12 +76,18 @@ export default function SqueezeCarousel({
   const totalSlats = 12
   const slatGap = gap / 2
 
+  useEffect(() => {
+    onActiveSlideChange?.(activeIndex)
+  }, [activeIndex, onActiveSlideChange])
+
   if (!slides || slides.length === 0) return null
 
   const currentSlide = slides[activeIndex]
+  const isAiStage = categorySlug === 'ai'
+  const stageAspectRatio = isAiStage ? '16 / 9' : currentSlide.aspectRatio
 
   return (
-    <div className={`relative w-full ${className}`} style={currentSlide.aspectRatio ? undefined : { height: `${height + 60}px` }}>
+    <div className={`relative w-full ${className}`} style={stageAspectRatio ? undefined : { height: `${height + 60}px` }}>
       {label && (
         <p className="text-[10px] text-white/40 uppercase tracking-widest mb-4 px-5 sm:px-6 md:px-10 lg:px-14">
           {label}
@@ -90,8 +98,8 @@ export default function SqueezeCarousel({
         ref={containerRef}
         className="relative w-full overflow-hidden"
         style={{
-          height: currentSlide.aspectRatio ? undefined : `${height}px`,
-          aspectRatio: currentSlide.aspectRatio,
+          height: stageAspectRatio ? undefined : `${height}px`,
+          aspectRatio: stageAspectRatio,
           borderRadius: `${radius}px`,
         }}
         role="region"
@@ -115,12 +123,15 @@ export default function SqueezeCarousel({
               className="w-full h-full transition-all duration-700"
               style={{
                 objectFit: currentSlide.objectFit || 'cover',
+                objectPosition: currentSlide.objectFit === 'contain' ? 'center' : undefined,
                 background: currentSlide.objectFit === 'contain' ? '#0a0a0a' : undefined,
-                transform: animating
-                  ? direction === 'right'
-                    ? 'scale(1.05) translateX(2%)'
-                    : 'scale(1.05) translateX(-2%)'
-                  : 'scale(1) translateX(0)',
+                transform: currentSlide.objectFit === 'contain'
+                  ? 'scale(1) translateX(0)'
+                  : animating
+                    ? direction === 'right'
+                      ? 'scale(1.05) translateX(2%)'
+                      : 'scale(1.05) translateX(-2%)'
+                    : 'scale(1) translateX(0)',
                 opacity: animating ? 0.7 : 1,
               }}
             />
@@ -133,12 +144,15 @@ export default function SqueezeCarousel({
               className="w-full h-full transition-all duration-700"
               style={{
                 objectFit: currentSlide.objectFit || 'cover',
+                objectPosition: currentSlide.objectFit === 'contain' ? 'center' : undefined,
                 background: currentSlide.objectFit === 'contain' ? '#0a0a0a' : undefined,
-                transform: animating
-                  ? direction === 'right'
-                    ? 'scale(1.05) translateX(2%)'
-                    : 'scale(1.05) translateX(-2%)'
-                  : 'scale(1) translateX(0)',
+                transform: currentSlide.objectFit === 'contain'
+                  ? 'scale(1) translateX(0)'
+                  : animating
+                    ? direction === 'right'
+                      ? 'scale(1.05) translateX(2%)'
+                      : 'scale(1.05) translateX(-2%)'
+                    : 'scale(1) translateX(0)',
                 opacity: animating ? 0.7 : 1,
               }}
             />

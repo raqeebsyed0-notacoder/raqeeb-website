@@ -12,6 +12,11 @@ export interface Project {
   client: string | null;
   description: string | null;
   thumbnail: string;
+  cardImage: string;
+  slideImage: string;
+  slideSubtitle: string;
+  slideAspectRatio: string;
+  slideObjectFit: 'cover' | 'contain';
   media: string[];
   mediaTypes: string[];
   originalFiles: string[];
@@ -49,6 +54,7 @@ export interface AiProject {
   slug: string;
   eyebrow: string;
   lede: string;
+  summary: string;
   how: string[];
   contribution: string;
   verified: string;
@@ -57,8 +63,11 @@ export interface AiProject {
   role: string;
   stack: string[];
   architecture: string;
+  architectureWidth: number;
+  architectureHeight: number;
+  architectureCard: string;
   screenshots: string[];
-  links: { label: string; url: string; type: 'diagram' | 'portal' | 'external' | 'repo' }[];
+  links: { label: string; url: string; type: 'diagram' | 'portal' | 'external' | 'repo'; width?: number; height?: number }[];
   demos: { label: string; url: string }[];
   seoTitle: string;
   seoDescription: string;

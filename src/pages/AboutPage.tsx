@@ -5,7 +5,7 @@ const narrative = [
   'I started in visual communication: brand systems, presentation design, campaign creative. The work is the same discipline I use now. Take something complicated, find the structure inside it, and make the next decision obvious.',
   'Client-facing work added the second half. Selling design across print, retail and hospitality meant learning what a business is actually trying to move: a deal, a hire, a shipment, a margin. A tool that ignores that is a demo.',
   'In 2025 I started building with AI directly. Not prompting for copy, but running coding agents against real repositories: defining the requirement, writing the instruction, letting the agent build, then reading the failure and fixing it. That loop is the work.',
-  'Today I run a fleet of nine agent seats with their own roles, a library of reusable skills that makes their behaviour repeatable, a lead-generation module wired to a CRM, an operations console for a drilling services company, and an approval layer that puts a human in front of anything irreversible.',
+  'Today I run a fleet of nine agent seats with their own roles, a library of reusable skills that makes their behaviour repeatable, a lead-generation module whose pipeline state lives in its own product tables, an operations console for a drilling services company, and an approval layer that puts a human in front of anything irreversible.',
 ]
 
 const disciplines = [
