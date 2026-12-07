@@ -89,8 +89,8 @@ export const aiProjects: AiProject[] = [
     role: 'Console design & build',
     stack: ['Hermes Desktop', 'FastAPI', 'SQLite', 'Plugin SDK'],
     architecture: 'assets/ai/diagrams/orio/orio-operations.png',
-    architectureWidth: 3400,
-    architectureHeight: 2280,
+    architectureWidth: 3560,
+    architectureHeight: 2325,
     architectureCard: 'assets/ai/diagrams/orio/orio-operations-card.webp',
     screenshots: [],
     links: [
@@ -124,8 +124,8 @@ export const aiProjects: AiProject[] = [
     role: 'Business module build',
     stack: ['React 19', 'Vite', 'Express', 'SQLite'],
     architecture: 'assets/ai/diagrams/products/leadjin-portal.png',
-    architectureWidth: 3456,
-    architectureHeight: 2114,
+    architectureWidth: 3560,
+    architectureHeight: 2138,
     architectureCard: 'assets/ai/diagrams/products/leadjin-portal-card.webp',
     screenshots: [],
     links: [
@@ -155,8 +155,8 @@ export const aiProjects: AiProject[] = [
     role: 'Approval workflow design',
     stack: ['Hermes Desktop', 'Plugin SDK', 'Hermes Agent'],
     architecture: 'assets/ai/diagrams/products/approval-inbox.png',
-    architectureWidth: 3360,
-    architectureHeight: 2480,
+    architectureWidth: 3560,
+    architectureHeight: 2620,
     architectureCard: 'assets/ai/diagrams/products/approval-inbox-card.webp',
     screenshots: [],
     links: [
