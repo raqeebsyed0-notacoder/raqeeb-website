@@ -66,7 +66,7 @@ export default function ProjectsPage() {
             <h2 className="text-2xl tracking-wide uppercase font-normal">AI and Automations</h2>
             <Link
               to="/projects/ai"
-              className="text-xs text-white/50 hover:text-white transition-colors uppercase tracking-widest"
+              className="text-xs text-white/50 hover:text-white transition-colors uppercase tracking-widest whitespace-nowrap py-2"
             >
               View All →
             </Link>
@@ -109,7 +109,7 @@ export default function ProjectsPage() {
                         href={link.url}
                         target="_blank"
                         rel="noopener"
-                        className="flex items-center gap-1.5 text-xs text-red-400 font-medium"
+                        className="inline-flex items-center gap-1.5 py-1.5 text-xs text-white/70"
                       >
                         <svg
                           width="14"
@@ -130,7 +130,7 @@ export default function ProjectsPage() {
                       <a
                         key={link.label}
                         href={link.url}
-                        className="flex items-center gap-1.5 text-xs text-red-400 font-medium"
+                        className="inline-flex items-center gap-1.5 py-1.5 text-xs text-white/70"
                       >
                         <svg
                           width="14"
@@ -152,7 +152,7 @@ export default function ProjectsPage() {
                     <a
                       key={demo.label}
                       href={demo.url}
-                      className="flex items-center gap-1.5 text-xs text-red-400 font-medium"
+                      className="inline-flex items-center gap-1.5 py-1.5 text-xs text-white/70"
                     >
                       <svg
                         width="14"
@@ -189,7 +189,7 @@ export default function ProjectsPage() {
                 </h2>
                 <Link
                   to={`/projects/${category.slug}`}
-                  className="text-xs text-white/50 hover:text-white transition-colors uppercase tracking-widest"
+                  className="text-xs text-white/50 hover:text-white transition-colors uppercase tracking-widest whitespace-nowrap py-2"
                 >
                   View All →
                 </Link>

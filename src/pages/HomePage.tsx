@@ -86,29 +86,31 @@ export default function HomePage() {
             </p>
 
             {/* Hero Headline: stacked phrase lines so the break stays clean at tablet width */}
-            <h1 className="mt-4 text-3xl sm:text-4xl md:text-5xl lg:text-[3.75rem] xl:text-[4.25rem] tracking-wide uppercase font-normal leading-[0.95] [text-wrap:balance]">
+            <h1 aria-label="AI systems and design systems, built from the same discipline" className="mt-4 text-3xl sm:text-4xl md:text-5xl lg:text-[3.75rem] xl:text-[4.25rem] tracking-wide uppercase font-normal leading-[0.95] [text-wrap:balance]">
               <span className="block">AI systems and</span>
               <span className="block">design systems,</span>
               <span className="block">built from the</span>
               <span className="block">same discipline</span>
             </h1>
 
-            <p className="mt-6 text-lg text-white/80 max-w-3xl">
-              {aiProjects.length} AI systems and {projects.length} design
-              projects: agent fleets, reusable skills and approval layers
-              alongside brand identities, presentations, campaign sets and
-              website direction.
-            </p>
+            <div className="mt-3 -mb-3 -mx-3 max-w-[calc(48rem+1.5rem)] rounded-lg bg-black/35 px-3 py-3 backdrop-blur-sm">
+              <p className="text-lg text-white/80 max-w-3xl">
+                {aiProjects.length} AI systems and {projects.length} design
+                projects: agent fleets, reusable skills and approval layers
+                alongside brand identities, presentations, campaign sets and
+                website direction.
+              </p>
 
-            <p className="mt-6 text-sm leading-relaxed text-white/70 max-w-3xl">
-              I came to AI through design and sales, not through a research lab.
-              Visual communication taught me to structure information so a
-              decision becomes obvious. Client work taught me what a business needs
-              before it needs a tool. Now I build that as systems: agents that
-              hold a real role, and skills that make their behaviour repeatable
-              from one session to the next. Automation belongs in the same picture
-              only where the trigger, input and output are known.
-            </p>
+              <p className="mt-6 text-sm leading-relaxed text-white/70 max-w-3xl">
+                I came to AI through design and sales, not through a research lab.
+                Visual communication taught me to structure information so a
+                decision becomes obvious. Client work taught me what a business needs
+                before it needs a tool. Now I build that as systems: agents that
+                hold a real role, and skills that make their behaviour repeatable
+                from one session to the next. Automation belongs in the same picture
+                only where the trigger, input and output are known.
+              </p>
+            </div>
 
             {/* Dual CTAs, one for each half of the practice */}
             <div className="mt-8 flex flex-wrap gap-4">

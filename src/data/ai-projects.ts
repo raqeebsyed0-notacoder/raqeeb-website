@@ -112,7 +112,7 @@ export const aiProjects: AiProject[] = [
     lede: 'Saudi B2B lead generation has a trust problem: lists are cheap, verified contacts are not. LeadJin finds companies, finds the people inside them, verifies both, and refuses to send to anyone it cannot show a source for.',
     summary: 'KSA B2B lead generation that verifies companies and contacts through a staged waterfall before any consent bound sending.',
     how: [
-      'Discovery runs as a waterfall: cache, then places data, then optional registry lookup where a CR is known, then the preserved legacy engines, then the local model. A stage that cannot run says so instead of returning an empty list.',
+      'Discovery waterfall: cache, places data, optional registry by CR, legacy engines, local model. A failed stage says so, not an empty list.',
       'People are found on company pages, social bios and public profiles through indexed search, never through a logged-in scrape.',
       'Every contact is checked before it is used: mail server records first, then a real handshake, with the evidence and timestamp stored.',
       'Sending is constrained by rule: a discovered contact needs recorded consent, the cadence is exactly three emails, and every message carries a real sender identity and an opt-out.',
@@ -170,7 +170,7 @@ export const aiProjects: AiProject[] = [
     id: 'paperclip-plugin',
     title: 'PAPERCLIP PLUGIN',
     slug: 'paperclip-plugin',
-    eyebrow: 'INTEGRATION · AGENT RUNTIME TO WORK BOARD · RUNNING',
+    eyebrow: 'INTEGRATION · RUNTIME TO BOARD · RUNNING',
     lede: 'An agent is only useful if its work is visible somewhere a human already looks. This plugin connects the agent runtime to the company work board so a task is claimed, worked and closed in the same place it was assigned.',
     summary: 'A plugin that connects the agent runtime to the company work board so tasks are claimed, worked and closed where they were assigned.',
     how: [
@@ -199,7 +199,7 @@ export const aiProjects: AiProject[] = [
   },
   {
     id: 'hermes-engine',
-    title: 'HERMES RUNTIME INTEGRATION',
+    title: 'HERMES RUNTIME',
     slug: 'hermes-engine',
     eyebrow: 'AGENT RUNTIME · CONFIGURATION AND EXTENSION · RUNNING',
     lede: 'An agent runtime is the difference between a chat window and a worker: a model, a set of tools, a memory, a schedule, and a place to record what happened. Most of my AI work starts here.',
@@ -225,7 +225,7 @@ export const aiProjects: AiProject[] = [
       { label: 'Interactive Runtime Architecture', url: 'assets/ai/diagrams/platform/fig2-engine-fork.html', type: 'diagram', width: 1350, height: 514 },
     ],
     demos: [],
-    seoTitle: 'Agent Runtime Integration: Models, Tools, Memory | Raqeeb Hussain',
+    seoTitle: 'Hermes Runtime: Models, Tools, Memory | Raqeeb Hussain',
     seoDescription: 'What an agent runtime is and how it is configured: per-agent models and tools, memory separated from authority, plugin-registered capabilities and recorded runs.',
   },
   {

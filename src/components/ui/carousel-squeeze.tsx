@@ -100,6 +100,7 @@ export default function SqueezeCarousel({
         style={{
           height: stageAspectRatio ? undefined : `${height}px`,
           aspectRatio: stageAspectRatio,
+          maxHeight: 'min(52vh, 540px)',
           borderRadius: `${radius}px`,
         }}
         role="region"
@@ -123,7 +124,7 @@ export default function SqueezeCarousel({
               className="w-full h-full transition-all duration-700"
               style={{
                 objectFit: currentSlide.objectFit || 'cover',
-                objectPosition: currentSlide.objectFit === 'contain' ? 'center' : undefined,
+                objectPosition: currentSlide.objectFit === 'contain' ? 'center' : 'top',
                 background: currentSlide.objectFit === 'contain' ? '#0a0a0a' : undefined,
                 transform: currentSlide.objectFit === 'contain'
                   ? 'scale(1) translateX(0)'
@@ -144,7 +145,7 @@ export default function SqueezeCarousel({
               className="w-full h-full transition-all duration-700"
               style={{
                 objectFit: currentSlide.objectFit || 'cover',
-                objectPosition: currentSlide.objectFit === 'contain' ? 'center' : undefined,
+                objectPosition: currentSlide.objectFit === 'contain' ? 'center' : 'top',
                 background: currentSlide.objectFit === 'contain' ? '#0a0a0a' : undefined,
                 transform: currentSlide.objectFit === 'contain'
                   ? 'scale(1) translateX(0)'
@@ -187,31 +188,24 @@ export default function SqueezeCarousel({
           })}
         </div>
 
-        {/* Slide info overlay */}
-        <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 md:p-10 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end">
-          {currentSlide.overlay ? (
-            <div className="flex items-end justify-between">
-              {currentSlide.overlay}
-              <div className="hidden sm:block max-w-[60%] z-10">
-                <p className="text-xs text-white/60 uppercase tracking-widest mb-1">
-                  {currentSlide.subtitle}
-                </p>
-                <h3 className="text-xl sm:text-2xl font-semibold text-white">
-                  {currentSlide.title}
-                </h3>
-              </div>
-            </div>
-          ) : (
-            <>
-              <p className="text-xs text-white/60 uppercase tracking-widest mb-1">
-                {currentSlide.subtitle}
-              </p>
-              <h3 className="text-xl sm:text-2xl font-semibold text-white">
-                {currentSlide.title}
-              </h3>
-            </>
+        {/* Slide title chip: top-left so the active project is named inside the first viewport even when the stage runs past the fold */}
+        <div className="absolute top-3 left-3 z-20 pointer-events-none max-w-[72%] rounded-md bg-black/60 px-3 py-2 backdrop-blur-sm">
+          {currentSlide.subtitle && (
+            <p className="text-[10px] text-white/60 uppercase tracking-widest">
+              {currentSlide.subtitle}
+            </p>
           )}
+          <h3 className="text-sm sm:text-base font-semibold text-white leading-snug">
+            {currentSlide.title}
+          </h3>
         </div>
+
+        {/* Slide info overlay (custom overlay content only) */}
+        {currentSlide.overlay && (
+          <div className="absolute bottom-0 left-0 right-0 z-20 pointer-events-none p-6 sm:p-8 md:p-10 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end">
+            {currentSlide.overlay}
+          </div>
+        )}
       </div>
 
       {/* Controls */}
