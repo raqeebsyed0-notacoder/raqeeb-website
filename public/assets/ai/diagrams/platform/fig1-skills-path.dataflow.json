@@ -2,12 +2,8 @@
   "schema_version": 1,
   "diagram_type": "dataflow",
   "meta": {
-    "title": "Euphoria Skill Packaging \u2192 Discovery \u2192 Auto-load \u2192 Match",
+    "title": "Euphoria Skill Packaging → Discovery → Auto-load → Match",
     "output": "fig1-skills-path.html",
-    "viewBox": [
-      940,
-      780
-    ],
     "animation": "none",
     "quality_profile": "showcase",
     "views": [

@@ -123,7 +123,6 @@ export function Navbar() {
               <li key={link.path}>
                 {active ? (
                   <span
-                    aria-current="page"
                     className="text-2xl tracking-widest underline underline-offset-4 transition-opacity hover:opacity-70"
                   >
                     {link.label}

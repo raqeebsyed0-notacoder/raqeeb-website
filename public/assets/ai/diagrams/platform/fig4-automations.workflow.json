@@ -5,7 +5,7 @@
     "title": "AI & Automation Runbooks on Schedule",
     "locale": "en",
     "subtitle": "Automations card, social bridge, X daily report on schedule",
-    "output": "html",
+    "output": "fig4-automations.html",
     "quality_profile": "showcase",
     "visual_preset": "classic"
   },

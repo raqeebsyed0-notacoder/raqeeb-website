@@ -196,7 +196,7 @@ export default function CategoryPage() {
         )}
 
         {slides.length > 0 && (
-          <div className="lg:-mx-13">
+          <div className="lg:-mx-8 xl:-mx-13">
             <SqueezeCarousel
               slides={slides}
               height={400}

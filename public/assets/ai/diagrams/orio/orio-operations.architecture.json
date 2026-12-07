@@ -36,7 +36,7 @@
     { "from": "agent", "to": "skills", "label": "invokes", "variant": "dashed" },
     { "from": "backend", "to": "email", "label": "deliver", "variant": "dashed", "fromSide": "right", "toSide": "left", "via": [[620, 430], [620, 305]] },
     { "from": "backend", "to": "onedrive", "label": "deliver", "variant": "dashed", "fromSide": "right", "toSide": "left", "via": [[640, 430], [640, 525]], "labelAt": [880, 530] },
-    { "from": "backend", "to": "telegram", "label": "deliver", "variant": "dashed", "fromSide": "right", "toSide": "bottom", "via": [[660, 430], [660, 560], [1040, 560], [1040, 820], [1220, 820]], "labelAt": [1040, 690] }
+    { "from": "backend", "to": "telegram", "label": "deliver", "variant": "dashed", "fromSide": "right", "toSide": "bottom", "via": [[610, 430], [610, 560], [1040, 560], [1040, 820], [1220, 820]], "labelAt": [1040, 690] }
   ],
   "cards": [
     { "dot": "cyan", "title": "In scope", "items": ["OrIO operations console on desktop", "FastAPI backend mounted under the Hermes dashboard", "Per-client SQLite storage", "OrIO agent and its own skills"] },
