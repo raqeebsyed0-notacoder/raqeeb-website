@@ -55,7 +55,7 @@ export const categories: Category[] = [
     lede: 'Website work here is design and layout direction: structure, hierarchy and the visual system a build team can implement. Where a live site exists, it is linked.',
     note: 'GRC is shown as three iterations; the evolution is the point.',
     seoTitle: 'Website Design Work: Agency, Corporate, Hospitality | Raqeeb Hussain',
-    seoDescription: 'Four website projects: Euphoria Experiences, GRC (three iterations), Marsa Atelier and Najd Sands. Design and layout direction.',
+    seoDescription: 'Five website projects: Euphoria Experiences, GRC (three iterations), Marsa Atelier, Najd Sands and Bluefield Glass. Design and layout direction.',
   },
   {
     id: 'ai',
@@ -1051,6 +1051,35 @@ export const projects: Project[] = [
     look: 'Whether the landscape does the persuasion and the interface stays out of its way.',
     seoTitle: 'Najd Sands Website Concept, AlUla | Raqeeb Hussain',
     seoDescription: 'Website concept for Najd Sands, a luxury desert resort in AlUla: landscape-led structure and layout direction.',
+  },
+  {
+    id: 'bluefield-glass',
+    title: 'Bluefield Glass',
+    slug: 'bluefield-glass',
+    category: 'websites',
+    sourceFolder: 'E:\\Portfolio\\Websites',
+    year: 2026,
+    client: 'Bluefield For Trading and Contracting and Services W.L.L',
+    description: 'Live company website for an integrated MEP contractor in Doha: seven pages per language, glass interface over a WebGL hero.',
+    thumbnail: 'assets/websites/live/bluefield.jpg',
+    liveUrl: 'https://bluefield-glass.vercel.app/en/index.html',
+    liveFront: 'assets/websites/live/bluefield.jpg',
+    liveUrls: [
+      { label: 'English', url: 'https://bluefield-glass.vercel.app/en/index.html' },
+      { label: 'Arabic', url: 'https://bluefield-glass.vercel.app/ar/index.html' },
+    ],
+    media: [
+      'assets/websites/live/bluefield.jpg',
+    ],
+    mediaTypes: ['image'],
+    originalFiles: [],
+
+    eyebrow: 'WEBSITE DESIGN · LIVE · 2026',
+    lede: 'A dark glass system for an MEP contractor: the hero is drawn in WebGL, the content stays real text, and the same structure ships in English and Arabic.',
+    facts: 'Live site, 7 pages per language. Accessibility pass Dec 2026: contrast tokens raised to AA, 44px touch targets, visible focus, no-JS fallback.',
+    look: 'The first screen: what a visitor is supposed to conclude in five seconds.',
+    seoTitle: 'Bluefield Glass Website — Integrated MEP, Doha | Raqeeb Hussain',
+    seoDescription: 'Bluefield Glass: a bilingual glass-interface website for Bluefield Trading, Contracting and Services W.L.L., an integrated MEP contractor in Doha.',
   },
 ];
 
