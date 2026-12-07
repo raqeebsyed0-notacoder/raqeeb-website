@@ -50,7 +50,7 @@ export function Navbar() {
   return (
     <>
       <nav className="flex items-center justify-between py-6">
-        <Link to="/" className="text-base font-semibold tracking-wide lg:text-sm xl:text-base">RAQEEB HUSSAIN</Link>
+        <Link to="/" className="text-base font-semibold tracking-wide lg:text-sm xl:text-base py-1">RAQEEB HUSSAIN</Link>
 
         <ul className="hidden gap-2.5 text-[11px] tracking-wide uppercase lg:flex xl:gap-4 xl:text-xs">
           {NAV_LINKS.map((link) => {
@@ -60,14 +60,14 @@ export function Navbar() {
                 {active ? (
                   <span
                     aria-current="page"
-                    className="inline-block underline underline-offset-4 transition-opacity hover:opacity-70"
+                    className="inline-block py-2 underline underline-offset-4 transition-opacity hover:opacity-70"
                   >
                     {link.label}
                   </span>
                 ) : (
                   <Link
                     to={link.path}
-                    className="opacity-70 transition-opacity hover:opacity-100"
+                    className="inline-block py-2 opacity-70 transition-opacity hover:opacity-100"
                   >
                     {link.label}
                   </Link>
@@ -104,7 +104,7 @@ export function Navbar() {
         onKeyDown={(event) => event.key === 'Escape' && closeMenu()}
       >
         <div className="flex items-center justify-between px-6 py-6">
-          <Link to="/" onClick={() => setMenuOpen(false)} className="text-base font-semibold tracking-wide">
+          <Link to="/" onClick={() => setMenuOpen(false)} className="text-base font-semibold tracking-wide py-2">
             RAQEEB HUSSAIN
           </Link>
           <button
@@ -123,14 +123,14 @@ export function Navbar() {
               <li key={link.path}>
                 {active ? (
                   <span
-                    className="text-2xl tracking-widest underline underline-offset-4 transition-opacity hover:opacity-70"
+                    className="inline-block py-1 text-2xl tracking-widest underline underline-offset-4 transition-opacity hover:opacity-70"
                   >
                     {link.label}
                   </span>
                 ) : (
                   <Link
                     to={link.path}
-                    className="text-2xl tracking-widest transition-opacity hover:opacity-70"
+                    className="inline-block py-1 text-2xl tracking-widest transition-opacity hover:opacity-70"
                     style={{ transitionDelay: `${STAGGER_DELAYS[i] || 0}ms` }}
                     onClick={closeMenu}
                   >

@@ -67,6 +67,11 @@ export interface AiProject {
   architectureHeight: number;
   architectureCard: string;
   screenshots: string[];
+  // For diagram links, width and height are the embed frame size: the SVG
+  // viewBox units of the diagram HTML, not the exported PNG pixel size.
+  // The PNG size lives in architectureWidth and architectureHeight above.
+  // HTMLEmbedViewer compensates for the embed stylesheet padding when it
+  // sizes the frame, so these stay plain viewBox units.
   links: { label: string; url: string; type: 'diagram' | 'portal' | 'external' | 'repo'; width?: number; height?: number }[];
   demos: { label: string; url: string }[];
   seoTitle: string;

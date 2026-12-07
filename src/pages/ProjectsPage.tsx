@@ -63,7 +63,7 @@ export default function ProjectsPage() {
 
         <section className="mb-24">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl tracking-wide uppercase font-normal">AI &amp; Automation</h2>
+            <h2 className="text-2xl tracking-wide uppercase font-normal">AI and Automations</h2>
             <Link
               to="/projects/ai"
               className="text-xs text-white/50 hover:text-white transition-colors uppercase tracking-widest"

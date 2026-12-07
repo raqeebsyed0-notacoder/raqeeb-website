@@ -89,7 +89,7 @@ export default function SqueezeCarousel({
   return (
     <div className={`relative w-full ${className}`} style={stageAspectRatio ? undefined : { height: `${height + 60}px` }}>
       {label && (
-        <p className="text-[10px] text-white/40 uppercase tracking-widest mb-4 px-5 sm:px-6 md:px-10 lg:px-14">
+        <p className="text-[10px] text-white/60 uppercase tracking-widest mb-4 px-5 sm:px-6 md:px-10 lg:px-14">
           {label}
         </p>
       )}

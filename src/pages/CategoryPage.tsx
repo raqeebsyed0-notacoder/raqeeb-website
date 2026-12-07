@@ -4,11 +4,13 @@ import PageLayout from '../components/PageLayout'
 import { getAiProjects, getCategory, getProjectsByCategory } from '../data/portfolio'
 import type { SqueezeSlide } from '../components/ui/carousel-squeeze'
 import SqueezeCarousel from '../components/ui/carousel-squeeze'
+import { HTMLEmbedViewer } from '../components/html-embed-viewer'
 
 export default function CategoryPage() {
   const { category } = useParams<{ category: string }>()
   const cat = getCategory(category || '')
   const [activeAiIndex, setActiveAiIndex] = useState(0)
+  const [hubViewerOpen, setHubViewerOpen] = useState(false)
 
   if (!cat) {
     // An unknown category is a mistyped address, not a dead end: send the
@@ -175,7 +177,7 @@ export default function CategoryPage() {
   return (
     <PageLayout>
       <div className="max-w-7xl mx-auto">
-        <Link to="/projects" className="text-sm text-white/50 hover:text-white transition-colors mb-8 inline-block">
+        <Link to="/projects" className="text-sm text-white/50 hover:text-white transition-colors mb-8 inline-flex items-center py-1.5">
           ← All Projects
         </Link>
 
@@ -212,16 +214,37 @@ export default function CategoryPage() {
         )}
 
         {isAi && activePrimaryLink && (
-          <p className="mt-4">
-            <a
-              href={activePrimaryLink.url}
-              target="_blank"
-              rel="noreferrer"
-              className="text-sm text-white/60 hover:text-white transition-colors underline underline-offset-4"
-            >
-              Open diagram full page
-            </a>
-          </p>
+          <div className="mx-auto mt-4 w-full max-w-6xl">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => setHubViewerOpen((open) => !open)}
+                aria-expanded={hubViewerOpen}
+                className="rounded-lg border border-neutral-800 bg-neutral-950 px-4 py-2 text-xs text-white/80 hover:bg-neutral-900 transition-colors"
+              >
+                {hubViewerOpen ? 'Hide interactive viewer' : 'Open interactive viewer'}
+              </button>
+              <a
+                href={activePrimaryLink.url}
+                target="_blank"
+                rel="noreferrer"
+                className="text-sm text-white/60 hover:text-white transition-colors underline underline-offset-4"
+              >
+                Open diagram full page
+              </a>
+            </div>
+            {hubViewerOpen && (
+              <div className="mt-4">
+                <HTMLEmbedViewer
+                  key={activePrimaryLink.url}
+                  src={activePrimaryLink.url}
+                  title={activePrimaryLink.label}
+                  width={activePrimaryLink.width}
+                  height={activePrimaryLink.height}
+                />
+              </div>
+            )}
+          </div>
         )}
 
         {cat.note && (
@@ -232,7 +255,7 @@ export default function CategoryPage() {
           <>
             {aiGroups.map((group) => (
               <section key={group.label} className="mt-12">
-                <h2 className="text-xs uppercase tracking-widest text-white/40 mb-4">{group.label}</h2>
+                <h2 className="text-xs uppercase tracking-widest text-white/60 mb-4">{group.label}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {group.slugs.map((slug) => {
                     const p = aiProjectsList.find((project) => project.slug === slug)
@@ -271,7 +294,7 @@ export default function CategoryPage() {
             ))}
 
             <section className="mt-12">
-              <h2 className="text-xs uppercase tracking-widest text-white/40 mb-4">Capabilities</h2>
+              <h2 className="text-xs uppercase tracking-widest text-white/60 mb-4">Capabilities</h2>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 max-w-3xl">
                 {aiCapabilities.map((capability) => (
                   <li key={capability} className="text-sm text-white/70">{capability}</li>
@@ -280,7 +303,7 @@ export default function CategoryPage() {
             </section>
 
             <section className="mt-12">
-              <h2 className="text-xs uppercase tracking-widest text-white/40 mb-4">How to choose</h2>
+              <h2 className="text-xs uppercase tracking-widest text-white/60 mb-4">How to choose</h2>
               <ul className="grid grid-cols-1 gap-y-3 max-w-3xl">
                 {aiChoosingAid.map((entry) => (
                   <li key={entry.question} className="text-sm text-white/70">
@@ -295,7 +318,7 @@ export default function CategoryPage() {
         {designHub && (
           <>
             <section className="mt-12">
-              <h2 className="text-xs uppercase tracking-widest text-white/40 mb-4">Featured work</h2>
+              <h2 className="text-xs uppercase tracking-widest text-white/60 mb-4">Featured work</h2>
               {designLead && (
                 <p className="text-base text-white/80 max-w-3xl mb-6">{designLead.lede}</p>
               )}
@@ -338,7 +361,7 @@ export default function CategoryPage() {
             </section>
 
             <section className="mt-12">
-              <h2 className="text-xs uppercase tracking-widest text-white/40 mb-4">Capabilities</h2>
+              <h2 className="text-xs uppercase tracking-widest text-white/60 mb-4">Capabilities</h2>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 max-w-3xl">
                 {designHub.capabilities.map((capability) => (
                   <li key={capability} className="text-sm text-white/70">{capability}</li>
@@ -347,12 +370,12 @@ export default function CategoryPage() {
             </section>
 
             <section className="mt-12">
-              <h2 className="text-xs uppercase tracking-widest text-white/40 mb-4">Process</h2>
+              <h2 className="text-xs uppercase tracking-widest text-white/60 mb-4">Process</h2>
               <p className="text-sm text-white/70 max-w-3xl">{designHub.process}</p>
             </section>
 
             <section className="mt-12">
-              <h2 className="text-xs uppercase tracking-widest text-white/40 mb-4">Start a project</h2>
+              <h2 className="text-xs uppercase tracking-widest text-white/60 mb-4">Start a project</h2>
               <p className="text-sm text-white/70 max-w-3xl mb-6">{designHub.cta}</p>
               <a
                 href="mailto:raqeebsyed0@gmail.com"

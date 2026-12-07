@@ -76,14 +76,14 @@ export default function ResumePage() {
         </div>
 
         <div className="flex flex-wrap gap-6 text-xs text-white/50 mb-12 pb-8 border-b border-white/10">
-          <span className="flex items-center gap-1.5">
+          <a href="mailto:raqeebsyed0@gmail.com" className="flex items-center gap-1.5">
             <Mail size={12} />
             raqeebsyed0@gmail.com
-          </span>
-          <span className="flex items-center gap-1.5">
+          </a>
+          <a href="tel:+966583081453" className="flex items-center gap-1.5">
             <Phone size={12} />
             +966 58 308 1453
-          </span>
+          </a>
           <span className="flex items-center gap-1.5">
             <MapPin size={12} />
             Dammam, Saudi Arabia

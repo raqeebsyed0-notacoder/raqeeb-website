@@ -30,8 +30,8 @@ export const aiProjects: AiProject[] = [
     architectureCard: 'assets/ai/diagrams/fleet/fleet-topology-card.webp',
     screenshots: [],
     links: [
-      { label: 'Interactive Fleet Topology', url: 'assets/ai/diagrams/fleet/fleet-topology.html', type: 'diagram', width: 3460, height: 1956 },
-      { label: 'Fleet Request Journey Sequence', url: 'assets/ai/diagrams/fleet/fleet-request-chain.html', type: 'diagram', width: 3200, height: 2042 },
+      { label: 'Interactive Fleet Topology', url: 'assets/ai/diagrams/fleet/fleet-topology.html', type: 'diagram', width: 1040, height: 588 },
+      { label: 'Fleet Request Journey Sequence', url: 'assets/ai/diagrams/fleet/fleet-request-chain.html', type: 'diagram', width: 1050, height: 670 },
     ],
     demos: [],
     seoTitle: 'Agent Fleet: Coordinating Nine AI Agents as One System | Raqeeb Hussain',
@@ -62,7 +62,7 @@ export const aiProjects: AiProject[] = [
     architectureCard: 'assets/ai/diagrams/platform/fig1-skills-path-card.webp',
     screenshots: [],
     links: [
-      { label: 'Interactive Skills Path Dataflow', url: 'assets/ai/diagrams/platform/fig1-skills-path.html', type: 'diagram', width: 3520, height: 2976 },
+      { label: 'Interactive Skills Path Dataflow', url: 'assets/ai/diagrams/platform/fig1-skills-path.html', type: 'diagram', width: 853, height: 720 },
     ],
     demos: [],
     seoTitle: 'Skills Library: Reusable Agent Procedures | Raqeeb Hussain',
@@ -94,8 +94,8 @@ export const aiProjects: AiProject[] = [
     architectureCard: 'assets/ai/diagrams/orio/orio-operations-card.webp',
     screenshots: [],
     links: [
-      { label: 'Interactive Operations Architecture', url: 'assets/ai/diagrams/orio/orio-operations.html', type: 'diagram', width: 3400, height: 2280 },
-      { label: 'Market Intelligence Dataflow', url: 'assets/ai/diagrams/orio/orio-market-intel.html', type: 'diagram', width: 3200, height: 2800 },
+      { label: 'Interactive Operations Architecture', url: 'assets/ai/diagrams/orio/orio-operations.html', type: 'diagram', width: 1360, height: 888 },
+      { label: 'Market Intelligence Dataflow', url: 'assets/ai/diagrams/orio/orio-market-intel.html', type: 'diagram', width: 853, height: 720 },
     ],
     demos: [
       { label: 'Operations Pilot Walkthrough', url: 'assets/ai/videos/orio-operations-pilot-demo.mp4' },
@@ -129,7 +129,7 @@ export const aiProjects: AiProject[] = [
     architectureCard: 'assets/ai/diagrams/products/leadjin-portal-card.webp',
     screenshots: [],
     links: [
-      { label: 'Interactive LeadJin Architecture', url: 'assets/ai/diagrams/products/leadjin-portal.html', type: 'diagram', width: 3456, height: 2114 },
+      { label: 'Interactive LeadJin Architecture', url: 'assets/ai/diagrams/products/leadjin-portal.html', type: 'diagram', width: 1040, height: 624 },
     ],
     demos: [],
     seoTitle: 'LeadJin: Verified KSA Lead Generation | Raqeeb Hussain',
@@ -160,7 +160,7 @@ export const aiProjects: AiProject[] = [
     architectureCard: 'assets/ai/diagrams/products/approval-inbox-card.webp',
     screenshots: [],
     links: [
-      { label: 'Interactive Architecture Diagram', url: 'assets/ai/diagrams/products/approval-inbox.html', type: 'diagram', width: 3360, height: 2480 },
+      { label: 'Interactive Architecture Diagram', url: 'assets/ai/diagrams/products/approval-inbox.html', type: 'diagram', width: 840, height: 618 },
     ],
     demos: [],
     seoTitle: 'Approval Inbox: Human Review for AI Agent Actions | Raqeeb Hussain',
@@ -191,7 +191,7 @@ export const aiProjects: AiProject[] = [
     architectureCard: 'assets/ai/diagrams/platform/fig3-paperclip-card.webp',
     screenshots: [],
     links: [
-      { label: 'Interactive Plugin Architecture', url: 'assets/ai/diagrams/platform/fig3-paperclip.html', type: 'diagram', width: 3560, height: 1480 },
+      { label: 'Interactive Plugin Architecture', url: 'assets/ai/diagrams/platform/fig3-paperclip.html', type: 'diagram', width: 890, height: 354 },
     ],
     demos: [],
     seoTitle: 'Paperclip Plugin: Wiring AI Agents Into a Work Board | Raqeeb Hussain',
@@ -222,7 +222,7 @@ export const aiProjects: AiProject[] = [
     architectureCard: 'assets/ai/diagrams/platform/fig2-engine-fork-card.webp',
     screenshots: [],
     links: [
-      { label: 'Interactive Runtime Architecture', url: 'assets/ai/diagrams/platform/fig2-engine-fork.html', type: 'diagram', width: 3360, height: 1320 },
+      { label: 'Interactive Runtime Architecture', url: 'assets/ai/diagrams/platform/fig2-engine-fork.html', type: 'diagram', width: 1350, height: 514 },
     ],
     demos: [],
     seoTitle: 'Agent Runtime Integration: Models, Tools, Memory | Raqeeb Hussain',
@@ -253,7 +253,7 @@ export const aiProjects: AiProject[] = [
     architectureCard: 'assets/ai/diagrams/platform/fig4-automations-card.webp',
     screenshots: [],
     links: [
-      { label: 'Interactive Automation Workflow', url: 'assets/ai/diagrams/platform/fig4-automations.html', type: 'diagram', width: 3520, height: 2306 },
+      { label: 'Interactive Automation Workflow', url: 'assets/ai/diagrams/platform/fig4-automations.html', type: 'diagram', width: 806, height: 528 },
     ],
     demos: [],
     seoTitle: 'Automation Workflows: Trigger, Input, Output | Raqeeb Hussain',

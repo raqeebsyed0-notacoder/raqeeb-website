@@ -12,7 +12,7 @@ export default function ProjectDetailPage() {
     const aiProject = getAiProject(slug || '')
     // Unknown slug under AI: send the visitor to the AI index, not a dead end.
     if (!aiProject) return <Navigate to="/projects/ai" replace />
-    return <AiProjectDetail project={aiProject} categorySlug={category} />
+    return <AiProjectDetail key={aiProject.slug} project={aiProject} categorySlug={category} />
   }
 
   const project = getProject(category || '', slug || '')
@@ -31,7 +31,7 @@ export default function ProjectDetailPage() {
   return (
     <PageLayout>
       <div className="max-w-7xl mx-auto">
-        <Link to={`/projects/${categorySlug}`} className="text-sm text-white/50 hover:text-white transition-colors mb-8 inline-block">
+        <Link to={`/projects/${categorySlug}`} className="text-sm text-white/50 hover:text-white transition-colors mb-8 inline-flex items-center py-1.5">
           ← Back to {categoryTitle}
         </Link>
 

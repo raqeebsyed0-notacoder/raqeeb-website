@@ -82,7 +82,7 @@ export default function AboutPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {disciplines.map((d) => (
                   <div key={d.n} className="border border-white/10 p-5">
-                    <p className="font-pixel text-xs text-white/40 mb-2">{d.n}</p>
+                    <p className="font-pixel text-xs text-white/60 mb-2">{d.n}</p>
                     <h3 className="text-sm tracking-wide uppercase font-normal mb-2">
                       {d.title}
                     </h3>
@@ -99,7 +99,7 @@ export default function AboutPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {principles.map((p) => (
                   <div key={p.n} className="border-l border-white/10 pl-5 py-2">
-                    <p className="font-pixel text-xs text-white/40 mb-2">{p.n}</p>
+                    <p className="font-pixel text-xs text-white/60 mb-2">{p.n}</p>
                     <h3 className="text-sm tracking-wide uppercase font-normal mb-2">
                       {p.title}
                     </h3>

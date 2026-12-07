@@ -1,7 +1,8 @@
-import { type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ExternalLink, Layers } from 'lucide-react'
 import PageLayout from './PageLayout'
+import { HTMLEmbedViewer } from './html-embed-viewer'
 import { getAiProjects, getCategoryBySlug, type AiProject } from '../data/portfolio'
 
 /** Poster frames ship beside each video as <video-basename>-poster.jpg. */
@@ -12,7 +13,7 @@ function demoPoster(videoUrl: string): string {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mb-12">
-      <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-white/40 border-b border-neutral-800 pb-3 mb-5">
+      <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-white/60 border-b border-neutral-800 pb-3 mb-5">
         {title}
       </h2>
       {children}
@@ -33,6 +34,15 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
   const next = idx !== -1 && idx < allProjects.length - 1 ? allProjects[idx + 1] : null
 
   const primaryDiagram = project.links.find((link) => link.type === 'diagram')
+  const [activeDiagram, setActiveDiagram] = useState(primaryDiagram ?? null)
+  const [viewerOpen, setViewerOpen] = useState(false)
+  const openDiagram = (link: NonNullable<typeof primaryDiagram>) => {
+    setActiveDiagram(link)
+    setViewerOpen(true)
+    requestAnimationFrame(() => {
+      document.getElementById('interactive-viewer')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
   const eyebrowParts = project.eyebrow.split(' · ')
   const eyebrowHead = eyebrowParts.length > 1 ? eyebrowParts.slice(0, -1).join(' · ') : project.eyebrow
   const eyebrowTail = eyebrowParts.length > 1 ? eyebrowParts[eyebrowParts.length - 1] : null
@@ -42,7 +52,7 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
       <div className="max-w-7xl mx-auto pb-16">
         <Link
           to={`/projects/${categorySlug}`}
-          className="text-sm text-white/50 hover:text-white transition-colors mb-8 inline-block"
+          className="text-sm text-white/50 hover:text-white transition-colors mb-8 inline-flex items-center py-1.5"
         >
           ← Back to {categoryTitle}
         </Link>
@@ -53,7 +63,7 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
               <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
               {project.status}
             </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">
               {eyebrowHead}{eyebrowTail && <span className="hidden sm:inline"> · {eyebrowTail}</span>}
             </span>
           </div>
@@ -61,7 +71,7 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
             {project.title}
           </h1>
           <p className="text-lg sm:text-xl text-white/70 max-w-3xl leading-relaxed">{project.lede}</p>
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/40 mt-5">{project.role}</p>
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/60 mt-5">{project.role}</p>
         </header>
 
         <Section title="How it works">
@@ -85,7 +95,7 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
 
         <Section title="Verified at audit">
           <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-5 sm:p-6">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
               What was checked at audit time
             </span>
             <p className="mt-3 text-base text-white/75 leading-relaxed">{project.verified}</p>
@@ -123,6 +133,38 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
               </figcaption>
             </figure>
           )}
+          {activeDiagram && (
+            <div id="interactive-viewer" className="mx-auto mt-4 w-full max-w-6xl scroll-mt-24">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={() => setViewerOpen((open) => !open)}
+                  aria-expanded={viewerOpen}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-800 bg-neutral-950 px-4 py-2 text-xs text-white/80 hover:bg-neutral-900 transition-colors"
+                >
+                  <Layers className="h-3.5 w-3.5 text-red-400" />
+                  {viewerOpen ? 'Hide interactive viewer' : 'Open interactive viewer'}
+                </button>
+                <a
+                  href={activeDiagram.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs text-white/60 hover:text-white transition-colors"
+                >
+                  Open full page <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+              {viewerOpen && (
+                <HTMLEmbedViewer
+                  key={activeDiagram.url}
+                  src={activeDiagram.url}
+                  title={activeDiagram.label}
+                  width={activeDiagram.width}
+                  height={activeDiagram.height}
+                />
+              )}
+            </div>
+          )}
           {project.screenshots.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
               {project.screenshots.map((src, i) => (
@@ -132,7 +174,7 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
                     alt={`${project.title} screenshot ${i + 1}`}
                     className="w-full h-auto block"
                   />
-                  <figcaption className="px-4 py-2 border-t border-neutral-800 font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+                  <figcaption className="px-4 py-2 border-t border-neutral-800 font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
                     Screenshot {i + 1}
                   </figcaption>
                 </figure>
@@ -155,7 +197,7 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
                         {link.type}
                       </span>
                       {isDiagram ? (
-                        <span className="text-[10px] uppercase tracking-widest text-white/40 group-hover:text-white transition-colors">
+                        <span className="text-[10px] uppercase tracking-widest text-white/60 group-hover:text-white transition-colors">
                           Open diagram ↗
                         </span>
                       ) : (
@@ -167,7 +209,17 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
                     </h3>
                   </>
                 )
-                return (
+                return isDiagram ? (
+                  <button
+                    key={link.url}
+                    type="button"
+                    onClick={() => openDiagram(link)}
+                    aria-current={activeDiagram?.url === link.url && viewerOpen ? 'true' : undefined}
+                    className={cardClass}
+                  >
+                    {content}
+                  </button>
+                ) : (
                   <a
                     key={link.url}
                     href={link.url}
