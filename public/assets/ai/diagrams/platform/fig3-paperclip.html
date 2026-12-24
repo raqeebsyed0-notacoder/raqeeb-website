@@ -13227,7 +13227,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         var previous = state.scale;
         next = Math.max(minimumZoom, Math.min(maximumZoom, Math.round(next * 4) / 4));
         if (next === previous) return;
-        var longDiagram = svg.clientHeight > window.innerHeight && Math.min(previous, next) < 1;
+        var longDiagram = ordinaryPage() && svg.clientHeight > window.innerHeight && Math.min(previous, next) < 1;
         var before = longDiagram ? svg.getBoundingClientRect() : null;
         var anchorY = before ? Math.max(0, Math.min(window.innerHeight, before.bottom) + Math.max(0, before.top)) / 2 : 0;
         if (before && (before.bottom <= 0 || before.top >= window.innerHeight)) anchorY = window.innerHeight / 2;

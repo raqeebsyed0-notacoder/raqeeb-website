@@ -11,11 +11,39 @@ import { useEffect, useRef, useState } from 'react'
 const EMBED_PADDING = 16
 const FRAME_BORDER = 2
 
+// Embed mode is a presentation frame: it hides the zoom dock and locks the
+// document body, so there is no dock to drive and nowhere to scroll. That is
+// right for the inline proof card, but fullscreen needs the ordinary page:
+// the dock and the page scroll are what let a long diagram be panned and
+// zoomed. Build the two URLs separately instead of reusing one.
+const withEmbed = (url) =>
+  url.includes('embed=1') ? url : url.includes('?') ? `${url}&embed=1` : `${url}?embed=1`
+
+const withoutEmbed = (url) => {
+  const [base, query] = url.split('?')
+  if (!query) return base
+  const params = query.split('&').filter((param) => param !== 'embed=1')
+  return params.length > 0 ? `${base}?${params.join('&')}` : base
+}
+
+// Fullscreen uses the diagram's presentation stage: it keeps the zoom dock,
+// fills the viewport instead of the site's 960px reading column, and fits the
+// diagram inside the frame so it is never clipped at short heights. Plain
+// mode (no query) measures 826px wide on a 1440 screen and runs the bottom
+// of the diagram 29px below a 1280x800 frame.
+const withParam = (url, key, value) => {
+  const [base, query] = url.split('?')
+  const params = (query ? query.split('&') : []).filter((param) => param && !param.startsWith(`${key}=`))
+  params.push(`${key}=${value}`)
+  return `${base}?${params.join('&')}`
+}
+
 export function HTMLEmbedViewer({ src, title, width, height }: { src: string; title: string; width?: number; height?: number }) {
   const [isFullscreen, setIsFullscreen] = useState(false)
   const frameRef = useRef<HTMLDivElement>(null)
   const [frameHeight, setFrameHeight] = useState<number | null>(null)
-  const embedSrc = src.includes('embed=1') ? src : src.includes('?') ? `${src}&embed=1` : `${src}?embed=1`
+  const embedSrc = withEmbed(src)
+  const fullscreenSrc = withParam(withoutEmbed(src), 'present', '1')
   const fallbackAspect = width && height ? `${width} / ${height}` : undefined
 
   useEffect(() => {
@@ -48,7 +76,7 @@ export function HTMLEmbedViewer({ src, title, width, height }: { src: string; ti
           </button>
         </div>
         <iframe
-          src={embedSrc}
+          src={fullscreenSrc}
           title={title}
           className="w-full h-[calc(100%-49px)] border-0"
         />
