@@ -87,9 +87,6 @@ export default function ProcessPage() {
           {steps.map((step) => (
             <div key={step.n} className="border-t border-white/10 pt-8">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-                <div className="md:col-span-1">
-                  <span className="font-pixel text-sm text-white/50">{step.n}</span>
-                </div>
                 <div className="md:col-span-3">
                   <h2 className="text-xl tracking-wide uppercase font-normal">{step.n} {step.title}</h2>
                 </div>

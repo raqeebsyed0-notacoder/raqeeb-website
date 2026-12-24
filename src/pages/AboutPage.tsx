@@ -27,7 +27,7 @@ export default function AboutPage() {
   return (
     <PageLayout>
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-8">
               <div className="w-56 sm:w-64 aspect-[3/4] rounded-xl overflow-hidden mb-6 border border-white/10">

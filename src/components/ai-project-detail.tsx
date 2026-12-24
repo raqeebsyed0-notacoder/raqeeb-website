@@ -21,6 +21,13 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
+const statusStyles: Record<AiProject['status'], { pill: string; dot: string }> = {
+  Running: { pill: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400', dot: 'bg-emerald-400' },
+  Pilot: { pill: 'border-amber-500/40 bg-amber-500/10 text-amber-400', dot: 'bg-amber-400' },
+  Paused: { pill: 'border-neutral-500/40 bg-neutral-500/10 text-neutral-300', dot: 'bg-neutral-300' },
+  Archived: { pill: 'border-neutral-500/40 bg-neutral-500/10 text-neutral-300', dot: 'bg-neutral-300' },
+}
+
 interface AiProjectDetailProps {
   project: AiProject
   categorySlug: string
@@ -45,26 +52,25 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
   }
   const eyebrowParts = project.eyebrow.split(' · ')
   const eyebrowHead = eyebrowParts.length > 1 ? eyebrowParts.slice(0, -1).join(' · ') : project.eyebrow
-  const eyebrowTail = eyebrowParts.length > 1 ? eyebrowParts[eyebrowParts.length - 1] : null
 
   return (
     <PageLayout>
       <div className="max-w-7xl mx-auto pb-16">
         <Link
           to={`/projects/${categorySlug}`}
-          className="text-sm text-white/50 hover:text-white transition-colors mb-8 inline-flex items-center py-1.5"
+          className="text-sm text-white/70 hover:text-white transition-colors mb-8 inline-flex items-center py-1.5"
         >
           ← Back to {categoryTitle}
         </Link>
 
         <header className="mb-12">
           <div className="flex flex-wrap items-center gap-3 mb-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-red-500/40 bg-red-500/10 px-3 py-1 text-xs font-mono uppercase tracking-wide text-red-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
+            <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-mono uppercase tracking-wide ${statusStyles[project.status].pill}`}>
+              <span className={`h-1.5 w-1.5 rounded-full ${statusStyles[project.status].dot}`} />
               {project.status}
             </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">
-              {eyebrowHead}{eyebrowTail && <span className="hidden sm:inline"> · {eyebrowTail}</span>}
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">
+              {eyebrowHead}
             </span>
           </div>
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-wide uppercase font-normal leading-[1.1] mb-5">
@@ -73,40 +79,6 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
           <p className="text-lg sm:text-xl text-white/70 max-w-3xl leading-relaxed">{project.lede}</p>
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/60 mt-5">{project.role}</p>
         </header>
-
-        <Section title="How it works">
-          <ul className="space-y-3">
-            {project.how.map((item, i) => (
-              <li key={i} className="flex gap-4 rounded-xl border border-neutral-800 bg-neutral-950 p-4 sm:p-5">
-                <span className="font-mono text-xs text-red-400 shrink-0 pt-1">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="text-sm sm:text-base text-white/75 leading-relaxed">{item}</span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section title="My contribution">
-          <p className="rounded-xl border border-neutral-800 bg-neutral-950 p-5 sm:p-6 text-base text-white/75 leading-relaxed">
-            {project.contribution}
-          </p>
-        </Section>
-
-        <Section title="Verified at audit">
-          <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-5 sm:p-6">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
-              What was checked at audit time
-            </span>
-            <p className="mt-3 text-base text-white/75 leading-relaxed">{project.verified}</p>
-          </div>
-        </Section>
-
-        <Section title="Limits">
-          <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-5 sm:p-6">
-            <p className="text-base text-white/75 leading-relaxed">{project.limits}</p>
-          </div>
-        </Section>
 
         <Section title="Architecture">
           {project.architecture && (
@@ -181,6 +153,40 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
               ))}
             </div>
           )}
+        </Section>
+
+        <Section title="How it works">
+          <ul className="space-y-3">
+            {project.how.map((item, i) => (
+              <li key={i} className="flex gap-4 rounded-xl border border-neutral-800 bg-neutral-950 p-4 sm:p-5">
+                <span className="font-mono text-xs text-red-400 shrink-0 pt-1">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span className="text-sm sm:text-base text-white/75 leading-relaxed">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section title="My contribution">
+          <p className="rounded-xl border border-neutral-800 bg-neutral-950 p-5 sm:p-6 text-base text-white/75 leading-relaxed">
+            {project.contribution}
+          </p>
+        </Section>
+
+        <Section title="Verified at audit">
+          <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-5 sm:p-6">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
+              What was checked at audit time
+            </span>
+            <p className="mt-3 text-base text-white/75 leading-relaxed">{project.verified}</p>
+          </div>
+        </Section>
+
+        <Section title="Limits">
+          <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-5 sm:p-6">
+            <p className="text-base text-white/75 leading-relaxed">{project.limits}</p>
+          </div>
         </Section>
 
         <Section title="System links">

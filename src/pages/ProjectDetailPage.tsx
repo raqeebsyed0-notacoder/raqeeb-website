@@ -1,12 +1,60 @@
+import { useEffect, useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import PageLayout from '../components/PageLayout'
 import { getProject, getNextProject, getPreviousProject, getCategoryBySlug, getCategoryById, getAiProject } from '../data/portfolio'
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ExternalLink, X } from 'lucide-react'
 import { PDFDeckViewer } from '../components/pdf-deck-viewer'
 import AiProjectDetail from '../components/ai-project-detail'
 
+type LightboxImage = { src: string; alt: string }
+
+// Editorial posters stack: a centered column where each asset is capped at
+// max-w-2xl, except wide strips (natural aspect wider than 2.5 to 1, or a
+// strip/banner filename) which span the full content width at max-w-6xl.
+function EditorialMediaItem({ src, alt, onOpen }: { src: string; alt: string; onOpen: (src: string, alt: string) => void }) {
+  const [wide, setWide] = useState(() => /strip|banner/i.test(src))
+  return (
+    <figure className={wide ? 'w-full max-w-6xl' : 'w-full max-w-2xl'}>
+      <div className="overflow-hidden rounded-xl bg-neutral-950 border border-neutral-800">
+        <button
+          type="button"
+          onClick={() => onOpen(src, alt)}
+          className="block w-full cursor-zoom-in text-left"
+          aria-label={`View larger image: ${alt}`}
+        >
+          <img
+            src={src}
+            alt={alt}
+            className="block h-auto w-full"
+            onLoad={(e) => {
+              const { naturalWidth, naturalHeight } = e.currentTarget
+              if (naturalHeight > 0 && naturalWidth / naturalHeight > 2.5) setWide(true)
+            }}
+          />
+        </button>
+      </div>
+    </figure>
+  )
+}
+
 export default function ProjectDetailPage() {
   const { category, slug } = useParams<{ category: string; slug: string }>()
+  const [lightbox, setLightbox] = useState<LightboxImage | null>(null)
+
+  // Lightbox: Escape closes and body scroll stays locked while it is open.
+  useEffect(() => {
+    if (!lightbox) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null)
+    }
+    document.addEventListener('keydown', onKey)
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = previousOverflow
+    }
+  }, [lightbox])
 
   if (category === 'ai') {
     const aiProject = getAiProject(slug || '')
@@ -27,6 +75,41 @@ export default function ProjectDetailPage() {
   const categoryTitle = categoryInfo?.title || project.category.replace(/-/g, ' ')
 
   const isPdf = project.mediaTypes.includes('pdf')
+  const isEditorialPosters = project.slug === 'editorial-posters'
+  const isWebsites = categorySlug === 'websites' || project.category === 'websites'
+  const isGrc = project.slug === 'grc'
+
+  const openLightbox = (src: string, alt: string) => setLightbox({ src, alt })
+
+  const mediaZoomButton = (src: string, alt: string) => (
+    <button
+      type="button"
+      onClick={() => openLightbox(src, alt)}
+      className="block w-full cursor-zoom-in text-left"
+      aria-label={`View larger image: ${alt}`}
+    >
+      <img src={src} alt={alt} className="block h-auto w-full" />
+    </button>
+  )
+
+  const mediaCard = (src: string, alt: string) => (
+    <div className="overflow-hidden rounded-xl bg-neutral-950 border border-neutral-800">
+      {mediaZoomButton(src, alt)}
+    </div>
+  )
+
+  const sequenceLabel = (index: number) => (
+    <p className="mb-2 font-mono text-xs tracking-widest text-white/60">
+      {String(index + 1).padStart(2, '0')}
+    </p>
+  )
+
+  // GRC: the widest asset is the last media item (the evolution sheet) and
+  // spans the full content width below the three version cards, instead of
+  // sitting under card 3. Measured file aspects: versions 1 to 3 are each
+  // 1440x900 (1.6 to 1) and the sheet is 1400x241 (5.81 to 1).
+  const grcRowItems = isGrc && project.media.length > 3 ? project.media.slice(0, -1) : project.media
+  const grcStrip = isGrc && project.media.length > 3 ? project.media[project.media.length - 1] : null
 
   return (
     <PageLayout>
@@ -35,8 +118,9 @@ export default function ProjectDetailPage() {
           ← Back to {categoryTitle}
         </Link>
 
-        {/* Hero section */}
-        <div className="mb-12">
+        {/* Hero section. PDF pages give the extra space to the deck so the
+            first slide and pager can fit the first viewport. */}
+        <div className={isPdf ? 'mb-8' : 'mb-12'}>
           <p className="font-mono text-xs uppercase tracking-widest text-white/50 mb-4">
             {project.eyebrow}
           </p>
@@ -96,15 +180,56 @@ export default function ProjectDetailPage() {
             slides={project.media.map((src, i) => ({ id: i, image: src, alt: `${project.title} page ${i + 1}` }))}
             ratio={project.pdfRatio || '16/9'}
           />
+        ) : isEditorialPosters ? (
+          <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6">
+            {project.media.map((src, i) => (
+              <EditorialMediaItem
+                key={i}
+                src={src}
+                alt={`${project.title} page ${i + 1}`}
+                onOpen={openLightbox}
+              />
+            ))}
+          </div>
+        ) : isWebsites && isGrc ? (
+          <div>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+              {grcRowItems.map((src, i) => (
+                <div key={i}>
+                  {sequenceLabel(i)}
+                  {mediaCard(src, `${project.title} page ${i + 1}`)}
+                </div>
+              ))}
+            </div>
+            {grcStrip && (
+              <div className="mt-6">
+                {sequenceLabel(grcRowItems.length)}
+                {mediaCard(grcStrip, `${project.title} page ${grcRowItems.length + 1}`)}
+              </div>
+            )}
+          </div>
+        ) : isWebsites ? (
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-6">
+            {project.media.map((src, i) => (
+              <div key={i} className="mb-6 break-inside-avoid">
+                {sequenceLabel(i)}
+                {mediaCard(src, `${project.title} page ${i + 1}`)}
+              </div>
+            ))}
+          </div>
+        ) : project.media.length === 2 ? (
+          <div className="mx-auto grid w-full max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2">
+            {project.media.map((src, i) => (
+              <div key={i}>
+                {mediaCard(src, `${project.title} page ${i + 1}`)}
+              </div>
+            ))}
+          </div>
         ) : (
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-6">
             {project.media.map((src, i) => (
-              <div key={i} className="mb-6 break-inside-avoid rounded-xl overflow-hidden bg-neutral-950 border border-neutral-800">
-                <img
-                  src={src}
-                  alt={`${project.title} page ${i + 1}`}
-                  className="w-full h-auto block"
-                />
+              <div key={i} className="mb-6 break-inside-avoid">
+                {mediaCard(src, `${project.title} page ${i + 1}`)}
               </div>
             ))}
           </div>
@@ -157,6 +282,35 @@ export default function ProjectDetailPage() {
           )}
         </div>
       </div>
+
+      {/* Shared lightbox for media grid images: click a grid image to open it
+          contained in a fullscreen overlay. Backdrop click, the close button
+          and Escape all close it. */}
+      {lightbox && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Image viewer"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4"
+          onClick={() => setLightbox(null)}
+        >
+          <button
+            type="button"
+            autoFocus
+            onClick={() => setLightbox(null)}
+            aria-label="Close image viewer"
+            className="absolute right-4 top-4 z-10 rounded-full border border-white/25 bg-neutral-900 p-2.5 text-white transition hover:bg-neutral-800"
+          >
+            <X className="h-6 w-6" />
+          </button>
+          <img
+            src={lightbox.src}
+            alt={lightbox.alt}
+            className="max-h-[calc(100dvh-2rem)] w-auto max-w-full object-contain"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </PageLayout>
   )
 }

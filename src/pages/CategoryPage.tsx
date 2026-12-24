@@ -10,6 +10,7 @@ export default function CategoryPage() {
   const { category } = useParams<{ category: string }>()
   const cat = getCategory(category || '')
   const [activeAiIndex, setActiveAiIndex] = useState(0)
+  const [activeDesignIndex, setActiveDesignIndex] = useState(0)
   const [hubViewerOpen, setHubViewerOpen] = useState(false)
 
   if (!cat) {
@@ -83,6 +84,8 @@ export default function CategoryPage() {
     aspectRatio: p.slideAspectRatio,
     objectFit: p.slideObjectFit,
   }))
+
+  const activeDesignProject = designProjects[activeDesignIndex] ?? designProjects[0]
 
   const designHubs: Record<string, {
     hero: string
@@ -208,7 +211,7 @@ export default function CategoryPage() {
               controls={true}
               label={label}
               categorySlug={category}
-              onActiveSlideChange={isAi ? setActiveAiIndex : undefined}
+              onActiveSlideChange={isAi ? setActiveAiIndex : setActiveDesignIndex}
             />
           </div>
         )}
@@ -247,7 +250,14 @@ export default function CategoryPage() {
           </div>
         )}
 
-        {cat.note && (
+        {category === 'websites' && slides.length > 0 && activeDesignProject && (
+          <p className="mt-8 text-sm text-white/60">
+            <span className="text-white/90">{activeDesignProject.title}</span>
+            {activeDesignProject.slideSubtitle ? ` · ${activeDesignProject.slideSubtitle}` : null}
+          </p>
+        )}
+
+        {cat.note && !(category === 'websites' && slides.length > 0) && (
           <p className="mt-8 text-sm text-white/50">{cat.note}</p>
         )}
 
