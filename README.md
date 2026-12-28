@@ -63,7 +63,7 @@ Selected public projects from [my GitHub profile](https://github.com/raqeebsyed0
 | Repository | Focus |
 | --- | --- |
 | [leadjin](https://github.com/raqeebsyed0-notacoder/leadjin) | KSA B2B lead intelligence platform |
-| [operations console source](https://github.com/raqeebsyed0-notacoder/orio) | Operations and market intelligence console |
+| [operations console source](https://github.com/raqeebsyed0-notacoder/operations-marketing-plugin) | Operations and market intelligence console |
 | [euphoria-experiences](https://github.com/raqeebsyed0-notacoder/euphoria-experiences) | Creative agency website and product work |
 | [euphoria-paperclip-hermes](https://github.com/raqeebsyed0-notacoder/euphoria-paperclip-hermes) | Hermes integration for Paperclip governance and issue operations |
 | [hermes-approval-and-rejection-plugin](https://github.com/raqeebsyed0-notacoder/hermes-approval-and-rejection-plugin) | Human approval workflow for agent actions |
