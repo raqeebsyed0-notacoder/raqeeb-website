@@ -8,6 +8,17 @@ import AiProjectDetail from '../components/ai-project-detail'
 
 type LightboxImage = { src: string; alt: string }
 
+// Alt text names the project and its design discipline on every image.
+const DISCIPLINE_BY_CATEGORY: Record<string, string> = {
+  'brand-identity': 'brand identity',
+  presentation: 'presentation design',
+  'social-media': 'social media design',
+  websites: 'website design',
+}
+
+const disciplineOf = (category: string): string =>
+  DISCIPLINE_BY_CATEGORY[category] ?? 'design'
+
 // Editorial posters stack: a centered column where each asset is capped at
 // max-w-2xl, except wide strips (natural aspect wider than 2.5 to 1, or a
 // strip/banner filename) which span the full content width at max-w-6xl.
@@ -168,7 +179,7 @@ export default function ProjectDetailPage() {
               <div className="overflow-hidden">
                 <img
                   src={project.liveFront}
-                  alt={`${project.title} front page. Click to open the linked site`}
+                  alt={`${project.title} ${disciplineOf(project.category)} front page. Click to open the linked site`}
                   className="w-full h-auto object-cover object-top aspect-[16/10] group-hover:scale-[1.01] transition-transform duration-500"
                 />
               </div>
@@ -200,7 +211,7 @@ export default function ProjectDetailPage() {
         {/* Media rendering */}
         {isPdf ? (
           <PDFDeckViewer
-            slides={project.media.map((src, i) => ({ id: i, image: src, alt: `${project.title} page ${i + 1}` }))}
+            slides={project.media.map((src, i) => ({ id: i, image: src, alt: `${project.title} ${disciplineOf(project.category)} slide ${i + 1}` }))}
             ratio={project.pdfRatio || '16/9'}
           />
         ) : isEditorialPosters ? (
@@ -209,7 +220,7 @@ export default function ProjectDetailPage() {
               <EditorialMediaItem
                 key={i}
                 src={src}
-                alt={`${project.title} page ${i + 1}`}
+                alt={`${project.title} ${disciplineOf(project.category)} page ${i + 1}`}
                 onOpen={openLightbox}
               />
             ))}
@@ -220,7 +231,7 @@ export default function ProjectDetailPage() {
               {grcRowItems.map((src, i) => (
                 <div key={i}>
                   {sequenceLabel(i)}
-                  {mediaCard(src, `${project.title} page ${i + 1}`)}
+                  {mediaCard(src, `${project.title} ${disciplineOf(project.category)} page ${i + 1}`)}
                 </div>
               ))}
             </div>
@@ -236,7 +247,7 @@ export default function ProjectDetailPage() {
             {project.media.map((src, i) => (
               <div key={i} className="mb-6 break-inside-avoid">
                 {sequenceLabel(i)}
-                {mediaCard(src, `${project.title} page ${i + 1}`)}
+                {mediaCard(src, `${project.title} ${disciplineOf(project.category)} page ${i + 1}`)}
               </div>
             ))}
           </div>
@@ -244,7 +255,7 @@ export default function ProjectDetailPage() {
           <div className="mx-auto grid w-full max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2">
             {project.media.map((src, i) => (
               <div key={i}>
-                {mediaCard(src, `${project.title} page ${i + 1}`)}
+                {mediaCard(src, `${project.title} ${disciplineOf(project.category)} page ${i + 1}`)}
               </div>
             ))}
           </div>
@@ -252,7 +263,7 @@ export default function ProjectDetailPage() {
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-6">
             {project.media.map((src, i) => (
               <div key={i} className="mb-6 break-inside-avoid">
-                {mediaCard(src, `${project.title} page ${i + 1}`)}
+                {mediaCard(src, `${project.title} ${disciplineOf(project.category)} page ${i + 1}`)}
               </div>
             ))}
           </div>

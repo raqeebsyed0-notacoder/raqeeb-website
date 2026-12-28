@@ -6,6 +6,17 @@ import type { SqueezeSlide } from '../components/ui/carousel-squeeze'
 import SqueezeCarousel from '../components/ui/carousel-squeeze'
 import { HTMLEmbedViewer } from '../components/html-embed-viewer'
 
+// Alt text names the project and its discipline on every image a category page shows.
+const DISCIPLINE_BY_CATEGORY: Record<string, string> = {
+  'brand-identity': 'brand identity',
+  presentation: 'presentation design',
+  'social-media': 'social media design',
+  websites: 'website design',
+}
+
+const disciplineOf = (category: string): string =>
+  DISCIPLINE_BY_CATEGORY[category] ?? 'design'
+
 export default function CategoryPage() {
   const { category } = useParams<{ category: string }>()
   const cat = getCategory(category || '')
@@ -314,7 +325,7 @@ export default function CategoryPage() {
                     <div className="aspect-video overflow-hidden bg-[#090f20]">
                       <img
                         src={p.architectureCard}
-                        alt={`${p.title} product interface`}
+                        alt={`${p.title} in-house product interface`}
                         className="h-full w-full object-contain"
                         loading="lazy"
                       />
@@ -395,7 +406,7 @@ export default function CategoryPage() {
                         <div className="aspect-video overflow-hidden bg-[#090f20]">
                           <img
                             src={p.architectureCard}
-                            alt={`${p.title} architecture diagram`}
+                            alt={`${p.title} AI system architecture diagram`}
                             className="h-full w-full object-contain"
                             loading="lazy"
                           />
@@ -466,7 +477,7 @@ export default function CategoryPage() {
                           <div className="aspect-video overflow-hidden bg-neutral-900">
                             <img
                               src={p.cardImage}
-                              alt={`${p.title} project cover`}
+                              alt={`${p.title} ${disciplineOf(p.category)} project cover`}
                               className="h-full w-full object-cover object-top"
                               loading="lazy"
                             />
