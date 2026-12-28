@@ -1,5 +1,5 @@
 import { aiProjects } from '../data/ai-projects'
-import { categories, projects } from '../data/portfolio'
+import { categories, products, projects } from '../data/portfolio'
 import { Navbar } from '../components/Layout'
 
 // Third-party host asset (CloudFront CDN): kept exactly as-is, do not replace with an image
@@ -40,6 +40,7 @@ export default function HomePage() {
 
   const routingLinks = [
     { label: 'AI and Automations', count: aiProjects.length, unit: 'systems', href: '#/projects/ai' },
+    { label: 'In-House Products', count: products.length, unit: 'products', href: '#/projects/products' },
     { label: 'Brand Identity', count: brandCount, unit: 'projects', href: '#/projects/brand-identity' },
     { label: 'Presentation Design', count: presentationCount, unit: 'projects', href: '#/projects/presentation-design' },
     { label: 'Social Media', count: socialCount, unit: 'projects', href: '#/projects/social-media' },
@@ -105,10 +106,11 @@ export default function HomePage() {
                 I came to AI through design and sales, not through a research lab.
                 Visual communication taught me to structure information so a
                 decision becomes obvious. Client work taught me what a business needs
-                before it needs a tool. Now I build that as systems: agents that
-                hold a real role, and skills that make their behaviour repeatable
-                from one session to the next. Automation belongs in the same picture
-                only where the trigger, input and output are known.
+                before it needs a tool. I turn that into products and systems:
+                requirements and workflows defined before code, agents built against
+                real repositories, and the result checked before it ships. Automation
+                belongs in the same picture only where the trigger, input and output
+                are known.
               </p>
             </div>
 

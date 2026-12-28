@@ -1,4 +1,4 @@
-import { aiProjects, categories, projects } from '../data/portfolio'
+import { aiProjects, categories, projects, products } from '../data/portfolio'
 
 // Public origin of this hash-router SPA; every emitted URL is absolute.
 export const SITE_ORIGIN = 'https://raqeeb-website-mu.vercel.app'
@@ -11,6 +11,7 @@ const CATEGORY_IMAGES: Record<string, string> = {
   'social-media': 'assets/social/arata/arata-1.png',
   websites: 'assets/websites/marsa-atelier@1400w.jpg',
   ai: 'assets/ai/diagrams/fleet/fleet-topology.png',
+  products: 'assets/products/ayar-live-desktop.webp',
 }
 
 export interface RouteMeta {
@@ -23,14 +24,14 @@ export interface RouteMeta {
 // Audited page copy: .audit-2026-11-28/report/content_main.json -> pages.* (seo_title / meta).
 const PAGES: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Raqeeb Hussain: AI Implementation Specialist | Agent Systems, Automation & Integration',
+    title: 'Raqeeb Hussain: AI Product Builder & Commercial Operator | Agent Systems, Automation & Integration',
     description:
-      'AI implementation specialist in Dammam, Saudi Arabia. I build agent workflows, automation pipelines and integrations, with a design and business background. Work: LeadJin, OrIO, Agent Fleet, Approval Inbox.',
+      'AI product builder and commercial operator in Dammam, Saudi Arabia. I turn business problems into product requirements, build with AI agents against real repositories and validate the result. Work: LeadJin, Ayar, CashFlowEngine, Agent Fleet, Approval Inbox.',
   },
   '/about': {
-    title: 'About Raqeeb Hussain: AI Implementation Specialist in Dammam',
+    title: 'About Raqeeb Hussain: AI Product Builder & Commercial Operator in Dammam',
     description:
-      'From visual communication and client-facing sales to AI implementation: how Raqeeb Hussain designs and builds agent systems, automation and integrations.',
+      'From visual communication and client-facing sales to AI product building: how Raqeeb Hussain defines requirements, directs AI coding agents and builds systems that hold up in use.',
   },
   '/process': {
     title: 'How I Work: AI Implementation Process | Raqeeb Hussain',
@@ -38,14 +39,14 @@ const PAGES: Record<string, { title: string; description: string }> = {
       'Seven steps from problem to running system: diagnose, define, design, build with AI agents, integrate, verify, operate.',
   },
   '/projects': {
-    title: 'Work: AI Systems and Design Projects | Raqeeb Hussain',
+    title: 'Work: AI Systems, In-House Products and Design Projects | Raqeeb Hussain',
     description:
-      'Eight AI systems and twenty-five design projects: agent fleets, CRM lead generation, operations consoles, approval layers, brand identity, presentations and campaigns.',
+      `${aiProjects.length} AI systems, ${products.length} in-house products and ${projects.length} design projects: agent fleets, tools field guides, prototypes, brand identity, presentations and campaigns.`,
   },
   '/resume': {
-    title: 'Resume: Raqeeb Hussain, AI Implementation Specialist',
+    title: 'Resume: Raqeeb Hussain, AI Product Builder & Commercial Operator',
     description:
-      'Resume of Raqeeb Hussain: AI implementation, agent systems, automation and integration, on a foundation of brand and communication design. Dammam, Saudi Arabia.',
+      'Resume of Raqeeb Hussain: AI product building, agent systems, automation and integration, on a foundation of brand and communication design. Dammam, Saudi Arabia.',
   },
 }
 
@@ -101,6 +102,9 @@ export function resolveRouteMeta(pathname: string): RouteMeta {
       if (segments[1] === 'ai') {
         const ai = aiProjects.find((p) => p.slug === segments[2])
         if (ai) return build(ai.seoTitle, ai.seoDescription, ai.architecture, clean)
+      } else if (segments[1] === 'products') {
+        const product = products.find((p) => p.slug === segments[2])
+        if (product) return build(product.seoTitle, product.seoDescription, product.architecture, clean)
       } else {
         const category = segments[1]
         const design =

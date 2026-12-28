@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import PageLayout from '../components/PageLayout'
-import { getProject, getNextProject, getPreviousProject, getCategoryBySlug, getCategoryById, getAiProject } from '../data/portfolio'
+import { getProject, getNextProject, getPreviousProject, getCategoryBySlug, getCategoryById, getAiProject, getProducts } from '../data/portfolio'
 import { ArrowLeft, ArrowRight, ExternalLink, X } from 'lucide-react'
 import { PDFDeckViewer } from '../components/pdf-deck-viewer'
 import AiProjectDetail from '../components/ai-project-detail'
@@ -56,11 +56,16 @@ export default function ProjectDetailPage() {
     }
   }, [lightbox])
 
-  if (category === 'ai') {
-    const aiProject = getAiProject(slug || '')
-    // Unknown slug under AI: send the visitor to the AI index, not a dead end.
-    if (!aiProject) return <Navigate to="/projects/ai" replace />
-    return <AiProjectDetail key={aiProject.slug} project={aiProject} categorySlug={category} />
+  if (category === 'ai' || category === 'products') {
+    const catalogue = category === 'products' ? getProducts() : undefined
+    const aiProject = category === 'products'
+      ? catalogue?.find((p) => p.slug === slug)
+      : getAiProject(slug || '')
+    // Unknown slug: send the visitor to the matching index, not a dead end.
+    if (!aiProject) {
+      return <Navigate to={category === 'products' ? '/projects/products' : '/projects/ai'} replace />
+    }
+    return <AiProjectDetail key={aiProject.slug} project={aiProject} categorySlug={category} catalogue={catalogue} />
   }
 
   const project = getProject(category || '', slug || '')

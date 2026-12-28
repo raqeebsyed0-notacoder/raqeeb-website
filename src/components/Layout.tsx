@@ -5,6 +5,7 @@ import { Menu, X } from 'lucide-react'
 const NAV_LINKS = [
   { label: 'Work', path: '/projects' },
   { label: 'AI and Automations', path: '/projects/ai' },
+  { label: 'In-House Products', path: '/projects/products' },
   { label: 'Brand Identity', path: '/projects/brand-identity' },
   { label: 'Presentation Design', path: '/projects/presentation-design' },
   { label: 'Social Media', path: '/projects/social-media' },
@@ -14,7 +15,7 @@ const NAV_LINKS = [
   { label: 'Resume', path: '/resume' },
 ]
 
-const STAGGER_DELAYS = [100, 160, 220, 280, 340, 400, 460, 520, 580]
+const STAGGER_DELAYS = [100, 160, 220, 280, 340, 400, 460, 520, 580, 640]
 
 function isNavActive(base: string, pathname: string): boolean {
   if (base === '/projects') {
@@ -154,7 +155,7 @@ export function Footer() {
         <a href="mailto:raqeebsyed0@gmail.com" className="text-red-500 transition-colors hover:text-red-400">Let's talk</a>
       </p>
       <p className="text-xs text-white/70 sm:text-right">
-        Brand Identity &bull; Presentations &bull; Social Media &bull; Websites &bull; AI and Automations
+        Brand Identity &bull; Presentations &bull; Social Media &bull; Websites &bull; AI and Automations &bull; In-House Products
       </p>
     </footer>
   )

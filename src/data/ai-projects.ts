@@ -119,7 +119,7 @@ export const aiProjects: AiProject[] = [
     ],
     contribution: 'Product definition, the pipeline, the verification rules, the sending rules, the interface, and the local model wiring.',
     verified: 'Running locally at audit time, with the local model over Ollama and a separate decision service. Harvest returns leads, and the working database holds a real outreach history.',
-    limits: 'Pilot, not production. Registry lookup is optional and needs a known CR. Places returns no email and no people, so contact harvesting is the load-bearing step. No Twenty CRM integration exists; pipeline state lives in the product\'s own tables.',
+    limits: 'Pilot, not production. Registry lookup is optional and needs a known CR. Places returns no email and no people, so contact harvesting is the load-bearing step. No Twenty CRM integration exists; pipeline state lives in the product\'s own tables. It is used to generate leads, not sold as a subscriber product: users do not subscribe to a lead feed.',
     status: 'Pilot',
     role: 'Business module build',
     stack: ['React 19', 'Vite', 'Express', 'SQLite'],

@@ -59,13 +59,15 @@ export interface AiProject {
   contribution: string;
   verified: string;
   limits: string;
-  status: 'Running' | 'Pilot' | 'Paused' | 'Archived';
+  status: 'Running' | 'Pilot' | 'Paused' | 'Archived' | 'Prototype' | 'Live';
   role: string;
   stack: string[];
   architecture: string;
   architectureWidth: number;
   architectureHeight: number;
   architectureCard: string;
+  /** Optional caption for the architecture figure. Defaults to the existing label. */
+  architectureCaption?: string;
   screenshots: string[];
   // For diagram links, width and height are the embed frame size: the SVG
   // viewBox units of the diagram HTML, not the exported PNG pixel size.

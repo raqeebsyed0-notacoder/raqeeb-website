@@ -1,5 +1,5 @@
 import { aiProjects } from '../data/ai-projects'
-import { projects, categories } from '../data/portfolio'
+import { projects, categories, products } from '../data/portfolio'
 import PageLayout from '../components/PageLayout'
 import { Link } from 'react-router-dom'
 
@@ -15,28 +15,28 @@ const designSectionCopy: Record<
   { count: string; sentence: string; capabilities: string }
 > = {
   'brand-identity': {
-    count: '2 projects',
+    count: `${projects.filter((p) => p.category === 'brand-identity').length} projects`,
     sentence:
       'Brand identity is a system, not a logo file: a mark, a palette, a type scale, and the written rules that keep them consistent once a team starts using them.',
     capabilities:
       'Capabilities: logo and wordmark construction, colour palette, type pairing and type scale, layout system, application examples, and a full identity document as the deliverable.',
   },
   'presentation-design': {
-    count: '8 projects',
+    count: `${projects.filter((p) => p.category === 'presentation').length} projects`,
     sentence:
       'A presentation carries a decision. The job is to make the argument visible in the order the audience needs it, in slides that survive being read aloud, projected, or left behind as a document.',
     capabilities:
       'Capabilities: technical proposal layout systems, event presentation design for projection, brand proposal design, corporate brochure layout, and reading order across long documents.',
   },
   'social-media': {
-    count: '11 projects',
+    count: `${projects.filter((p) => p.category === 'social-media').length} projects`,
     sentence:
       'Campaign creative is a constraint problem: one message, one product, one grid, and a brand that must stay recognisable after the fourth asset. Campaigns are kept as sets rather than singles.',
     capabilities:
       'Capabilities: campaign set design, one message carried across formats, grid discipline for feed, story and square, and brand consistency across a set.',
   },
   'websites': {
-    count: '4 projects',
+    count: `${projects.filter((p) => p.category === 'websites').length} projects`,
     sentence:
       'Website work here is design and layout direction: structure, hierarchy and the visual system a build team can implement. Where a live site exists, it is linked.',
     capabilities:
@@ -44,7 +44,7 @@ const designSectionCopy: Record<
   },
 }
 
-const designCategories = categories.filter((c) => c.id !== 'ai')
+const designCategories = categories.filter((c) => c.id !== 'ai' && c.id !== 'products')
 
 export default function ProjectsPage() {
   return (
@@ -56,7 +56,7 @@ export default function ProjectsPage() {
             WORK
           </h1>
           <p className="mt-4 max-w-3xl text-lg text-white/80">
-            Eight AI systems and twenty-five design projects. The AI work is the
+            {aiProjects.length} AI systems and {projects.length} design projects. The AI work is the
             current practice. The design work is the foundation it stands on.
           </p>
         </div>
@@ -171,6 +171,53 @@ export default function ProjectsPage() {
                   ))}
                 </div>
               </div>
+            ))}
+          </div>
+        </section>
+
+        {/* In-house products: distinct from the eight-system AI catalogue */}
+        <section className="mb-24">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-2xl tracking-wide uppercase font-normal">
+              In-House Products
+            </h2>
+            <Link
+              to="/projects/products"
+              className="text-xs text-white/50 hover:text-white transition-colors uppercase tracking-widest whitespace-nowrap py-2"
+            >
+              View All →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {products.map((p) => (
+              <Link
+                key={p.slug}
+                to={`/projects/products/${p.slug}`}
+                className="group flex flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0a0a0a] transition-all hover:border-white/30 hover:bg-neutral-950"
+              >
+                <div className="aspect-video overflow-hidden bg-[#090f20]">
+                  <img
+                    src={p.architectureCard}
+                    alt={`${p.title} product interface`}
+                    className="h-full w-full object-contain"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-lg font-semibold text-white group-hover:text-red-400 transition-colors">
+                      {p.title}
+                    </h3>
+                    <span className="text-[10px] uppercase tracking-widest text-white/50 border border-white/10 rounded px-2 py-0.5">
+                      {p.status}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm text-white/70">{p.role}</p>
+                  <p className="mt-2 text-sm text-white/70 line-clamp-2">
+                    {p.summary}
+                  </p>
+                </div>
+              </Link>
             ))}
           </div>
         </section>

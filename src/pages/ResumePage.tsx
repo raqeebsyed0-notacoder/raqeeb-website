@@ -2,7 +2,7 @@ import PageLayout from '../components/PageLayout'
 import { Mail, Phone, MapPin } from 'lucide-react'
 
 const summary =
-  'I build working AI systems: agent fleets with defined roles, reusable skill libraries, lead pipelines whose state lives in the product tables, operations consoles and human approval layers. Design and sales background: I define the problem in business terms before choosing a tool.'
+  'I build working AI systems: agent fleets with defined roles, reusable skill libraries, lead pipelines whose state lives in the product tables, operations consoles and human approval layers. I am a commercial operator as well as a builder: design and sales background, so I define the problem in business terms before choosing a tool.'
 
 const sections = [
   {
@@ -72,7 +72,7 @@ export default function ResumePage() {
           <h1 className="text-3xl sm:text-4xl md:text-5xl tracking-wide uppercase font-normal leading-[0.9]">
             RAQEEB HUSSAIN
           </h1>
-          <p className="text-sm text-white/60 mt-3">AI Implementation Specialist</p>
+          <p className="text-sm text-white/60 mt-3">AI product builder &amp; commercial operator</p>
         </div>
 
         <div className="flex flex-wrap gap-6 text-xs text-white/50 mb-12 pb-8 border-b border-white/10">
@@ -80,9 +80,9 @@ export default function ResumePage() {
             <Mail size={12} />
             <span className="underline underline-offset-4 decoration-white/30">raqeebsyed0@gmail.com</span>
           </a>
-          <a href="tel:+966****1453" className="flex items-center gap-1.5 py-1.5 underline underline-offset-4 decoration-white/30">
+          <a href="tel:+966****6819" className="flex items-center gap-1.5 py-1.5 underline underline-offset-4 decoration-white/30">
             <Phone size={12} />
-            <span className="underline underline-offset-4 decoration-white/30">+966 58 308 1453</span>
+            <span className="underline underline-offset-4 decoration-white/30">+966 58 118 6819</span>
           </a>
           <span className="flex items-center gap-1.5">
             <MapPin size={12} />

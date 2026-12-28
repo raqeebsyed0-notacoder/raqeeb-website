@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import PageLayout from '../components/PageLayout'
-import { getAiProjects, getCategory, getProjectsByCategory } from '../data/portfolio'
+import { getAiProjects, getCategory, getProducts, getProjectsByCategory } from '../data/portfolio'
 import type { SqueezeSlide } from '../components/ui/carousel-squeeze'
 import SqueezeCarousel from '../components/ui/carousel-squeeze'
 import { HTMLEmbedViewer } from '../components/html-embed-viewer'
@@ -11,6 +11,7 @@ export default function CategoryPage() {
   const cat = getCategory(category || '')
   const [activeAiIndex, setActiveAiIndex] = useState(0)
   const [activeDesignIndex, setActiveDesignIndex] = useState(0)
+  const [activeProductIndex, setActiveProductIndex] = useState(0)
   const [hubViewerOpen, setHubViewerOpen] = useState(false)
 
   if (!cat) {
@@ -22,7 +23,9 @@ export default function CategoryPage() {
 
 
   const isAi = category === 'ai'
+  const isProducts = category === 'products'
   const aiProjectsList = getAiProjects()
+  const productList = getProducts()
 
   // AI slides derive from L1 data: native ratio from architectureWidth and
   // architectureHeight per project, rendered contain on the fixed AI stage.
@@ -36,13 +39,30 @@ export default function CategoryPage() {
     objectFit: 'contain',
   }))
 
+  const productSlides: SqueezeSlide[] = productList.map((p) => ({
+    id: p.id,
+    slug: p.slug,
+    image: p.architecture,
+    title: p.title,
+    subtitle: p.role,
+    aspectRatio: `${p.architectureWidth} / ${p.architectureHeight}`,
+    objectFit: 'contain',
+  }))
+
   const activeAiProject = aiProjectsList[activeAiIndex] ?? aiProjectsList[0]
+  const activeProduct = productList[activeProductIndex] ?? productList[0]
   const activePrimaryLink = activeAiProject?.links.find((link) => link.type === 'diagram') ?? activeAiProject?.links[0]
 
   const aiStatusCounts = {
     Running: aiProjectsList.filter((p) => p.status === 'Running').length,
     Pilot: aiProjectsList.filter((p) => p.status === 'Pilot').length,
     Paused: aiProjectsList.filter((p) => p.status === 'Paused').length,
+  }
+
+  const productStatusCounts = {
+    Live: productList.filter((p) => p.status === 'Live').length,
+    Pilot: productList.filter((p) => p.status === 'Pilot').length,
+    Prototype: productList.filter((p) => p.status === 'Prototype').length,
   }
 
   const aiGroups: { label: string; slugs: string[] }[] = [
@@ -167,7 +187,12 @@ export default function CategoryPage() {
     ? designProjects.find((p) => p.slug === designHub.leadSlug)
     : undefined
 
-  const slides = isAi ? aiSlides : designSlides
+  const slides = isAi ? aiSlides : isProducts ? productSlides : designSlides
+  const onSlideChange = isAi
+    ? setActiveAiIndex
+    : isProducts
+      ? setActiveProductIndex
+      : setActiveDesignIndex
 
   const label =
     category === 'brand-identity' ? 'Brand Identity Gallery' :
@@ -211,7 +236,7 @@ export default function CategoryPage() {
               controls={true}
               label={label}
               categorySlug={category}
-              onActiveSlideChange={isAi ? setActiveAiIndex : setActiveDesignIndex}
+              onActiveSlideChange={onSlideChange}
             />
           </div>
         )}
@@ -257,8 +282,99 @@ export default function CategoryPage() {
           </p>
         )}
 
-        {cat.note && !(category === 'websites' && slides.length > 0) && (
+        {cat.note && category !== 'products' && !(category === 'websites' && slides.length > 0) && (
           <p className="mt-8 text-sm text-white/50">{cat.note}</p>
+        )}
+
+        {isProducts && (
+          <p className="mt-8 text-sm text-white/60">
+            {`${productStatusCounts.Live} live, ${productStatusCounts.Pilot} pilot, ${productStatusCounts.Prototype} prototype. Each page separates current capability from roadmap.`}
+          </p>
+        )}
+
+        {isProducts && activeProduct && (
+          <p className="mt-2 text-sm text-white/60">
+            Showing <span className="text-white/90">{activeProduct.title}</span> · {activeProduct.status}
+          </p>
+        )}
+
+        {isProducts && (
+          <>
+            <section className="mt-12">
+              <h2 className="text-xs uppercase tracking-widest text-white/60 mb-4">
+                Products
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {productList.map((p) => (
+                  <Link
+                    key={p.slug}
+                    to={`/projects/products/${p.slug}`}
+                    className="group flex flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0a0a0a] transition-all hover:border-white/30 hover:bg-neutral-950"
+                  >
+                    <div className="aspect-video overflow-hidden bg-[#090f20]">
+                      <img
+                        src={p.architectureCard}
+                        alt={`${p.title} product interface`}
+                        className="h-full w-full object-contain"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <div className="flex items-start justify-between gap-3">
+                        <h3 className="text-lg font-semibold text-white group-hover:text-red-400 transition-colors">
+                          {p.title}
+                        </h3>
+                        <span className="text-[10px] uppercase tracking-widest text-white/50 border border-white/10 rounded px-2 py-0.5">
+                          {p.status}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm text-white/70">{p.role}</p>
+                      <p className="mt-2 text-sm text-white/70">{p.summary}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+            <section className="mt-12">
+              <h2 className="text-xs uppercase tracking-widest text-white/60 mb-4">
+                Current vs roadmap
+              </h2>
+              <div className="grid grid-cols-1 gap-4">
+                {productList.map((p) => (
+                  <div key={p.id} className="rounded-xl border border-neutral-800 bg-neutral-950 p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                      <h3 className="text-sm font-semibold text-white">
+                        {p.title} <span className="text-white/40">· {p.status}</span>
+                      </h3>
+                      <Link
+                        to={`/projects/products/${p.slug}`}
+                        className="text-xs text-white/60 hover:text-white underline underline-offset-4"
+                      >
+                        Open page →
+                      </Link>
+                    </div>
+                    <p className="text-sm text-white/70 leading-relaxed">{p.limits}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="mt-12">
+              <h2 className="text-xs uppercase tracking-widest text-white/60 mb-4">
+                Start a product conversation
+              </h2>
+              <p className="text-sm text-white/70 max-w-3xl mb-6">
+                If one of these is close to a problem you have, tell me the workflow and what happens today. I will say plainly what the product can do and what it cannot.
+              </p>
+              <a
+                href="mailto:raqeebsyed0@gmail.com"
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm tracking-wide uppercase bg-white text-black hover:bg-white/90 transition-colors"
+              >
+                Let&apos;s talk about a product
+              </a>
+            </section>
+          </>
         )}
 
         {isAi && (

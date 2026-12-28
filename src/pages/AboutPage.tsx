@@ -6,6 +6,7 @@ const narrative = [
   'Client-facing work added the second half. Selling design across print, retail and hospitality meant learning what a business is actually trying to move: a deal, a hire, a shipment, a margin. A tool that ignores that is a demo.',
   'In 2025 I started building with AI directly. Not prompting for copy, but running coding agents against real repositories: defining the requirement, writing the instruction, letting the agent build, then reading the failure and fixing it. That loop is the work.',
   'Today I run a fleet of nine agent seats with their own roles, a library of reusable skills that makes their behaviour repeatable, a lead-generation module whose pipeline state lives in its own product tables, an operations console for a drilling services company, and an approval layer that puts a human in front of anything irreversible.',
+  'Commercial operator as well as builder: I have sold design and communications services and worked pre-sales, so I know what a business is trying to move and what it will pay for. That is the same discipline I apply to a product: who decides, who pays, and what has to be true before it ships.',
 ]
 
 const disciplines = [
@@ -41,7 +42,7 @@ export default function AboutPage() {
                 RAQEEB HUSSAIN
               </h1>
               <p className="text-sm text-white/60 mb-2">
-                AI Implementation Specialist · Design and Visual Communication foundation
+                AI product builder &amp; commercial operator · Design and Visual Communication foundation
               </p>
               <p className="text-xs text-white/50 mb-6">Based in Dammam, Saudi Arabia</p>
               <div className="flex gap-3">

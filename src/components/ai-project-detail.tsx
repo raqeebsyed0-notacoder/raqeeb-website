@@ -24,6 +24,8 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 const statusStyles: Record<AiProject['status'], { pill: string; dot: string }> = {
   Running: { pill: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400', dot: 'bg-emerald-400' },
   Pilot: { pill: 'border-amber-500/40 bg-amber-500/10 text-amber-400', dot: 'bg-amber-400' },
+  Prototype: { pill: 'border-violet-500/40 bg-violet-500/10 text-violet-300', dot: 'bg-violet-400' },
+  Live: { pill: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400', dot: 'bg-emerald-400' },
   Paused: { pill: 'border-neutral-500/40 bg-neutral-500/10 text-neutral-300', dot: 'bg-neutral-300' },
   Archived: { pill: 'border-neutral-500/40 bg-neutral-500/10 text-neutral-300', dot: 'bg-neutral-300' },
 }
@@ -31,11 +33,12 @@ const statusStyles: Record<AiProject['status'], { pill: string; dot: string }> =
 interface AiProjectDetailProps {
   project: AiProject
   categorySlug: string
+  catalogue?: AiProject[]
 }
 
-export default function AiProjectDetail({ project, categorySlug }: AiProjectDetailProps) {
+export default function AiProjectDetail({ project, categorySlug, catalogue }: AiProjectDetailProps) {
   const categoryTitle = getCategoryBySlug(categorySlug)?.title || 'AI and Automations'
-  const allProjects = getAiProjects()
+  const allProjects = catalogue ?? getAiProjects()
   const idx = allProjects.findIndex((p) => p.slug === project.slug)
   const prev = idx > 0 ? allProjects[idx - 1] : null
   const next = idx !== -1 && idx < allProjects.length - 1 ? allProjects[idx + 1] : null
@@ -85,13 +88,15 @@ export default function AiProjectDetail({ project, categorySlug }: AiProjectDeta
             <figure className="mx-auto w-full max-w-6xl rounded-xl overflow-hidden bg-neutral-950 border border-neutral-800">
               <img
                 src={project.architecture}
-                alt={`System architecture diagram for ${project.title}`}
+                alt={project.architectureCaption || `System architecture diagram for ${project.title}`}
                 width={project.architectureWidth}
                 height={project.architectureHeight}
                 className="mx-auto block h-auto w-full object-contain"
               />
               <figcaption className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-t border-neutral-800">
-                <span className="text-sm text-white/50">System architecture diagram</span>
+                <span className="text-sm text-white/50">
+                  {project.architectureCaption || 'System architecture diagram'}
+                </span>
                 {primaryDiagram && (
                   <a
                     href={primaryDiagram.url}

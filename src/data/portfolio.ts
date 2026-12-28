@@ -1,8 +1,22 @@
 import type { Project, Category, AiProject } from './types'
 import { aiProjects } from './ai-projects'
+import { products } from './products'
 
 export type { Project, Category, AiProject } from './types'
 export { aiProjects }
+export { products }
+
+const aiStatusCounts = {
+  Running: aiProjects.filter((p) => p.status === 'Running').length,
+  Pilot: aiProjects.filter((p) => p.status === 'Pilot').length,
+  Paused: aiProjects.filter((p) => p.status === 'Paused').length,
+}
+
+const productStatusCounts = {
+  Live: products.filter((p) => p.status === 'Live').length,
+  Pilot: products.filter((p) => p.status === 'Pilot').length,
+  Prototype: products.filter((p) => p.status === 'Prototype').length,
+}
 
 export const categories: Category[] = [
   {
@@ -27,9 +41,9 @@ export const categories: Category[] = [
     sourceFolder: 'E:\\Portfolio\\Presentations',
   
     lede: 'A presentation carries a decision. The design job is to make the argument visible in the order the audience needs it, on a slide that survives being read out loud.',
-    note: 'Eight projects, from a 26-page technical proposal to a 40-page corporate brochure.',
+    note: 'Eight presentation entries, from a 26-page technical proposal to a 40-page corporate brochure.',
     seoTitle: 'Presentation Design: Proposals, Event Decks, Brochures | Raqeeb Hussain',
-    seoDescription: 'Eight presentation projects: technical proposals, event decks, brand proposals and corporate brochures for Flowserve, Blaize, Trillium, White Graphics and others.',
+    seoDescription: `Eight presentation entries: technical proposals, event decks, brand proposals and corporate brochures for Flowserve, Blaize, Trillium, White Graphics and others.`,
   },
   {
     id: 'social-media',
@@ -40,9 +54,9 @@ export const categories: Category[] = [
     sourceFolder: 'E:\\Portfolio\\Social Media',
   
     lede: 'Campaign creative is a constraint problem: one message, one product, one grid, and a brand that must stay recognisable after the fourth asset.',
-    note: 'Eleven campaigns, mostly three assets each, kept as a set rather than singles.',
+    note: 'Eleven campaign entries, mostly three assets each, kept as a set rather than singles.',
     seoTitle: 'Social Media and Campaign Creative | Raqeeb Hussain',
-    seoDescription: 'Eleven social campaign projects across beauty, wellness, personal care and education: Arata, Dot & Key, Ustraa, Nirmalaya, Learnbay and more.',
+    seoDescription: 'Eleven social campaign entries across beauty, wellness, personal care and education: Arata, Dot & Key, Ustraa, Nirmalaya, Learnbay and more.',
   },
   {
     id: 'websites',
@@ -55,7 +69,7 @@ export const categories: Category[] = [
     lede: 'Website work here is design and layout direction: structure, hierarchy and the visual system a build team can implement. Where a live site exists, it is linked.',
     note: 'GRC is shown as three iterations; the evolution is the point.',
     seoTitle: 'Website Design Work: Agency, Corporate, Hospitality | Raqeeb Hussain',
-    seoDescription: 'Five website projects: Euphoria Experiences, GRC (three iterations), Marsa Atelier, Najd Sands and Bluefield Glass. Design and layout direction.',
+    seoDescription: 'Five website entries (GRC shown as three iterations): Euphoria Experiences, GRC, Marsa Atelier, Najd Sands and Bluefield Glass. Design and layout direction.',
   },
   {
     id: 'ai',
@@ -66,9 +80,21 @@ export const categories: Category[] = [
     sourceFolder: 'E:\\Portfolio\\AI & Automation',
   
     lede: 'Systems I designed, built and run. Each one starts from a business problem, not from a model: who does the work now, what it costs, and what a machine can honestly take over.',
-    note: 'Five of these are running today, two are pilots and one is paused. Each card states which.',
+    note: `${aiStatusCounts.Running} of these are running today, ${aiStatusCounts.Pilot} are pilots and ${aiStatusCounts.Paused} ${aiStatusCounts.Paused === 1 ? 'is' : 'are'} paused. Each card states which.`,
     seoTitle: 'AI and Automations: Agent Fleets, Automation, Integration | Raqeeb Hussain',
-    seoDescription: 'Eight AI systems built and run by Raqeeb Hussain: agent fleet, skills library, LeadJin lead generation, OrIO operations console, approval inbox, plugin integration, runtime integration and automations.',
+    seoDescription: `${aiProjects.length} AI systems built and run by Raqeeb Hussain: agent fleet, skills library, LeadJin lead generation, OrIO operations console, approval inbox, plugin integration, runtime integration and automations.`,
+  },
+  {
+    id: 'products',
+    slug: 'products',
+    title: 'In-House Products',
+    shortTitle: 'Products',
+    description: 'Operating products built alongside client work: a sales-intelligence pilot, an Arabic-first tools field guide and a financial workflow prototype.',
+    sourceFolder: 'E:\\Portfolio\\Products',
+    lede: 'These are products the business operates, not catalogue entries. Each page states what is live today and what is roadmap, and keeps the two apart.',
+    note: `${products.length} products: ${productStatusCounts.Live} live, ${productStatusCounts.Pilot} pilot, ${productStatusCounts.Prototype} prototype. Each page separates current capability from roadmap.`,
+    seoTitle: 'In-House Products: LeadJin, Ayar and CashFlowEngine | Raqeeb Hussain',
+    seoDescription: `${products.length} in-house products: LeadJin (pilot), Ayar (live) and CashFlowEngine (prototype). Each page separates what operates today from what is roadmap.`,
   },
 ]
 
@@ -1089,6 +1115,35 @@ export const projects: Project[] = [
 ];
 
 
+// Category copy counts are derived from the project data, not typed by hand.
+const brandProjectCount = projects.filter((p) => p.category === 'brand-identity').length
+const presentationProjectCount = projects.filter((p) => p.category === 'presentation').length
+const socialProjectCount = projects.filter((p) => p.category === 'social-media').length
+const websiteProjectCount = projects.filter((p) => p.category === 'websites').length
+
+const brandCategory = categories.find((c) => c.id === 'brand-identity')
+if (brandCategory) {
+  brandCategory.note = `${brandProjectCount} identities. Both shipped with a full document, not a logo file.`
+  brandCategory.seoDescription = `${brandProjectCount} brand identity projects: Buyology brand document, Euphoria Experiences identity. Logo systems, colour, typography and application.`
+}
+
+const presentationCategory = categories.find((c) => c.id === 'presentation')
+if (presentationCategory) {
+  presentationCategory.note = `${presentationProjectCount} presentation entries, from a 26-page technical proposal to a 40-page corporate brochure.`
+  presentationCategory.seoDescription = `${presentationProjectCount} presentation entries: technical proposals, event decks, brand proposals and corporate brochures for Flowserve, Blaize, Trillium, White Graphics and others.`
+}
+
+const socialCategory = categories.find((c) => c.id === 'social-media')
+if (socialCategory) {
+  socialCategory.note = `${socialProjectCount} campaign entries, mostly three assets each, kept as a set rather than singles.`
+  socialCategory.seoDescription = `${socialProjectCount} social campaign entries across beauty, wellness, personal care and education: Arata, Dot & Key, Ustraa, Nirmalaya, Learnbay and more.`
+}
+
+const websitesCategory = categories.find((c) => c.id === 'websites')
+if (websitesCategory) {
+  websitesCategory.seoDescription = `${websiteProjectCount} website entries (GRC shown as three iterations): Euphoria Experiences, GRC, Marsa Atelier, Najd Sands and Bluefield Glass. Design and layout direction.`
+}
+
 export function getProjectsByCategory(categorySlug: string): Project[] {
   // Resolve slug to category id (e.g. 'presentation-design' → 'presentation')
   const category = getCategoryBySlug(categorySlug)
@@ -1133,5 +1188,9 @@ export function getAiProjects(): AiProject[] {
 
 export function getAiProject(slug: string): AiProject | undefined {
   return aiProjects.find((p) => p.slug === slug);
+}
+
+export function getProducts(): AiProject[] {
+  return products;
 }
 
