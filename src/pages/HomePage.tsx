@@ -91,14 +91,14 @@ export default function HomePage() {
             <div className="mt-3 -mb-3 -mx-3 max-w-[calc(48rem+1.5rem)] rounded-lg bg-black/35 px-3 py-3 backdrop-blur-sm">
               <p className="text-lg text-white/80 max-w-3xl">
                 {aiProjects.length} AI systems and {projects.length} design
-                projects: graphic design, brand identity, marketing collateral
+                projects: Graphic Design, Brand Identity, Marketing Collateral
                 and campaign sets alongside agent fleets, reusable skills and
                 approval layers.
               </p>
 
               <p className="mt-6 text-sm leading-relaxed text-white/70 max-w-3xl">
-                I came to AI through graphic design, visual communication and sales,
-                not through a research lab. Brand identity work taught me to
+                I came to AI through Graphic Design, Visual Communication and
+                sales, not through a research lab. Brand identity work taught me to
                 structure information so a decision becomes obvious. Client
                 work taught me what a business needs before it needs a tool.
                 I turn that into AI systems and products: requirements and

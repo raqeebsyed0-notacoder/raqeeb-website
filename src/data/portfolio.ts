@@ -28,7 +28,7 @@ export const categories: Category[] = [
     sourceFolder: 'E:\\Portfolio\\Brand Identity',
   
     lede: 'Identity work is system work: a mark, a palette, a type scale and the rules that keep them consistent once the client\'s team touches them, and the advertising and visual systems that carry the identity into future work.',
-    note: 'Three identities: one full document, one wordmark and layout system, and one brand book.',
+    note: 'Four identities: one full document, one wordmark and layout system, one brand book, and one business portfolio guideline.',
     seoTitle: 'Brand Identity Work: Logo Systems and Visual Language | Raqeeb Hussain',
     seoDescription: 'Brand identity projects: Buyology brand document, Euphoria Experiences identity, Jadda Noura brand book. Logo systems, colour, typography and application.',
   },
@@ -170,6 +170,42 @@ export const projects: Project[] = [
     seoDescription: 'Euphoria Experiences identity: wordmark and layout system designed for the studio\'s own proposals, portfolio and social presence.',
   },
   {
+    id: 'euphoria-portfolio-guideline',
+    title: 'Euphoria Experiences Business Portfolio Guideline',
+    slug: 'euphoria-portfolio-guideline',
+    category: 'brand-identity',
+    sourceFolder: 'E:\\Portfolio\\Brand Identity',
+    year: 2026,
+    client: 'Euphoria Experiences',
+    description: 'A self-contained business portfolio brand guideline for Euphoria Experiences itself: seven sections that put the business problem first, in English by default with an Arabic toggle. It sets out where friction usually sits (perception, customer experience and operations), the response that fits each kind of friction, a five-step understand-define-build-verify-improve process and four beliefs, and it keeps the work separate from this portfolio: no case studies inside the document, one portfolio link to be added.',
+    thumbnail: 'assets/brand-identity/euphoria-portfolio-guideline/euphoria-guideline-01.jpg',
+    cardImage: 'assets/brand-identity/euphoria-portfolio-guideline/euphoria-guideline-01-card.webp',
+    slideImage: 'assets/brand-identity/euphoria-portfolio-guideline/euphoria-guideline-01.jpg',
+    slideSubtitle: 'Business portfolio guideline',
+    slideAspectRatio: '1440 / 812',
+    slideObjectFit: 'cover',
+    media: [
+      'assets/brand-identity/euphoria-portfolio-guideline/euphoria-guideline-01.jpg',
+      'assets/brand-identity/euphoria-portfolio-guideline/euphoria-guideline-02.jpg',
+      'assets/brand-identity/euphoria-portfolio-guideline/euphoria-guideline-03.jpg',
+      'assets/brand-identity/euphoria-portfolio-guideline/euphoria-guideline-04.jpg',
+      'assets/brand-identity/euphoria-portfolio-guideline/euphoria-guideline-05.jpg',
+      'assets/brand-identity/euphoria-portfolio-guideline/euphoria-guideline-06.jpg',
+      'assets/brand-identity/euphoria-portfolio-guideline/euphoria-guideline-07.jpg',
+    ],
+    mediaTypes: ['image'],
+    originalFiles: ['EUPHORIA_BUSINESS_PORTFOLIO_BRAND_GUIDELINE_V5-1.html'],
+    brandColors: ['#0A0A0A', '#F5F3EF', '#3290ED'],
+    brandFonts: ['Instrument Serif', 'IBM Plex Mono', 'Noto Kufi Arabic'],
+
+    eyebrow: 'BRAND GUIDELINE · 2026 · 7 SECTIONS',
+    lede: 'Seven sections that treat the business problem before the service: the friction most businesses actually carry, the response that fits each kind of it, and the process that moves from understanding to verified work, written to be read rather than pitched.',
+    facts: '7 sections: hero, 01 The Friction, 02 The Response, 03 The System, 04 How We Think, 05 Selected Work and 06 The Conversation, plus a footer contact block. English default with an Arabic toggle; Instrument Serif, IBM Plex Mono and Noto Kufi Arabic; ink #0A0A0A, bone #F5F3EF, blue #3290ED. The document states the work lives separately and that one portfolio link is to be added, with no duplicated case studies inside the profile.',
+    look: 'Whether the seven sections hold their own weight at 1440 px, and whether the English default reads as a guideline rather than a pitch; section 05 is deliberately thin, saying the work lives separately.',
+    seoTitle: 'Euphoria Experiences Business Portfolio Guideline | Raqeeb Hussain',
+    seoDescription: 'Euphoria Experiences business portfolio guideline: seven sections on friction, response, system and process, in English and Arabic, with its own wordmark.',
+  },
+  {
     id: 'jadda-noura',
     title: 'Jadda Noura Brand Book',
     slug: 'jadda-noura',
@@ -200,7 +236,7 @@ export const projects: Project[] = [
     brandFonts: ['Lora', 'Inter'],
 
     eyebrow: 'BRAND IDENTITY · 2026 · 7 PAGES',
-    lede: 'A seven-page brand book for a hair and scalp oil brand that chooses restraint over fragrance: overview, logo clear space and minimum size, Lora and Inter, the palette, imagery and voice, written so the rules survive into packaging and labels.',
+    lede: 'A seven-page brand book for a hair and scalp oil brand that chooses restraint over fragrance: overview, logo clear space and minimum size, Lora and Inter, the palette, imagery and voice, written so the rules survive into packaging and labels. It was made with Google Labs Pomelli, as the cover states.',
     facts: '7 pages: cover, brand overview, logo clear space (190 px) and minimum size (1.58 in / 152 px), Lora and Inter specimens, five-colour palette, imagery and brand voice.',
     look: 'How much of the five-colour palette the book actually uses, and whether the Lora and Inter pairing holds at the small sizes a label needs.',
     seoTitle: 'Jadda Noura Brand Book | Raqeeb Hussain',
@@ -414,7 +450,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Presentations',
     year: 2025,
     client: 'Safa Al Shams',
-    description: 'Industrial accommodation and furnishing supplier in Dammam, established 1991: three furnishing tiers, in-house fabrication, Aramco approved vendor status and ISO 9001, serving offshore, construction, facility management, oil and gas camps, industrial plants and manpower accommodation.',
+    description: 'Supplier of industrial accommodation and furnishing in Dammam, established 1991: three furnishing tiers, in-house fabrication, Aramco approved vendor status and ISO 9001, serving offshore, construction, facility management, oil and gas camps, industrial plants and manpower accommodation. The deck exists in English and Arabic, 14 pages each.',
     thumbnail: 'assets/presentation/shafa-al-shams/shafa-al-shams-01.jpg',
     cardImage: 'assets/presentation/shafa-al-shams/shafa-al-shams-01-card.webp',
     slideImage: 'assets/presentation/shafa-al-shams/shafa-al-shams-01.jpg',
@@ -436,14 +472,28 @@ export const projects: Project[] = [
       'assets/presentation/shafa-al-shams/shafa-al-shams-12.jpg',
       'assets/presentation/shafa-al-shams/shafa-al-shams-13.jpg',
       'assets/presentation/shafa-al-shams/shafa-al-shams-14.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-15.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-16.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-17.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-18.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-19.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-20.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-21.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-22.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-23.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-24.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-25.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-26.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-27.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-28.jpg',
     ],
     mediaTypes: ['pdf'],
     pdfRatio: '1/1',
-    originalFiles: ['E:\\Portfolio\\Presentations\\Shafa al shams.pdf'],
+    originalFiles: ['E:\\Portfolio\\Presentations\\Shafa al shams.pdf', 'DOC-20261217-WA0042.pdf'],
   
-    eyebrow: 'PRESENTATION · 2025 · 14 PAGES',
-    lede: 'A fourteen-page corporate portfolio for Safa Al Shams Trading Company: the company since 1991, ten service lines, three furnishing tiers, fabrication, certification and the industries it serves.',
-    facts: '14 pages.',
+    eyebrow: 'PRESENTATION · 2025 · 14 PAGES · EN + AR',
+    lede: 'A fourteen-page corporate portfolio for Safa Al Shams Trading Company in Dammam: industrial accommodation and furnishing since 1991, ten service lines, three furnishing tiers, fabrication, certification and the industries it serves. The deck exists in English and Arabic, 14 pages each.',
+    facts: '28 page images: the deck exists in English and Arabic, 14 pages each (14 page images per language). Delivering industrial accommodation and furnishing in Dammam since 1991, from company story and service lines to fabrication, certification and contact.',
     look: 'A square, section-based sequence that moves from company story and service lines to fabrication, certification and contact.',
     seoTitle: 'Safa Al Shams Corporate Portfolio Design | Raqeeb Hussain',
     seoDescription: 'Fourteen-page portfolio for Safa Al Shams: industrial accommodation and furnishing in Dammam since 1991, fabrication, ISO 9001 and the sectors served.',
@@ -1281,8 +1331,8 @@ export const websiteProjectCount = projects.filter((p) => p.category === 'websit
 
 const brandCategory = categories.find((c) => c.id === 'brand-identity')
 if (brandCategory) {
-  brandCategory.note = `${brandProjectCount} identities: one full document, one wordmark and layout system, and one brand book.`
-  brandCategory.seoDescription = `${brandProjectCount} brand identity projects: Buyology brand document, Euphoria Experiences identity, Jadda Noura brand book. Logo systems, colour, typography and application, plus Advertising and Visual Systems work.`
+  brandCategory.note = `${brandProjectCount} identities: one full document, one wordmark and layout system, one brand book, and one business portfolio guideline.`
+  brandCategory.seoDescription = `${brandProjectCount} brand identity projects: Buyology brand document, Euphoria Experiences identity, Jadda Noura brand book, and the Euphoria Experiences business portfolio guideline. Logo systems, colour, typography and application, plus Advertising and Visual Systems work.`
 }
 
 const presentationCategory = categories.find((c) => c.id === 'presentation')

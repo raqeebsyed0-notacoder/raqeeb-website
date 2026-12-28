@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import PageLayout from '../components/PageLayout'
-import { getAiProjects, getCategory, getProducts, getProjectsByCategory, presentationProjectCount, socialProjectCount } from '../data/portfolio'
+import { getAiProjects, getCategory, getProducts, getProjectsByCategory, presentationProjectCount } from '../data/portfolio'
 import type { SqueezeSlide } from '../components/ui/carousel-squeeze'
 import SqueezeCarousel from '../components/ui/carousel-squeeze'
 import { HTMLEmbedViewer } from '../components/html-embed-viewer'
@@ -129,7 +129,7 @@ export default function CategoryPage() {
     'brand-identity': {
       hero: 'Brand identity is a system, not a logo file. A mark, a palette, a type scale, and the written rules that keep them consistent once your team starts using them.',
       groups: [
-        { label: 'Featured work', slugs: ['buyology', 'euphoria-experiences-brand'] },
+        { label: 'Featured work', slugs: designProjects.map((p) => p.slug) },
       ],
       capabilities: [
         'Logo and wordmark construction',
@@ -140,7 +140,7 @@ export default function CategoryPage() {
         'Full identity document as the deliverable, not a logo file',
       ],
       process: 'Diagnose the business and audience, define the system on one page (input, decision, output, owner), then design the system before production. The rules keep the system consistent once the client team touches them.',
-      cta: 'Two identities shipped so far: one full identity document and one wordmark with a supporting layout system. If your team needs rules it can actually follow, tell me who applies the identity and where it breaks today.',
+      cta: 'Brand work here is a system, not a logo file: identity documents and wordmarks with the layout rules that keep them consistent. If your team needs rules it can actually follow, tell me who applies the identity and where it breaks today.',
     },
     'presentation-design': {
       hero: 'A presentation carries a decision. The design job is to make the argument visible in the order the audience needs it, and to build slides that survive being read aloud, projected, or left behind as a document.',
@@ -158,12 +158,12 @@ export default function CategoryPage() {
         'Leave-behind documents that still read clearly after the meeting',
       ],
       process: 'Define the decision, the audience order and what must stay legible at distance, then design the system around evidence before argument where technical content is involved.',
-      cta: `${presentationProjectCount} presentation projects, from a 4-page deck to a 40-page corporate brochure, including a 26-page technical proposal. Tell me the decision the deck has to carry and who reads it in the room.`,
+      cta: `${presentationProjectCount} presentation projects, from a short proposal deck to a full corporate brochure, including a technical proposal. Tell me the decision the deck has to carry and who reads it in the room.`,
     },
     'social-media': {
-      hero: `Campaign creative is a constraint problem: one message, one product, one grid, and a brand that must stay recognisable after the fourth asset. ${socialProjectCount} campaigns kept as sets rather than singles.`,
+      hero: `Campaign creative is a constraint problem: one message, one product, one grid, and a brand that must stay recognisable across the set. Every campaign here is kept as a set rather than a single post.`,
       groups: [
-        { label: 'Campaign sets', slugs: ['arata', 'dot-and-key', 'euphoria-campaign', 'learnbay', 'new-herbs', 'nirmalaya', 'organic-b', 'rustic-art', 'satthwa', 'ustraa', 'editorial-posters'] },
+        { label: 'Campaign sets', slugs: designProjects.map((p) => p.slug) },
       ],
       leadSlug: 'arata',
       capabilities: [
@@ -179,7 +179,7 @@ export default function CategoryPage() {
     websites: {
       hero: 'Website work here is design and layout direction: structure, hierarchy and the visual system a build team can implement.',
       groups: [
-        { label: 'Website design and layout', slugs: ['euphoria-website', 'grc', 'marsa-atelier', 'najd-sands', 'bluefield-glass', 'ajdan-presentation'] },
+        { label: 'Website design and layout', slugs: designProjects.map((p) => p.slug) },
       ],
       leadSlug: 'euphoria-website',
       capabilities: [
