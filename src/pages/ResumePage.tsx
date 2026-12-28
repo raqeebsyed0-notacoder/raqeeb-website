@@ -4,6 +4,11 @@ import { Mail, Phone, MapPin } from 'lucide-react'
 const summary =
   'I build working AI systems: agent fleets with defined roles, reusable skill libraries, lead pipelines whose state lives in the product tables, operations consoles and human approval layers. I am a commercial operator as well as a builder: design and sales background, so I define the problem in business terms before choosing a tool.'
 
+// Contact number exactly as displayed. The href below is derived from PHONE so
+// the dialable value is never authored separately and can never pick up masked
+// characters.
+const PHONE = '+966 58 118 6819'
+
 const sections = [
   {
     title: 'AI SYSTEMS BUILT',
@@ -80,7 +85,7 @@ export default function ResumePage() {
             <Mail size={12} />
             <span className="underline underline-offset-4 decoration-white/30">raqeebsyed0@gmail.com</span>
           </a>
-          <a href="tel:+966****6819" className="flex items-center gap-1.5 py-1.5 underline underline-offset-4 decoration-white/30">
+          <a href={`tel:${PHONE.replace(/\s/g, '')}`} className="flex items-center gap-1.5 py-1.5 underline underline-offset-4 decoration-white/30">
             <Phone size={12} />
             <span className="underline underline-offset-4 decoration-white/30">+966 58 118 6819</span>
           </a>
