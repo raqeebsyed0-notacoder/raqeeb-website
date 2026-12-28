@@ -67,7 +67,7 @@
       "contribution": "Console design and build, the reconciliation logic, the per-client workspace, and the ingest pipeline.",
       "verified": "Repository README (2026-10-20): operations and market intelligence tracks, local SQLite per client, client-scoped API. Two demo videos and the interactive diagrams are on disk.",
       "limits": "Demo-local by design: approving an action mutates demo state only, and email, OneDrive and Telegram are blocked stubs that refuse to deliver. No production client data is in the repository.",
-      "links": [{ "label": "Operations architecture", "url": "assets/ai/diagrams/orio/orio-operations.html" }, { "label": "Market intelligence dataflow", "url": "assets/ai/diagrams/orio/orio-market-intel.html" }, { "label": "Repository", "url": "https://github.com/raqeebsyed0-notacoder/orio" }],
+      "links": [{ "label": "Operations architecture", "url": "assets/ai/diagrams/orio/orio-operations.html" }, { "label": "Market intelligence dataflow", "url": "assets/ai/diagrams/orio/orio-market-intel.html" }, { "label": "Repository", "url": "https://github.com/raqeebsyed0-notacoder/operations-marketing-plugin" }],
       "seo": "OrIO Operations — Drilling Operations Console | Raqeeb Hussain",
       "meta": "Operations console for a drilling services pilot: rig, well and job-cycle tracking, document reconciliation, exception handling, and a separate market intelligence track."
     },
