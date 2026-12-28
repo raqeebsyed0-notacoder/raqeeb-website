@@ -129,7 +129,7 @@ export default function CategoryPage() {
         'Full identity document as the deliverable, not a logo file',
       ],
       process: 'Diagnose the business and audience, define the system on one page (input, decision, output, owner), then design the system before production. The rules keep the system consistent once the client team touches them.',
-      cta: 'Two identities shipped so far, each with a full document. If your team needs rules it can actually follow, tell me who applies the identity and where it breaks today.',
+      cta: 'Two identities shipped so far: one full identity document and one wordmark with a supporting layout system. If your team needs rules it can actually follow, tell me who applies the identity and where it breaks today.',
     },
     'presentation-design': {
       hero: 'A presentation carries a decision. The design job is to make the argument visible in the order the audience needs it, and to build slides that survive being read aloud, projected, or left behind as a document.',
@@ -147,7 +147,7 @@ export default function CategoryPage() {
         'Leave-behind documents that still read clearly after the meeting',
       ],
       process: 'Define the decision, the audience order and what must stay legible at distance, then design the system around evidence before argument where technical content is involved.',
-      cta: `${presentationProjectCount} presentation projects, from a 26-page technical proposal to a 40-page corporate brochure. Tell me the decision the deck has to carry and who reads it in the room.`,
+      cta: `${presentationProjectCount} presentation projects, from a 4-page deck to a 40-page corporate brochure, including a 26-page technical proposal. Tell me the decision the deck has to carry and who reads it in the room.`,
     },
     'social-media': {
       hero: `Campaign creative is a constraint problem: one message, one product, one grid, and a brand that must stay recognisable after the fourth asset. ${socialProjectCount} campaigns kept as sets rather than singles.`,
@@ -170,7 +170,7 @@ export default function CategoryPage() {
       groups: [
         { label: 'Website design and layout', slugs: ['euphoria-website', 'grc', 'marsa-atelier', 'najd-sands', 'bluefield-glass', 'ajdan-presentation'] },
       ],
-      leadSlug: 'grc',
+      leadSlug: 'euphoria-website',
       capabilities: [
         'Positioning and page structure',
         'Information hierarchy',

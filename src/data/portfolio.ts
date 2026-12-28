@@ -28,7 +28,7 @@ export const categories: Category[] = [
     sourceFolder: 'E:\\Portfolio\\Brand Identity',
   
     lede: 'Identity work is system work: a mark, a palette, a type scale and the rules that keep them consistent once the client\'s team touches them.',
-    note: 'Two identities. Both shipped with a full document, not a logo file.',
+    note: 'Two identities: one full document, one wordmark and layout system.',
     seoTitle: 'Brand Identity Work: Logo Systems and Visual Language | Raqeeb Hussain',
     seoDescription: 'Brand identity projects: Buyology brand document, Euphoria Experiences identity. Logo systems, colour, typography and application.',
   },
@@ -41,7 +41,7 @@ export const categories: Category[] = [
     sourceFolder: 'E:\\Portfolio\\Presentations',
   
     lede: 'A presentation carries a decision. The design job is to make the argument visible in the order the audience needs it, on a slide that survives being read out loud.',
-    note: 'Eight presentation entries, from a 26-page technical proposal to a 40-page corporate brochure.',
+    note: 'Eight presentation entries, from a 4-page deck to a 40-page corporate brochure, including a 26-page technical proposal.',
     seoTitle: 'Presentation Design: Proposals, Event Decks, Brochures | Raqeeb Hussain',
     seoDescription: `Eight presentation entries: technical proposals, event decks, brand proposals and corporate brochures for Flowserve, Blaize, Trillium, White Graphics and others.`,
   },
@@ -80,7 +80,7 @@ export const categories: Category[] = [
     sourceFolder: 'E:\\Portfolio\\AI & Automation',
   
     lede: 'Systems I designed, built and run. Each one starts from a business problem, not from a model: who does the work now, what it costs, and what a machine can honestly take over.',
-    note: `${aiStatusCounts.Running} of these are running today, ${aiStatusCounts.Pilot} are pilots and ${aiStatusCounts.Paused} ${aiStatusCounts.Paused === 1 ? 'is' : 'are'} paused. Each card states which.`,
+    note: `${aiStatusCounts.Running} of these are running today, ${aiStatusCounts.Pilot} ${aiStatusCounts.Pilot === 1 ? 'is a pilot' : 'are pilots'} and ${aiStatusCounts.Paused} ${aiStatusCounts.Paused === 1 ? 'is' : 'are'} paused. Each card states which.`,
     seoTitle: 'AI and Automations: Agent Fleets, Automation, Integration | Raqeeb Hussain',
     seoDescription: `${aiProjects.length} AI systems built and run by Raqeeb Hussain: agent fleet, skills library, LeadJin lead generation, Operations & Marketing plugin, approval inbox, plugin integration, runtime integration and automations.`,
   },
@@ -941,7 +941,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Websites',
     year: 2026,
     client: 'Euphoria Experiences',
-    description: 'Agency website design at desktop and large resolutions.',
+    description: 'Agency website design at desktop resolution.',
     thumbnail: 'assets/websites/live/euphoria.jpg',
     cardImage: 'assets/websites/live/euphoria-card.webp',
     slideImage: 'assets/websites/live/euphoria.jpg',
@@ -961,7 +961,7 @@ export const projects: Project[] = [
   
     eyebrow: 'WEBSITE DESIGN · 2026',
     lede: 'The agency site: positioning, page structure and visual system, captured at desktop scale.',
-    facts: 'Design and layout direction; captures at desktop and large resolution.',
+    facts: 'Design and layout direction; captured at desktop resolution.',
     look: 'The first screen: what a visitor is supposed to conclude in five seconds.',
     seoTitle: 'Euphoria Experiences Website Design | Raqeeb Hussain',
     seoDescription: 'Euphoria Experiences website: structure, hierarchy and visual system for the agency\'s own site.',
@@ -1001,7 +1001,7 @@ export const projects: Project[] = [
   
     eyebrow: 'WEBSITE ITERATIONS · 2026 · 3 VERSIONS',
     lede: 'Three iterations of the same corporate site, shown as a sequence. The value is the comparison, not any single version.',
-    facts: '3 iterations, 5 captures.',
+    facts: '3 iterations, 4 captures.',
     look: 'What changed between v1 and v3, and what was deliberately kept.',
     seoTitle: 'GRC Website Iterations | Raqeeb Hussain',
     seoDescription: 'Three iterations of the GRC corporate website, shown as a design evolution rather than a single final screen.',
@@ -1037,7 +1037,7 @@ export const projects: Project[] = [
   
     eyebrow: 'WEBSITE CONCEPT · 2026',
     lede: 'A concept for an architecture and interiors studio, where the work itself must be the interface.',
-    facts: 'Design concept and layout direction, 4 captures.',
+    facts: 'Design concept and layout direction, 3 captures.',
     look: 'How much chrome the design removes so the project photography leads.',
     seoTitle: 'Marsa Atelier Website Concept | Raqeeb Hussain',
     seoDescription: 'Website concept for Marsa Atelier, an architecture and interiors studio: photography-led structure and layout direction.',
@@ -1073,7 +1073,7 @@ export const projects: Project[] = [
   
     eyebrow: 'WEBSITE CONCEPT · 2026 · ALULA',
     lede: 'A luxury desert resort concept for AlUla, where the site has to sell a place before a room.',
-    facts: 'Design concept and layout direction, 4 captures.',
+    facts: 'Design concept and layout direction, 3 captures.',
     look: 'Whether the landscape does the persuasion and the interface stays out of its way.',
     seoTitle: 'Najd Sands Website Concept, AlUla | Raqeeb Hussain',
     seoDescription: 'Website concept for Najd Sands, a luxury desert resort in AlUla: landscape-led structure and layout direction.',
@@ -1156,13 +1156,13 @@ export const websiteProjectCount = projects.filter((p) => p.category === 'websit
 
 const brandCategory = categories.find((c) => c.id === 'brand-identity')
 if (brandCategory) {
-  brandCategory.note = `${brandProjectCount} identities. Both shipped with a full document, not a logo file.`
+  brandCategory.note = `${brandProjectCount} identities: one full document, one wordmark and layout system.`
   brandCategory.seoDescription = `${brandProjectCount} brand identity projects: Buyology brand document, Euphoria Experiences identity. Logo systems, colour, typography and application.`
 }
 
 const presentationCategory = categories.find((c) => c.id === 'presentation')
 if (presentationCategory) {
-  presentationCategory.note = `${presentationProjectCount} presentation entries, from a 26-page technical proposal to a 40-page corporate brochure.`
+  presentationCategory.note = `${presentationProjectCount} presentation entries, from a 4-page deck to a 40-page corporate brochure, including a 26-page technical proposal.`
   presentationCategory.seoDescription = `${presentationProjectCount} presentation entries: technical proposals, event decks, brand proposals and corporate brochures for Flowserve, Blaize, Trillium, White Graphics and others.`
 }
 
