@@ -1,4 +1,5 @@
 import type { AiProject } from './types'
+import { asset } from '../lib/assets'
 
 /**
  * In-house products — the operating business behind the AI systems catalogue.
@@ -7,7 +8,7 @@ import type { AiProject } from './types'
  * Statuses are literal: Live / Pilot / Prototype. Roadmap items live in `limits`,
  * never in `how`.
  */
-export const products: AiProject[] = [
+const productsRaw: AiProject[] = [
   {
     id: 'leadjin-product',
     title: 'LEADJIN',
@@ -114,3 +115,13 @@ export const products: AiProject[] = [
     seoDescription: 'CashFlowEngine is a standalone AI CFO prototype on Hermes Agent: specialist financial workflows investigate, verify findings and prepare recommendations for a human director, with sample data and simulated sends.',
   },
 ]
+
+// Asset paths are stored relative to the site root (assets/...); make them
+// root-relative once so every route resolves them (relative paths break on
+// real path routes).
+export const products: AiProject[] = productsRaw.map((p) => ({
+  ...p,
+  architecture: asset(p.architecture),
+  architectureCard: asset(p.architectureCard),
+  screenshots: p.screenshots.map(asset),
+}))

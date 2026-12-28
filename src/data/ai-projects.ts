@@ -3,8 +3,9 @@
  * Status vocabulary per audit: Running / Pilot / Paused.
  */
 import type { AiProject } from './types';
+import { asset } from '../lib/assets';
 
-export const aiProjects: AiProject[] = [
+const aiProjectsRaw: AiProject[] = [
   {
     id: 'agent-fleet',
     title: 'AGENT FLEET',
@@ -260,6 +261,13 @@ export const aiProjects: AiProject[] = [
     seoDescription: 'How automated workflows are specified and run: trigger, input, processing, output and the human step, with the honest state of the current scheduler.',
   },
 ];
+
+export const aiProjects: AiProject[] = aiProjectsRaw.map((p) => ({
+  ...p,
+  architecture: asset(p.architecture),
+  architectureCard: asset(p.architectureCard),
+  screenshots: p.screenshots.map(asset),
+}));
 
 export function getAiProject(slug: string): AiProject | undefined {
   return aiProjects.find((p) => p.slug === slug);
