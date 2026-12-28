@@ -195,9 +195,9 @@ export default function SqueezeCarousel({
               {currentSlide.subtitle}
             </p>
           )}
-          <h3 className="text-sm sm:text-base font-semibold text-white leading-snug">
+          <p className="text-sm sm:text-base font-semibold text-white leading-snug">
             {currentSlide.title}
-          </h3>
+          </p>
         </div>
 
         {/* Slide info overlay (custom overlay content only) */}
@@ -210,21 +210,26 @@ export default function SqueezeCarousel({
 
       {/* Controls */}
       {controls && (
-        <div className="flex items-center justify-between px-5 sm:px-6 md:px-10 lg:px-14 mt-4">
-          <div className="flex gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-6 md:px-10 lg:px-14 mt-4">
+          <div className="flex min-w-0 flex-wrap gap-2">
             {slides.map((_, index) => (
               <button
                 key={index}
+                type="button"
                 onClick={() => goTo(index, index > activeIndex ? 'right' : 'left')}
-                className={`h-1 rounded-full transition-all duration-300 ${
-                  index === activeIndex ? 'w-8 bg-white' : 'w-2 bg-white/50 hover:bg-white/50'
-                }`}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 aria-label={`Go to slide ${index + 1}`}
                 aria-current={index === activeIndex ? true : undefined}
-              />
+              >
+                <span
+                  className={`h-1 rounded-full transition-all duration-300 ${
+                    index === activeIndex ? 'w-8 bg-white' : 'w-2 bg-white/50 hover:bg-white/50'
+                  }`}
+                />
+              </button>
             ))}
           </div>
-          <div className="flex gap-2">
+          <div className="ml-auto flex gap-2">
             <button
               onClick={handlePrev}
               className="w-10 h-10 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-colors"

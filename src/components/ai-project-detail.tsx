@@ -289,7 +289,7 @@ export default function AiProjectDetail({ project, categorySlug, catalogue }: Ai
           {prev ? (
             <Link
               to={`/projects/${categorySlug}/${prev.slug}`}
-              className="flex items-center gap-3 text-white/60 hover:text-white transition-colors"
+              className="flex items-center gap-3 text-white/60 hover:text-white transition-colors min-h-11"
             >
               <ArrowLeft className="w-5 h-5" />
               <span className="text-sm uppercase tracking-wide">{prev.title}</span>
@@ -300,7 +300,7 @@ export default function AiProjectDetail({ project, categorySlug, catalogue }: Ai
           {next ? (
             <Link
               to={`/projects/${categorySlug}/${next.slug}`}
-              className="flex items-center gap-3 text-white/60 hover:text-white transition-colors"
+              className="flex items-center gap-3 text-white/60 hover:text-white transition-colors min-h-11"
             >
               <span className="text-sm uppercase tracking-wide">{next.title}</span>
               <ArrowRight className="w-5 h-5" />

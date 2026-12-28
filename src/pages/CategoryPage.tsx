@@ -282,7 +282,7 @@ export default function CategoryPage() {
           </p>
         )}
 
-        {cat.note && category !== 'products' && !(category === 'websites' && slides.length > 0) && (
+        {cat.note && category !== 'products' && (
           <p className="mt-8 text-sm text-white/50">{cat.note}</p>
         )}
 

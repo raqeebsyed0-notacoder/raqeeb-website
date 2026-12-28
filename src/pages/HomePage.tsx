@@ -1,6 +1,7 @@
 import { aiProjects } from '../data/ai-projects'
 import { categories, products, projects } from '../data/portfolio'
 import { Navbar } from '../components/Layout'
+import { SkipLink } from '../components/SkipLink'
 
 // Third-party host asset (CloudFront CDN): kept exactly as-is, do not replace with an image
 const featuredAiOrder = ['agent-fleet', 'leadjin-portal']
@@ -49,6 +50,7 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen w-full bg-black text-white">
+      <SkipLink />
       {/* Hero: the video is bounded to this section, and everything below it
           stays in normal document flow after the section closes */}
       <section className="relative overflow-hidden">
@@ -138,7 +140,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <main className="px-5 sm:px-6 md:px-10 lg:px-14 pb-16">
+      <main id="main" tabIndex={-1} className="px-5 sm:px-6 md:px-10 lg:px-14 pb-16">
         {/* Featured Work: AI systems with statuses, then design pieces */}
         <div className="mt-16">
           <h2 className="text-xs uppercase tracking-[0.3em] text-white/50 mb-8">
