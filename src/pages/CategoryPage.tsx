@@ -168,7 +168,7 @@ export default function CategoryPage() {
     websites: {
       hero: 'Website work here is design and layout direction: structure, hierarchy and the visual system a build team can implement.',
       groups: [
-        { label: 'Website design and layout', slugs: ['euphoria-website', 'grc', 'marsa-atelier', 'najd-sands'] },
+        { label: 'Website design and layout', slugs: ['euphoria-website', 'grc', 'marsa-atelier', 'najd-sands', 'ajdan-presentation'] },
       ],
       leadSlug: 'grc',
       capabilities: [

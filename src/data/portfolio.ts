@@ -1112,6 +1112,39 @@ export const projects: Project[] = [
     seoTitle: 'Bluefield Glass Website: Integrated MEP, Doha | Raqeeb Hussain',
     seoDescription: 'Bluefield Glass: a bilingual glass-interface website for Bluefield Trading, Contracting and Services W.L.L., an integrated MEP contractor in Doha.',
   },
+  {
+    id: 'ajdan-presentation',
+    title: 'Ajdan Interactive Presentation',
+    slug: 'ajdan-presentation',
+    category: 'websites',
+    sourceFolder: 'E:\\Portfolio\\Websites',
+    year: 2026,
+    client: 'Ajdan',
+    description: 'Interactive presentation for Ajdan: one fixed film behind scrolling content, English and Arabic, WhatsApp triage and a capacity simulator.',
+    thumbnail: 'assets/websites/ajdan/ajdan@1440w.jpg',
+    cardImage: 'assets/websites/ajdan/ajdan-card.webp',
+    slideImage: 'assets/websites/ajdan/ajdan@1440w.jpg',
+    slideSubtitle: 'interactive presentation for Ajdan',
+    slideAspectRatio: '1440 / 900',
+    slideObjectFit: 'cover',
+    liveUrl: 'https://ajdan-presentation.vercel.app',
+    liveFront: 'assets/websites/ajdan/ajdan@1440w.jpg',
+    media: [
+      'assets/websites/ajdan/ajdan@1440w.jpg',
+      'assets/websites/ajdan/ajdan-mirror@1440w.jpg',
+      'assets/websites/ajdan/ajdan-mobile@750w.jpg',
+      'assets/websites/ajdan/ajdan-close@1440w.jpg',
+    ],
+    mediaTypes: ['image'],
+    originalFiles: [],
+
+    eyebrow: 'INTERACTIVE PRESENTATION · LIVE · 2026',
+    lede: 'A fixed noon-to-night film runs behind the page while content scrolls over it, in English and Arabic, to earn a 15 minute diagnostic conversation and a WhatsApp handoff.',
+    facts: 'One page: opening, who we are, public mirror numbers, a WhatsApp example labelled as an assumption, five MCQ taps, a capacity simulator, support now and future, an Arabic quote, and a close with an insight box and a prefilled WhatsApp button. Defaults: 270 messages a week, 2.2x surge, 12 minutes per buyer and 8 advisors; the page rounds the result to about 120 hours of hand work and about 85 hours back. The page labels the film as a made-up Gulf coast concept, not a real Ajdan project.',
+    look: 'The first screen: a claim in one line, a film behind it, and a clear reason to scroll.',
+    seoTitle: 'Ajdan Interactive Presentation | Raqeeb Hussain',
+    seoDescription: 'Ajdan interactive presentation: a fixed noon-to-night film behind scrolling content in English and Arabic, a WhatsApp triage flow with a labelled example, and a capacity simulator.',
+  },
 ];
 
 
@@ -1141,7 +1174,7 @@ if (socialCategory) {
 
 const websitesCategory = categories.find((c) => c.id === 'websites')
 if (websitesCategory) {
-  websitesCategory.seoDescription = `${websiteProjectCount} website entries (GRC shown as three iterations): Euphoria Experiences, GRC, Marsa Atelier, Najd Sands and Bluefield Glass. Design and layout direction.`
+  websitesCategory.seoDescription = `${websiteProjectCount} website entries (GRC shown as three iterations): Euphoria Experiences, GRC, Marsa Atelier, Najd Sands, Bluefield Glass and Ajdan. Design and layout direction.`
 }
 
 export function getProjectsByCategory(categorySlug: string): Project[] {
