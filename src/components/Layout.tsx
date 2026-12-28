@@ -152,7 +152,8 @@ export function Footer() {
     <footer className="mt-4 sm:mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-4 pt-4 border-t border-white/10">
       <p className="text-xs text-white/70">
         Available for freelance, contract and full-time opportunities. {' '}
-        <a href="mailto:raqeebsyed0@gmail.com" className="text-red-500 transition-colors hover:text-red-400">Let's talk</a>
+        <a href="mailto:raqeebsyed0@gmail.com" className="text-red-500 transition-colors hover:text-red-400">Let's talk</a>.{' '}
+        <a href="/assets/resume/raqeeb-hussain-resume.pdf" download className="underline underline-offset-4 decoration-white/30 transition-colors hover:text-white">Download resume (PDF)</a>
       </p>
       <p className="text-xs text-white/70 sm:text-right">
         Brand Identity &bull; Presentations &bull; Social Media &bull; Websites &bull; AI and Automations &bull; In-House Products

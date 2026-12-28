@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { aiProjects } from '../data/ai-projects'
 import { categories, products, projects } from '../data/portfolio'
 import { Navbar } from '../components/Layout'
@@ -24,28 +25,13 @@ export default function HomePage() {
   const socialCount = projects.filter((p) => p.category === 'social-media').length
   const websiteCount = projects.filter((p) => p.category === 'websites').length
 
-  const aiCapabilities = [
-    'Agent fleet and role design',
-    'Reusable skill libraries',
-    'Human approval layers',
-    'Runtime configuration and model routing',
-    'Scheduled automation (Paused)',
-  ]
-
-  const designCapabilities = [
-    'Brand identity documents',
-    'Presentation and proposal design',
-    'Campaign sets',
-    'Website layout direction',
-  ]
-
   const routingLinks = [
-    { label: 'AI and Automations', count: aiProjects.length, unit: 'systems', href: '#/projects/ai' },
-    { label: 'In-House Products', count: products.length, unit: 'products', href: '#/projects/products' },
-    { label: 'Brand Identity', count: brandCount, unit: 'projects', href: '#/projects/brand-identity' },
-    { label: 'Presentation Design', count: presentationCount, unit: 'projects', href: '#/projects/presentation-design' },
-    { label: 'Social Media', count: socialCount, unit: 'projects', href: '#/projects/social-media' },
-    { label: 'Websites', count: websiteCount, unit: 'projects', href: '#/projects/websites' },
+    { label: 'AI and Automations', count: aiProjects.length, unit: 'systems', to: '/projects/ai' },
+    { label: 'In-House Products', count: products.length, unit: 'products', to: '/projects/products' },
+    { label: 'Brand Identity', count: brandCount, unit: 'projects', to: '/projects/brand-identity' },
+    { label: 'Presentation Design', count: presentationCount, unit: 'projects', to: '/projects/presentation-design' },
+    { label: 'Social Media', count: socialCount, unit: 'projects', to: '/projects/social-media' },
+    { label: 'Websites', count: websiteCount, unit: 'projects', to: '/projects/websites' },
   ]
 
   return (
@@ -99,37 +85,38 @@ export default function HomePage() {
             <div className="mt-3 -mb-3 -mx-3 max-w-[calc(48rem+1.5rem)] rounded-lg bg-black/35 px-3 py-3 backdrop-blur-sm">
               <p className="text-lg text-white/80 max-w-3xl">
                 {aiProjects.length} AI systems and {projects.length} design
-                projects: agent fleets, reusable skills and approval layers
-                alongside brand identities, presentations, campaign sets and
-                website direction.
+                projects: graphic design, brand identity, marketing collateral
+                and campaign sets alongside agent fleets, reusable skills and
+                approval layers.
               </p>
 
               <p className="mt-6 text-sm leading-relaxed text-white/70 max-w-3xl">
-                I came to AI through design and sales, not through a research lab.
-                Visual communication taught me to structure information so a
-                decision becomes obvious. Client work taught me what a business needs
-                before it needs a tool. I turn that into products and systems:
-                requirements and workflows defined before code, agents built against
-                real repositories, and the result checked before it ships. Automation
-                belongs in the same picture only where the trigger, input and output
-                are known.
+                I came to AI through graphic design, visual communication and sales,
+                not through a research lab. Brand identity work taught me to
+                structure information so a decision becomes obvious. Client
+                work taught me what a business needs before it needs a tool.
+                I turn that into AI systems and products: requirements and
+                workflows defined before code, agents built against real
+                repositories, and the result checked before it ships.
+                Automation belongs in the same picture only where the trigger,
+                input and output are known.
               </p>
             </div>
 
             {/* Dual CTAs, one for each half of the practice */}
             <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href="#/projects/ai"
+              <Link
+                to="/projects/ai"
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm tracking-wide uppercase bg-white text-black hover:bg-white/90 transition-colors"
               >
                 See the AI work
-              </a>
-              <a
-                href="#/projects"
+              </Link>
+              <Link
+                to="/projects"
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm tracking-wide uppercase border border-white/20 hover:border-white/40 transition-colors"
               >
                 See the design work
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -148,9 +135,9 @@ export default function HomePage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {featuredAi.map((p) => (
-              <a
+              <Link
                 key={p.slug}
-                href={`#/projects/ai/${p.slug}`}
+                to={`/projects/ai/${p.slug}`}
                 className="group flex flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0a0a0a] transition-all hover:border-white/30 hover:bg-neutral-950"
               >
                 <div className="aspect-video overflow-hidden bg-[#090f20]">
@@ -172,12 +159,12 @@ export default function HomePage() {
                     {p.summary}
                   </p>
                 </div>
-              </a>
+              </Link>
             ))}
             {featuredDesign.map((p) => (
-              <a
+              <Link
                 key={p.slug}
-                href={`#/projects/${categorySlug(p.category)}/${p.slug}`}
+                to={`/projects/${categorySlug(p.category)}/${p.slug}`}
                 className="group flex flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0a0a0a] transition-all hover:border-white/30 hover:bg-neutral-950"
               >
                 <div className="aspect-video overflow-hidden bg-neutral-900">
@@ -199,71 +186,100 @@ export default function HomePage() {
                     {p.description}
                   </p>
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
 
-        {/* Capabilities: two groups, one for each half of the practice */}
+        {/* Capabilities: one section, three connected blocks */}
         <div className="mt-16">
           <h2 className="text-xs uppercase tracking-[0.3em] text-white/50 mb-8">
             Capabilities
           </h2>
 
-          <div>
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="rounded-lg border border-white/10 p-4 bg-[#0a0a0a]/50">
               <h3 className="text-sm uppercase tracking-[0.25em] text-white">
-                AI capabilities
+                Creative &amp; Design
               </h3>
-              <p className="text-xs uppercase tracking-widest text-white/50">
-                {aiProjects.length} AI systems
+              <p className="mt-1 text-xs uppercase tracking-widest text-white/50">
+                {projects.length} design projects
               </p>
+              <ul className="mt-3 space-y-1.5 text-sm text-white/80">
+                {[
+                  'Graphic Design',
+                  'Brand Identity',
+                  'Visual Communication',
+                  'Advertising',
+                  'Art Direction',
+                  'Marketing Collateral',
+                ].map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
-            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {aiCapabilities.map((cap) => (
-                <div
-                  key={cap}
-                  className="rounded-lg border border-white/10 p-4 bg-[#0a0a0a]/50"
-                >
-                  <p className="text-sm text-white/80">{cap}</p>
-                </div>
-              ))}
+
+            <div className="rounded-lg border border-white/10 p-4 bg-[#0a0a0a]/50">
+              <h3 className="text-sm uppercase tracking-[0.25em] text-white">
+                Marketing &amp; Commercial
+              </h3>
+              <p className="mt-1 text-xs uppercase tracking-widest text-white/50">
+                Campaigns, sales and client work
+              </p>
+              <ul className="mt-3 space-y-1.5 text-sm text-white/80">
+                {[
+                  'Marketing Communications',
+                  'Campaign Design',
+                  'Business Development',
+                  'Sales Presentations',
+                  'Client Engagement',
+                ].map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
-            <a
-              href="#/projects/ai"
-              className="mt-4 inline-block text-sm text-white/70 underline underline-offset-4 hover:text-white transition-colors"
-            >
-              See AI and Automations
-            </a>
+
+            <div className="rounded-lg border border-white/10 p-4 bg-[#0a0a0a]/50">
+              <h3 className="text-sm uppercase tracking-[0.25em] text-white">
+                AI &amp; Digital Products
+              </h3>
+              <p className="mt-1 text-xs uppercase tracking-widest text-white/50">
+                {aiProjects.length} AI systems, {products.length} products
+              </p>
+              <ul className="mt-3 space-y-1.5 text-sm text-white/80">
+                {[
+                  'AI Implementation',
+                  'Product Design',
+                  'Lead Generation',
+                  'Automation',
+                  'Agent Systems',
+                  'Digital Experience',
+                ].map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          <div className="mt-12">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h3 className="text-sm uppercase tracking-[0.25em] text-white">
-                Design systems
-              </h3>
-              <p className="text-xs uppercase tracking-widest text-white/50">
-                {projects.length} design projects: {brandCount} brand identity,{' '}
-                {presentationCount} presentation, {socialCount} social media,{' '}
-                {websiteCount} websites
-              </p>
-            </div>
-            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {designCapabilities.map((cap) => (
-                <div
-                  key={cap}
-                  className="rounded-lg border border-white/10 p-4 bg-[#0a0a0a]/50"
-                >
-                  <p className="text-sm text-white/80">{cap}</p>
-                </div>
-              ))}
-            </div>
-            <a
-              href="#/projects"
-              className="mt-4 inline-block text-sm text-white/70 underline underline-offset-4 hover:text-white transition-colors"
+          <div className="mt-4 flex flex-wrap gap-4">
+            <Link
+              to="/projects"
+              className="text-sm text-white/70 underline underline-offset-4 hover:text-white transition-colors"
             >
               See all design work
-            </a>
+            </Link>
+            <Link
+              to="/projects/ai"
+              className="text-sm text-white/70 underline underline-offset-4 hover:text-white transition-colors"
+            >
+              See AI and Automations
+            </Link>
+            <Link
+              to="/resume"
+              className="text-sm text-white/70 underline underline-offset-4 hover:text-white transition-colors"
+            >
+              See the resume
+            </Link>
           </div>
         </div>
 
@@ -279,15 +295,15 @@ export default function HomePage() {
           </p>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {routingLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
+              <Link
+                key={link.to}
+                to={link.to}
                 className="rounded-lg border border-white/10 p-4 bg-[#0a0a0a]/50 hover:border-white/30 transition-colors"
               >
                 <p className="text-sm text-white/80">
                   {link.label} ({link.count} {link.unit})
                 </p>
-              </a>
+              </Link>
             ))}
           </div>
         </div>

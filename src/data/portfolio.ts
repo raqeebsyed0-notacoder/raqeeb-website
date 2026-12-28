@@ -24,10 +24,10 @@ export const categories: Category[] = [
     slug: 'brand-identity',
     title: 'Brand Identity',
     shortTitle: 'Brand',
-    description: 'Logo systems, visual identity, packaging and brand guidelines for companies across sectors.',
+    description: 'Logo systems, visual identity, packaging, brand guidelines and advertising creative for companies across sectors.',
     sourceFolder: 'E:\\Portfolio\\Brand Identity',
   
-    lede: 'Identity work is system work: a mark, a palette, a type scale and the rules that keep them consistent once the client\'s team touches them.',
+    lede: 'Identity work is system work: a mark, a palette, a type scale and the rules that keep them consistent once the client\'s team touches them, and the advertising and visual systems that carry the identity into future work.',
     note: 'Two identities: one full document, one wordmark and layout system.',
     seoTitle: 'Brand Identity Work: Logo Systems and Visual Language | Raqeeb Hussain',
     seoDescription: 'Brand identity projects: Buyology brand document, Euphoria Experiences identity. Logo systems, colour, typography and application.',
@@ -37,10 +37,10 @@ export const categories: Category[] = [
     slug: 'presentation-design',
     title: 'Presentation Design',
     shortTitle: 'Deck',
-    description: 'Executive presentations, event decks, proposals and corporate brochures.',
+    description: 'Executive presentations, event decks, commercial proposals, event branding and corporate brochures.',
     sourceFolder: 'E:\\Portfolio\\Presentations',
   
-    lede: 'A presentation carries a decision. The design job is to make the argument visible in the order the audience needs it, on a slide that survives being read out loud.',
+    lede: 'A presentation carries a decision. The design job is to make the argument visible in the order the audience needs it, on a slide that survives being read out loud; Commercial Proposals and Event Branding follow the same rule.',
     note: 'Eight presentation entries, from a 4-page deck to a 40-page corporate brochure, including a 26-page technical proposal.',
     seoTitle: 'Presentation Design: Proposals, Event Decks, Brochures | Raqeeb Hussain',
     seoDescription: `Eight presentation entries: technical proposals, event decks, brand proposals and corporate brochures for Flowserve, Blaize, Trillium, White Graphics and others.`,
@@ -50,10 +50,10 @@ export const categories: Category[] = [
     slug: 'social-media',
     title: 'Social Media',
     shortTitle: 'Social',
-    description: 'Campaign creatives, editorial posters, e-commerce ad campaigns and social content systems.',
+    description: 'Digital advertising and campaign creative: social content systems, editorial posters and marketing design for brands and services.',
     sourceFolder: 'E:\\Portfolio\\Social Media',
   
-    lede: 'Campaign creative is a constraint problem: one message, one product, one grid, and a brand that must stay recognisable after the fourth asset.',
+    lede: 'Campaign creative is a constraint problem: one message, one product, one grid, and a brand that must stay recognisable after the fourth asset. Digital Advertising, Campaign Creative and Marketing Design are the same job at different formats.',
     note: 'Eleven campaign entries, mostly three assets each, kept as a set rather than singles.',
     seoTitle: 'Social Media and Campaign Creative | Raqeeb Hussain',
     seoDescription: 'Eleven social campaign entries across beauty, wellness, personal care and education: Arata, Dot & Key, Ustraa, Nirmalaya, Learnbay and more.',
@@ -63,10 +63,10 @@ export const categories: Category[] = [
     slug: 'websites',
     title: 'Websites',
     shortTitle: 'Web',
-    description: 'Digital experience design, website concepts and UI systems for brands and services.',
+    description: 'Digital design and website concepts for architecture, hospitality, corporate and commercial services brands: structure, hierarchy and a visual system a build team can implement.',
     sourceFolder: 'E:\\Portfolio\\Websites',
   
-    lede: 'Website work here is design and layout direction: structure, hierarchy and the visual system a build team can implement. Where a live site exists, it is linked.',
+    lede: 'Website work here is design and layout direction: structure, hierarchy and the visual system a build team can implement. Corporate Branding, Commercial Services, Digital Design, Hospitality, Resort Marketing and Destination Branding shape the brief; digital design carries it into the page. Where a live site exists, it is linked.',
     note: 'GRC is shown as three iterations; the evolution is the point.',
     seoTitle: 'Website Design Work: Agency, Corporate, Hospitality | Raqeeb Hussain',
     seoDescription: 'Website design work: agency, corporate, hospitality and interactive presentation entries. Design and layout direction.',
@@ -108,7 +108,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Brand Identity',
     year: 2025,
     client: 'Buyology',
-    description: 'Complete brand identity document including visual system, logo guidelines, color palette, typography framework, and brand applications.',
+    description: 'Complete brand identity document including visual system, logo guidelines, color palette, typography framework, and brand applications: Brand Identity, Advertising and Visual Systems in one 13-page document.',
     thumbnail: 'assets/projects/buyology/buyology-01.png',
     cardImage: 'assets/projects/buyology/buyology-01-card.webp',
     slideImage: 'assets/projects/buyology/buyology-banner.png',
@@ -137,11 +137,11 @@ export const projects: Project[] = [
     brandFonts: ['Biennale', 'Manrope'],
   
     eyebrow: 'BRAND IDENTITY · 2025 · 13-PAGE DOCUMENT',
-    lede: 'A complete identity system and the document that governs it. The deliverable is not the mark: it is the rule set the client\'s team follows after handover.',
+    lede: 'A complete identity system and the document that governs it. The deliverable is not the mark: it is the rule set the client\'s team follows after handover, and the Advertising and Visual Systems it carries into future work.',
     facts: '13 pages: logo construction, colour palette (#FF6B35, #1B3A5C, white, off-white), type pairing (Biennale + Manrope), and application examples.',
     look: 'How the orange is rationed across the document, and whether the type scale holds on the application pages.',
     seoTitle: 'Buyology Brand Identity System | Raqeeb Hussain',
-    seoDescription: 'Buyology brand identity: logo system, colour palette, Biennale and Manrope type framework, and application pages, delivered as a 13-page brand document.',
+    seoDescription: 'Buyology brand identity: logo system, colour palette, Biennale and Manrope type framework, and application pages, delivered as a 13-page brand document. Brand Identity, Advertising and Visual Systems.',
   },
   {
     id: 'euphoria-experiences-brand',
@@ -178,7 +178,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Presentations',
     year: 2025,
     client: 'Blaize',
-    description: 'Event booth commercial proposal design.',
+    description: 'Event booth commercial proposal design: Commercial Proposals and Event Branding for a 26-page technical proposal read by engineers and buyers.',
     thumbnail: 'assets/presentation/blaize/blaize-01.jpg',
     cardImage: 'assets/presentation/blaize/blaize-01-card.webp',
     slideImage: 'assets/presentation/blaize/blaize-01.jpg',
@@ -218,11 +218,11 @@ export const projects: Project[] = [
     originalFiles: ['E:\\\\Portfolio\\\\Presentations\\\\Blaize technical proposal.pdf'],
   
     eyebrow: 'TECHNICAL PROPOSAL · 2025 · 26 PAGES',
-    lede: 'A technical proposal has to be read by two audiences at once: the engineer checking the method and the buyer checking the risk. The layout carries both without splitting the document.',
+    lede: 'A technical proposal has to be read by two audiences at once: the engineer checking the method and the buyer checking the risk. Commercial Proposals and Event Branding carry both without splitting the document.',
     facts: '26 pages, including technical content pages and the visual system that holds them together.',
     look: 'Where the document switches between evidence and argument, and whether the reading order still works at page 20.',
     seoTitle: 'Blaize Event Booth Proposal Design | Raqeeb Hussain',
-    seoDescription: '26-page technical proposal for Blaize: layout and information design built for two audiences, technical reviewers and commercial decision makers.',
+    seoDescription: '26-page technical proposal for Blaize: Commercial Proposals and Event Branding, with layout and information design built for two audiences, technical reviewers and commercial decision makers.',
   },
   {
     id: 'chashmawala',
@@ -563,7 +563,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Social Media',
     year: 2023,
     client: 'Arata',
-    description: 'Social media creative campaign.',
+    description: 'Social media creative campaign for Arata: Digital Advertising and Campaign Creative held as one Marketing Design set across three assets.',
     thumbnail: 'assets/social/arata/arata-1.png',
     cardImage: 'assets/social/arata/arata-1-card.webp',
     slideImage: 'assets/social/arata/arata-1.png',
@@ -583,11 +583,11 @@ export const projects: Project[] = [
     ],
   
     eyebrow: 'CAMPAIGN CREATIVE · 2023 · 3 ASSETS',
-    lede: 'Three campaign assets for Arata, kept as a set: one message carried across formats rather than three unrelated posts.',
+    lede: 'Three campaign assets for Arata, kept as a set: one message carried across formats rather than three unrelated posts, with Digital Advertising and Campaign Creative in one Marketing Design system.',
     facts: '3 assets, 2023.',
     look: 'Whether the brand survives the crop: the same identity at feed, story and square.',
     seoTitle: 'Arata Campaign Creative | Raqeeb Hussain',
-    seoDescription: 'Three-asset social campaign for Arata (2023): one message carried across formats.',
+    seoDescription: 'Three-asset social campaign for Arata (2023): Digital Advertising and Campaign Creative in one Marketing Design set, one message carried across formats.',
   },
   {
     id: 'dot-and-key',
@@ -597,7 +597,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Social Media',
     year: 2023,
     client: 'Dot & Key',
-    description: 'Social media creative campaign.',
+    description: 'Social media creative campaign for Dot & Key: Campaign Creative and Digital Advertising held as one Marketing Design set across three beauty assets.',
     thumbnail: 'assets/social/dot-and-key/1.png',
     cardImage: 'assets/social/dot-and-key/1-card.webp',
     slideImage: 'assets/social/dot-and-key/1.png',
@@ -617,11 +617,11 @@ export const projects: Project[] = [
     ],
   
     eyebrow: 'CAMPAIGN CREATIVE · 2023 · 3 ASSETS',
-    lede: 'Beauty campaign creative where the product has to stay the hero across a set of three.',
+    lede: 'Beauty campaign creative where the product has to stay the hero across a set of three, with Campaign Creative and Digital Advertising sharing one Marketing Design system.',
     facts: '3 assets, 2023.',
     look: 'Product framing and how the type sits against a busy photographic background.',
     seoTitle: 'Dot & Key Campaign Creative | Raqeeb Hussain',
-    seoDescription: 'Three-asset beauty campaign for Dot & Key (2023), product-led framing across formats.',
+    seoDescription: 'Three-asset beauty campaign for Dot & Key (2023): Campaign Creative and Digital Advertising in one Marketing Design set, product-led framing across formats.',
   },
   {
     id: 'euphoria-campaign',
@@ -631,7 +631,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Social Media',
     year: 2026,
     client: 'Euphoria Experiences',
-    description: 'Editorial social media campaign for the agency brand.',
+    description: 'Editorial social media campaign for the agency brand: Campaign Creative and Marketing Design across four assets, built as an extendable template.',
     thumbnail: 'assets/social/euphoria/1.webp',
     cardImage: 'assets/social/euphoria/1-card.webp',
     slideImage: 'assets/social/euphoria/1.webp',
@@ -653,11 +653,11 @@ export const projects: Project[] = [
     ],
   
     eyebrow: 'EDITORIAL CAMPAIGN · 2026 · 4 ASSETS',
-    lede: 'The agency\'s own editorial voice: a campaign system rather than a single post, built to be extended.',
+    lede: 'The agency\'s own editorial voice: a campaign system rather than a single post, built to be extended, with Campaign Creative and Marketing Design carrying the same template across four assets.',
     facts: '4 assets, 2026.',
     look: 'The template logic: what stays fixed and what changes between assets.',
     seoTitle: 'Euphoria Experiences Campaign System | Raqeeb Hussain',
-    seoDescription: 'Four-asset editorial campaign for Euphoria Experiences (2026), built as an extendable template system.',
+    seoDescription: 'Four-asset editorial campaign for Euphoria Experiences (2026): Campaign Creative and Marketing Design in an extendable template system.',
   },
   {
     id: 'learnbay',
@@ -667,7 +667,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Social Media',
     year: 2022,
     client: 'Learnbay',
-    description: 'Social media creative campaign for Learnbay.',
+    description: 'Social media creative campaign for Learnbay: education Campaign Creative and Digital Advertising held as one Marketing Design set across three assets.',
     thumbnail: 'assets/social/learnbay/1.png',
     cardImage: 'assets/social/learnbay/1-card.webp',
     slideImage: 'assets/social/learnbay/1.png',
@@ -687,11 +687,11 @@ export const projects: Project[] = [
     ],
   
     eyebrow: 'CAMPAIGN CREATIVE · 2022 · 3 ASSETS',
-    lede: 'Education campaign creative, where the offer has to be legible before the brand is.',
+    lede: 'Education campaign creative, where the offer has to be legible before the brand is, with Campaign Creative and Digital Advertising sharing one Marketing Design set.',
     facts: '3 assets, 2022.',
     look: 'How much room the offer takes against the brand.',
     seoTitle: 'Learnbay Campaign Creative | Raqeeb Hussain',
-    seoDescription: 'Three-asset education campaign for Learnbay (2022): offer-first layout.',
+    seoDescription: 'Three-asset education campaign for Learnbay (2022): Campaign Creative and Digital Advertising in one Marketing Design set, offer-first layout.',
   },
   {
     id: 'new-herbs',
@@ -701,7 +701,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Social Media',
     year: 2023,
     client: 'New Herbs',
-    description: 'Social media creative campaign for New Herbs. The creative ran under the Just Herbs brand name.',
+    description: 'Social media creative campaign for New Herbs: wellness Campaign Creative and Digital Advertising held as one Marketing Design set across three assets. The creative ran under the Just Herbs brand name.',
     thumbnail: 'assets/social/new-herbs/1.png',
     cardImage: 'assets/social/new-herbs/1-card.webp',
     slideImage: 'assets/social/new-herbs/1.png',
@@ -721,11 +721,11 @@ export const projects: Project[] = [
     ],
   
     eyebrow: 'CAMPAIGN CREATIVE · 2023 · 3 ASSETS',
-    lede: 'Wellness campaign creative built around natural-product cues without tipping into cliché.',
+    lede: 'Wellness campaign creative built around natural-product cues without tipping into cliché, with Campaign Creative and Digital Advertising in one Marketing Design set.',
     facts: '3 assets, 2023.',
     look: 'Colour and texture choices against the product photography.',
     seoTitle: 'New Herbs Campaign Creative | Raqeeb Hussain',
-    seoDescription: 'Three-asset wellness campaign for New Herbs (2023).',
+    seoDescription: 'Three-asset wellness campaign for New Herbs (2023): Campaign Creative and Digital Advertising in one Marketing Design set.',
   },
   {
     id: 'nirmalaya',
@@ -735,7 +735,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Social Media',
     year: 2023,
     client: 'Nirmalaya',
-    description: 'Social media creative campaign for Nirmalaya.',
+    description: 'Social media creative campaign for Nirmalaya: fragrance Campaign Creative and Digital Advertising held as one Marketing Design set across three assets.',
     thumbnail: 'assets/social/nirmalaya/1.png',
     cardImage: 'assets/social/nirmalaya/1-card.webp',
     slideImage: 'assets/social/nirmalaya/1.png',
@@ -755,11 +755,11 @@ export const projects: Project[] = [
     ],
   
     eyebrow: 'CAMPAIGN CREATIVE · 2023 · 3 ASSETS',
-    lede: 'Incense and fragrance creative: the product is small, so the atmosphere does the selling.',
+    lede: 'Incense and fragrance creative: the product is small, so the atmosphere does the selling, with Campaign Creative and Digital Advertising in one Marketing Design set.',
     facts: '3 assets, 2023.',
     look: 'How much of the frame the product actually occupies.',
     seoTitle: 'Nirmalaya Campaign Creative | Raqeeb Hussain',
-    seoDescription: 'Three-asset fragrance campaign for Nirmalaya (2023).',
+    seoDescription: 'Three-asset fragrance campaign for Nirmalaya (2023): Campaign Creative and Digital Advertising in one Marketing Design set.',
   },
   {
     id: 'organic-b',
@@ -769,7 +769,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Social Media',
     year: 2023,
     client: 'Organic B',
-    description: 'Social media creative campaign for Organic B. Presented as run, poster copy reproduced from the original client creative.',
+    description: 'Social media creative campaign for Organic B: personal-care Campaign Creative and Digital Advertising held as one Marketing Design set across three assets. Presented as run, poster copy reproduced from the original client creative.',
     thumbnail: 'assets/social/organic-b/1.png',
     cardImage: 'assets/social/organic-b/1-card.webp',
     slideImage: 'assets/social/organic-b/1.png',
@@ -789,11 +789,11 @@ export const projects: Project[] = [
     ],
   
     eyebrow: 'CAMPAIGN CREATIVE · 2023 · 3 ASSETS',
-    lede: 'Personal-care campaign creative held together by one palette across the set.',
+    lede: 'Personal-care campaign creative held together by one palette across the set, with Campaign Creative and Digital Advertising sharing one Marketing Design system.',
     facts: '3 assets, 2023.',
     look: 'Palette consistency between assets, and the type treatment over it.',
     seoTitle: 'Organic B Campaign Creative | Raqeeb Hussain',
-    seoDescription: 'Three-asset personal care campaign for Organic B (2023).',
+    seoDescription: 'Three-asset personal care campaign for Organic B (2023): Campaign Creative and Digital Advertising in one Marketing Design set.',
   },
   {
     id: 'rustic-art',
@@ -803,7 +803,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Social Media',
     year: 2023,
     client: 'Rustic Art',
-    description: 'Social media creative campaign for Rustic Art.',
+    description: 'Social media creative campaign for Rustic Art: Campaign Creative and Digital Advertising held as one Marketing Design set across two assets.',
     thumbnail: 'assets/social/rustic-art/2.png',
     cardImage: 'assets/social/rustic-art/2-card.webp',
     slideImage: 'assets/social/rustic-art/2.png',
@@ -821,11 +821,11 @@ export const projects: Project[] = [
     ],
   
     eyebrow: 'CAMPAIGN CREATIVE · 2023 · 2 ASSETS',
-    lede: 'A two-asset campaign: the smallest set on the site, and the clearest test of whether a template holds.',
+    lede: 'A two-asset campaign: the smallest set on the site, and the clearest test of whether a template holds, with Campaign Creative and Digital Advertising in one Marketing Design set.',
     facts: '2 assets, 2023.',
     look: 'Whether two assets read as one campaign or as two posts.',
     seoTitle: 'Rustic Art Campaign Creative | Raqeeb Hussain',
-    seoDescription: 'Two-asset campaign for Rustic Art (2023).',
+    seoDescription: 'Two-asset campaign for Rustic Art (2023): Campaign Creative and Digital Advertising in one Marketing Design set.',
   },
   {
     id: 'satthwa',
@@ -835,7 +835,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Social Media',
     year: 2023,
     client: 'Satthwa',
-    description: 'Social media creative campaign for Satthwa.',
+    description: 'Social media creative campaign for Satthwa: personal-care Campaign Creative and Digital Advertising held as one Marketing Design set across three assets.',
     thumbnail: 'assets/social/satthwa/1.png',
     cardImage: 'assets/social/satthwa/1-card.webp',
     slideImage: 'assets/social/satthwa/1.png',
@@ -855,11 +855,11 @@ export const projects: Project[] = [
     ],
   
     eyebrow: 'CAMPAIGN CREATIVE · 2023 · 3 ASSETS',
-    lede: 'Personal-care campaign creative where the ingredient story drives the layout.',
+    lede: 'Personal-care campaign creative where the ingredient story drives the layout, with Campaign Creative and Digital Advertising sharing one Marketing Design set.',
     facts: '3 assets, 2023.',
     look: 'How the copy and the product share the frame.',
     seoTitle: 'Satthwa Campaign Creative | Raqeeb Hussain',
-    seoDescription: 'Three-asset personal care campaign for Satthwa (2023).',
+    seoDescription: 'Three-asset personal care campaign for Satthwa (2023): Campaign Creative and Digital Advertising in one Marketing Design set.',
   },
   {
     id: 'ustraa',
@@ -869,7 +869,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Social Media',
     year: 2023,
     client: 'Ustraa',
-    description: 'Social media creative campaign for Ustraa.',
+    description: 'Social media creative campaign for Ustraa: men\'s grooming Campaign Creative and Digital Advertising held as one Marketing Design set across three assets.',
     thumbnail: 'assets/social/ustraa/1.png',
     cardImage: 'assets/social/ustraa/1-card.webp',
     slideImage: 'assets/social/ustraa/1.png',
@@ -889,11 +889,11 @@ export const projects: Project[] = [
     ],
   
     eyebrow: 'CAMPAIGN CREATIVE · 2023 · 3 ASSETS',
-    lede: 'Men\'s grooming campaign creative: direct, product-forward, built for a fast scroll.',
+    lede: 'Men\'s grooming campaign creative: direct, product-forward, built for a fast scroll, with Campaign Creative and Digital Advertising in one Marketing Design set.',
     facts: '3 assets, 2023.',
     look: 'The hook in the first frame, before any reading happens.',
     seoTitle: 'Ustraa Campaign Creative | Raqeeb Hussain',
-    seoDescription: 'Three-asset men\'s grooming campaign for Ustraa (2023).',
+    seoDescription: 'Three-asset men\'s grooming campaign for Ustraa (2023): Campaign Creative and Digital Advertising in one Marketing Design set.',
   },
   {
     id: 'editorial-posters',
@@ -903,7 +903,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Social Media',
     year: 2026,
     client: 'Various brands',
-    description: 'Editorial and campaign poster designs for various brands.',
+    description: 'Editorial and campaign poster designs for various brands: Campaign Creative and Marketing Design across four posters.',
     thumbnail: 'assets/social/posters/photo_2026-09-11_03-41-43.jpg',
     cardImage: 'assets/social/posters/photo_2026-09-11_03-41-43-card.webp',
     slideImage: 'assets/social/posters/photo_2026-09-11_03-41-43.jpg',
@@ -925,11 +925,11 @@ export const projects: Project[] = [
     ],
   
     eyebrow: 'EDITORIAL POSTERS · 2026 · 4 ASSETS',
-    lede: 'Poster work across several brands, where the design carries the message without a product photograph to lean on.',
+    lede: 'Poster work across several brands, where the design carries the message without a product photograph to lean on, with Campaign Creative and Marketing Design as the system.',
     facts: '4 posters, 2026, multiple brands.',
     look: 'Type as the image: hierarchy, scale and negative space.',
     seoTitle: 'Editorial Poster Design | Raqeeb Hussain',
-    seoDescription: 'Editorial poster series (2026) across several brands, built on typographic hierarchy rather than product photography.',
+    seoDescription: 'Editorial poster series (2026) across several brands: Campaign Creative and Marketing Design built on typographic hierarchy rather than product photography.',
   },
 
   // ── WEBSITES ───────────────────────────────────────────────────
@@ -1014,7 +1014,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Websites',
     year: 2026,
     client: 'Marsa Atelier',
-    description: 'Architecture and interior design website concept for Marsa Atelier.',
+    description: 'Architecture and Interior Design website concept for Marsa Atelier: an architecture and interiors studio, with Luxury Branding carried into the structure and layout direction.',
     thumbnail: 'assets/websites/marsa-atelier-hero@1400w.jpg',
     cardImage: 'assets/websites/marsa-atelier-hero@1400w-card.webp',
     slideImage: 'assets/websites/marsa-atelier-hero@1400w.jpg',
@@ -1036,11 +1036,11 @@ export const projects: Project[] = [
     ],
   
     eyebrow: 'WEBSITE CONCEPT · 2026',
-    lede: 'A concept for an architecture and interiors studio, where the work itself must be the interface.',
+    lede: 'A concept for an architecture and interiors studio, where the work itself must be the interface. Luxury Branding sets how much the layout is allowed to say.',
     facts: 'Design concept and layout direction, 3 captures.',
     look: 'How much chrome the design removes so the project photography leads.',
     seoTitle: 'Marsa Atelier Website Concept | Raqeeb Hussain',
-    seoDescription: 'Website concept for Marsa Atelier, an architecture and interiors studio: photography-led structure and layout direction.',
+    seoDescription: 'Website concept for Marsa Atelier, an architecture and interiors studio: Architecture and Interior Design structure with Luxury Branding carried into the layout direction, photography-led.',
   },
   {
     id: 'najd-sands',
@@ -1050,7 +1050,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Websites',
     year: 2026,
     client: 'Najd Sands',
-    description: 'Luxury desert resort website concept for Najd Sands, AlUla.',
+    description: 'Luxury desert resort website concept for Najd Sands, AlUla: Hospitality and Resort Marketing shape a Destination Branding-led site where the place sells before the room.',
     thumbnail: 'assets/websites/live/najd.jpg',
     cardImage: 'assets/websites/live/najd-card.webp',
     slideImage: 'assets/websites/live/najd.jpg',
@@ -1072,11 +1072,11 @@ export const projects: Project[] = [
     ],
   
     eyebrow: 'WEBSITE CONCEPT · 2026 · ALULA',
-    lede: 'A luxury desert resort concept for AlUla, where the site has to sell a place before a room.',
+    lede: 'A luxury desert resort concept for AlUla, where the site has to sell a place before a room. Hospitality and Resort Marketing set the tone; Destination Branding carries it into the layout.',
     facts: 'Design concept and layout direction, 3 captures.',
     look: 'Whether the landscape does the persuasion and the interface stays out of its way.',
     seoTitle: 'Najd Sands Website Concept, AlUla | Raqeeb Hussain',
-    seoDescription: 'Website concept for Najd Sands, a luxury desert resort in AlUla: landscape-led structure and layout direction.',
+    seoDescription: 'Website concept for Najd Sands, a luxury desert resort in AlUla: Hospitality, Resort Marketing and Destination Branding carried into a landscape-led structure and layout.',
   },
   {
     id: 'bluefield-glass',
@@ -1086,7 +1086,7 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Websites',
     year: 2026,
     client: 'Bluefield For Trading and Contracting and Services W.L.L',
-    description: 'Live company website for an integrated MEP contractor in Doha: seven pages per language, glass interface over a WebGL hero.',
+    description: 'Live company website for an integrated MEP contractor in Doha: Corporate Branding, Commercial Services and Digital Design across seven pages per language, with a glass interface over a WebGL hero.',
     thumbnail: 'assets/websites/live/bluefield.jpg',
     cardImage: 'assets/websites/live/bluefield.jpg',
     slideImage: 'assets/websites/live/bluefield.jpg',
@@ -1106,11 +1106,11 @@ export const projects: Project[] = [
     originalFiles: [],
 
     eyebrow: 'WEBSITE DESIGN · LIVE · 2026',
-    lede: 'A dark glass system for an MEP contractor: the hero is drawn in WebGL, the content stays real text, and the same structure ships in English and Arabic.',
+    lede: 'A dark glass system for an MEP contractor: the hero is drawn in WebGL, the content stays real text, and Corporate Branding, Commercial Services and Digital Design ship in English and Arabic.',
     facts: 'Live site, 7 pages per language. Accessibility pass Dec 2026: contrast tokens raised to AA, 44px touch targets, visible focus, no-JS fallback.',
     look: 'The first screen: what a visitor is supposed to conclude in five seconds.',
     seoTitle: 'Bluefield Glass Website: Integrated MEP, Doha | Raqeeb Hussain',
-    seoDescription: 'Bluefield Glass: a bilingual glass-interface website for Bluefield Trading, Contracting and Services W.L.L., an integrated MEP contractor in Doha.',
+    seoDescription: 'Bluefield Glass: a bilingual glass-interface website for Bluefield Trading, Contracting and Services W.L.L., an integrated MEP contractor in Doha. Corporate Branding, Commercial Services and Digital Design across seven pages per language.',
   },
   {
     id: 'ajdan-presentation',
@@ -1157,24 +1157,24 @@ export const websiteProjectCount = projects.filter((p) => p.category === 'websit
 const brandCategory = categories.find((c) => c.id === 'brand-identity')
 if (brandCategory) {
   brandCategory.note = `${brandProjectCount} identities: one full document, one wordmark and layout system.`
-  brandCategory.seoDescription = `${brandProjectCount} brand identity projects: Buyology brand document, Euphoria Experiences identity. Logo systems, colour, typography and application.`
+  brandCategory.seoDescription = `${brandProjectCount} brand identity projects: Buyology brand document, Euphoria Experiences identity. Logo systems, colour, typography and application, plus Advertising and Visual Systems work.`
 }
 
 const presentationCategory = categories.find((c) => c.id === 'presentation')
 if (presentationCategory) {
   presentationCategory.note = `${presentationProjectCount} presentation entries, from a 4-page deck to a 40-page corporate brochure, including a 26-page technical proposal.`
-  presentationCategory.seoDescription = `${presentationProjectCount} presentation entries: technical proposals, event decks, brand proposals and corporate brochures for Flowserve, Blaize, Trillium, White Graphics and others.`
+  presentationCategory.seoDescription = `${presentationProjectCount} presentation entries: technical proposals, event decks, brand proposals, commercial proposals, event branding and corporate brochures for Flowserve, Blaize, Trillium, White Graphics and others.`
 }
 
 const socialCategory = categories.find((c) => c.id === 'social-media')
 if (socialCategory) {
   socialCategory.note = `${socialProjectCount} campaign entries, mostly three assets each, kept as a set rather than singles.`
-  socialCategory.seoDescription = `${socialProjectCount} social campaign entries across beauty, wellness, personal care and education: Arata, Dot & Key, Ustraa, Nirmalaya, Learnbay and more.`
+  socialCategory.seoDescription = `${socialProjectCount} social campaign entries across beauty, wellness, personal care and education: Arata, Dot & Key, Ustraa, Nirmalaya, Learnbay and more. Digital Advertising, Campaign Creative and Marketing Design.`
 }
 
 const websitesCategory = categories.find((c) => c.id === 'websites')
 if (websitesCategory) {
-  websitesCategory.seoDescription = `${websiteProjectCount} website entries (GRC shown as three iterations): Euphoria Experiences, GRC, Marsa Atelier, Najd Sands, Bluefield Glass and Ajdan. Design and layout direction.`
+  websitesCategory.seoDescription = `${websiteProjectCount} website entries (GRC shown as three iterations): Euphoria Experiences, GRC, Marsa Atelier, Najd Sands, Bluefield Glass and Ajdan. Design and layout direction, with Architecture, Interior Design, Luxury Branding, Hospitality, Resort Marketing, Destination Branding, Corporate Branding, Commercial Services and Digital Design across the entries.`
 }
 
 export function getProjectsByCategory(categorySlug: string): Project[] {
