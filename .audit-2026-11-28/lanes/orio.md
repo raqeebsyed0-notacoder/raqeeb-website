@@ -1,6 +1,6 @@
 # ORIO repository — truth handoff for portfolio audit
 **Audit date:** 2026-11-28 (this audit) · **Repo read-only:** yes, nothing in the repo modified
-**Repo:** https://github.com/raqeebsyed0-notacoder/orio (branch `main`, HEAD `fe8316a`, 20 commits, clean tree) · cloned to `/tmp/orio-audit`
+**Repo:** https://github.com/raqeebsyed0-notacoder/operations-marketing-plugin (branch `main`, HEAD `fe8316a`, 20 commits, clean tree) · cloned to `/tmp/orio-audit`
 **Claims below carry a file path or quoted command output. See §8 for the exact test/run evidence.**
 
 ---
@@ -87,7 +87,7 @@ A local-first **operations console + market-intelligence plugin** for rig/well j
 
 **Commands run in this audit (Linux, same repo, no repo files modified):**
 
-1. `git clone https://github.com/raqeebsyed0-notacoder/orio /tmp/orio-audit` → RC 0, branch `main`, HEAD `fe8316a`.
+1. `git clone https://github.com/raqeebsyed0-notacoder/operations-marketing-plugin /tmp/orio-audit` → RC 0, branch `main`, HEAD `fe8316a`.
 2. `python3 /tmp/orio-audit/tests/run_api.py` → **RC 1: 44 PASS / 4 FAIL** (`all-report-days n=2`, `rigs-new-day 0`, `meta-latest-day`, `client2-meta`) — because committed data carries **2 report days** (Sep 19 + Oct 12), not the 92-day corpus in the served homes. All other 44 checks PASS incl. `matrix-total 123`, `matrix-companies {WFD 47, HAL 39, FET 26, TAM 10}`, `matrix-locations {onshore 91, offshore 32}`, `approve-demo`, `forbidden-409`, `email-never-sends`, `outbox-stored-locally`.
 3. `python3 -m pytest /tmp/orio-audit/tests/ --collect-only -q` → **37 collected, 1 ERROR**: `test_jev_repair.py` needs `jev_adjudicate` module, not installed in this environment (repo CI includes it — see 5).
 4. `python3 -m pytest tests/test_api.py tests/test_matrix_separation.py -q` → **15 passed, 6 errors** (6 `hermes_constants` ModuleNotFoundError — missing Hermes venv package in this environment, not a repo defect).
