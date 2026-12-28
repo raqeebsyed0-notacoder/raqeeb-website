@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import PageLayout from '../components/PageLayout'
 import { getProject, getNextProject, getPreviousProject, getCategoryBySlug, getCategoryById, getAiProject, getProducts } from '../data/portfolio'
@@ -40,6 +40,7 @@ function EditorialMediaItem({ src, alt, onOpen }: { src: string; alt: string; on
 export default function ProjectDetailPage() {
   const { category, slug } = useParams<{ category: string; slug: string }>()
   const [lightbox, setLightbox] = useState<LightboxImage | null>(null)
+  const lightboxRef = useRef<HTMLDialogElement>(null)
 
   // Retired slugs still resolve: send the visitor to the current entry, no dead end.
   const LEGACY_SLUGS: Record<string, string> = {
@@ -47,19 +48,26 @@ export default function ProjectDetailPage() {
   }
   const legacyTarget = category === 'ai' ? LEGACY_SLUGS[slug || ''] : undefined
 
-  // Lightbox: Escape closes and body scroll stays locked while it is open.
+  // Lightbox: a native <dialog> gives the focus trap and inert background for
+  // free; Escape closes it and body scroll stays locked while it is open.
   useEffect(() => {
-    if (!lightbox) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightbox(null)
+    const dialog = lightboxRef.current
+    if (!dialog) return
+    if (lightbox) {
+      if (!dialog.open) {
+        dialog.showModal()
+        dialog
+          .querySelector<HTMLButtonElement>('button[aria-label="Close image viewer"]')
+          ?.focus()
+      }
+      const previousOverflow = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
+      return () => {
+        document.body.style.overflow = previousOverflow
+        if (dialog.open) dialog.close()
+      }
     }
-    document.addEventListener('keydown', onKey)
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = previousOverflow
-    }
+    if (dialog.open) dialog.close()
   }, [lightbox])
 
   if (legacyTarget) {
@@ -276,7 +284,7 @@ export default function ProjectDetailPage() {
           {prev ? (
             <Link
               to={`/projects/${categorySlug}/${prev.slug}`}
-              className="flex items-center gap-3 text-white/60 hover:text-white transition-colors"
+              className="flex items-center gap-3 text-white/60 hover:text-white transition-colors min-h-11"
             >
               <ArrowLeft className="w-5 h-5" />
               <span className="text-sm uppercase tracking-wide">{prev.title}</span>
@@ -287,7 +295,7 @@ export default function ProjectDetailPage() {
           {next ? (
             <Link
               to={`/projects/${categorySlug}/${next.slug}`}
-              className="flex items-center gap-3 text-white/60 hover:text-white transition-colors"
+              className="flex items-center gap-3 text-white/60 hover:text-white transition-colors min-h-11"
             >
               <span className="text-sm uppercase tracking-wide">{next.title}</span>
               <ArrowRight className="w-5 h-5" />
@@ -299,33 +307,51 @@ export default function ProjectDetailPage() {
       </div>
 
       {/* Shared lightbox for media grid images: click a grid image to open it
-          contained in a fullscreen overlay. Backdrop click, the close button
-          and Escape all close it. */}
-      {lightbox && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Image viewer"
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4"
+          in a native modal dialog. The dialog supplies the focus trap and inert
+          background; backdrop click, the close button and Escape all close it. */}
+      <dialog
+        ref={lightboxRef}
+        aria-label="Image viewer"
+        className="fixed inset-0 m-0 h-dvh w-full max-w-none max-h-none bg-black/95 p-4 flex items-center justify-center"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setLightbox(null)
+        }}
+        onClose={() => setLightbox(null)}
+        onKeyDown={(event) => {
+          if (event.key !== 'Tab') return
+          const dialog = event.currentTarget
+          const focusables = [...dialog.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )].filter((el) => el.getClientRects().length > 0)
+          if (focusables.length === 0) return
+          const first = focusables[0]
+          const last = focusables[focusables.length - 1]
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault()
+            last.focus()
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault()
+            first.focus()
+          }
+        }}
+      >
+        <button
+          type="button"
           onClick={() => setLightbox(null)}
+          aria-label="Close image viewer"
+          className="absolute right-4 top-4 z-10 rounded-full border border-white/25 bg-neutral-900 p-2.5 text-white transition hover:bg-neutral-800"
         >
-          <button
-            type="button"
-            autoFocus
-            onClick={() => setLightbox(null)}
-            aria-label="Close image viewer"
-            className="absolute right-4 top-4 z-10 rounded-full border border-white/25 bg-neutral-900 p-2.5 text-white transition hover:bg-neutral-800"
-          >
-            <X className="h-6 w-6" />
-          </button>
+          <X className="h-6 w-6" />
+        </button>
+        {lightbox && (
           <img
             src={lightbox.src}
             alt={lightbox.alt}
             className="max-h-[calc(100dvh-2rem)] w-auto max-w-full object-contain"
             onClick={(e) => e.stopPropagation()}
           />
-        </div>
-      )}
+        )}
+      </dialog>
     </PageLayout>
   )
 }
