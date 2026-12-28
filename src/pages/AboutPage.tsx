@@ -33,7 +33,7 @@ export default function AboutPage() {
             <div className="lg:sticky lg:top-8">
               <div className="w-56 sm:w-64 aspect-[3/4] rounded-xl overflow-hidden mb-6 border border-white/10">
                 <img
-                  src="assets/profile.jpg"
+                  src="/assets/profile.jpg"
                   alt="Raqeeb Hussain"
                   className="w-full h-full object-cover"
                 />

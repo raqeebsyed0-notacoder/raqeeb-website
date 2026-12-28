@@ -1,4 +1,5 @@
 import type { Project, Category, AiProject } from './types'
+import { asset } from '../lib/assets'
 import { aiProjects } from './ai-projects'
 import { products } from './products'
 
@@ -98,7 +99,7 @@ export const categories: Category[] = [
   },
 ]
 
-export const projects: Project[] = [
+const projectsRaw: Project[] = [
   // ── BRAND IDENTITY ──────────────────────────────────────────────
   {
     id: 'buyology',
@@ -1321,6 +1322,19 @@ export const projects: Project[] = [
     seoDescription: 'Ajdan interactive presentation: a fixed noon-to-night film behind scrolling content in English and Arabic, a WhatsApp triage flow with a labelled example, and a capacity simulator.',
   },
 ];
+
+
+// Asset paths are stored relative to the site root (assets/...); make them
+// root-relative once so every route resolves them (relative paths break on
+// real path routes).
+export const projects: Project[] = projectsRaw.map((p) => ({
+  ...p,
+  thumbnail: asset(p.thumbnail),
+  cardImage: asset(p.cardImage),
+  slideImage: asset(p.slideImage),
+  media: p.media.map(asset),
+  liveFront: p.liveFront ? asset(p.liveFront) : p.liveFront,
+}))
 
 
 // Category copy counts are derived from the project data, not typed by hand.

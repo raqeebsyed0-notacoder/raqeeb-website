@@ -261,7 +261,7 @@ export default function AiProjectDetail({ project, categorySlug, catalogue }: Ai
                     controls
                     src={demo.url}
                     poster={demoPoster(demo.url)}
-                    preload="metadata"
+                    preload="none"
                     aria-label={demo.label}
                     className="w-full aspect-[16/9] max-h-[320px] md:max-h-[360px] lg:max-h-[420px] object-cover block bg-black"
                     playsInline
