@@ -7,6 +7,8 @@ import { SkipLink } from '../components/SkipLink'
 // Third-party host asset (CloudFront CDN): kept exactly as-is, do not replace with an image
 const featuredAiOrder = ['agent-fleet', 'leadjin-portal']
 const featuredDesignOrder = ['blaize', 'grc']
+// Featured in-house products: Ayar (live) and LeadJin (pilot)
+const featuredProductsOrder = ['ayar-product', 'leadjin-product']
 
 export default function HomePage() {
   const featuredAi = featuredAiOrder
@@ -16,6 +18,10 @@ export default function HomePage() {
   const featuredDesign = featuredDesignOrder
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is typeof projects[number] => Boolean(p))
+
+  const featuredProducts = featuredProductsOrder
+    .map((slug) => products.find((p) => p.slug === slug))
+    .filter((p): p is typeof products[number] => Boolean(p))
 
   const categorySlug = (categoryId: string) =>
     categories.find((c) => c.id === categoryId)?.slug ?? categoryId
@@ -128,7 +134,7 @@ export default function HomePage() {
       </section>
 
       <main id="main" tabIndex={-1} className="px-5 sm:px-6 md:px-10 lg:px-14 pb-16">
-        {/* Featured Work: AI systems with statuses, then design pieces */}
+        {/* Featured Work: AI systems with statuses, design pieces, then in-house products */}
         <div className="mt-16">
           <h2 className="text-xs uppercase tracking-[0.3em] text-white/50 mb-8">
             Featured
@@ -185,6 +191,34 @@ export default function HomePage() {
                   <p className="mt-2 text-sm text-white/70">
                     {p.description}
                   </p>
+                </div>
+              </Link>
+            ))}
+            {featuredProducts.map((p) => (
+              <Link
+                key={p.slug}
+                to={`/projects/products/${p.slug}`}
+                className="group flex flex-col overflow-hidden rounded-lg border border-white/10 bg-[#0a0a0a] transition-all hover:border-white/30 hover:bg-neutral-950"
+              >
+                <div className="aspect-video overflow-hidden bg-[#090f20]">
+                  <img
+                    src={p.architectureCard}
+                    alt={`${p.title} in-house product interface`}
+                    className="h-full w-full object-contain"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-lg font-semibold text-white group-hover:text-red-400 transition-colors">
+                      {p.title}
+                    </h3>
+                    <span className="text-[10px] uppercase tracking-widest text-white/50 border border-white/10 rounded px-2 py-0.5">
+                      {p.status}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm text-white/70">{p.role}</p>
+                  <p className="mt-2 text-sm text-white/70">{p.summary}</p>
                 </div>
               </Link>
             ))}

@@ -28,9 +28,9 @@ export const categories: Category[] = [
     sourceFolder: 'E:\\Portfolio\\Brand Identity',
   
     lede: 'Identity work is system work: a mark, a palette, a type scale and the rules that keep them consistent once the client\'s team touches them, and the advertising and visual systems that carry the identity into future work.',
-    note: 'Two identities: one full document, one wordmark and layout system.',
+    note: 'Three identities: one full document, one wordmark and layout system, and one brand book.',
     seoTitle: 'Brand Identity Work: Logo Systems and Visual Language | Raqeeb Hussain',
-    seoDescription: 'Brand identity projects: Buyology brand document, Euphoria Experiences identity. Logo systems, colour, typography and application.',
+    seoDescription: 'Brand identity projects: Buyology brand document, Euphoria Experiences identity, Jadda Noura brand book. Logo systems, colour, typography and application.',
   },
   {
     id: 'presentation',
@@ -41,7 +41,7 @@ export const categories: Category[] = [
     sourceFolder: 'E:\\Portfolio\\Presentations',
   
     lede: 'A presentation carries a decision. The design job is to make the argument visible in the order the audience needs it, on a slide that survives being read out loud; Commercial Proposals and Event Branding follow the same rule.',
-    note: 'Eight presentation entries, from a 4-page deck to a 40-page corporate brochure, including a 26-page technical proposal.',
+    note: 'Eight presentation entries, from a 9-page deck to a 40-page corporate brochure, including a 26-page technical proposal.',
     seoTitle: 'Presentation Design: Proposals, Event Decks, Brochures | Raqeeb Hussain',
     seoDescription: `Eight presentation entries: technical proposals, event decks, brand proposals and corporate brochures for Flowserve, Blaize, Trillium, White Graphics and others.`,
   },
@@ -54,9 +54,9 @@ export const categories: Category[] = [
     sourceFolder: 'E:\\Portfolio\\Social Media',
   
     lede: 'Campaign creative is a constraint problem: one message, one product, one grid, and a brand that must stay recognisable after the fourth asset. Digital Advertising, Campaign Creative and Marketing Design are the same job at different formats.',
-    note: 'Eleven campaign entries, mostly three assets each, kept as a set rather than singles.',
+    note: 'Twelve entries, from three-asset campaigns to one 50-post series, kept as sets rather than singles.',
     seoTitle: 'Social Media and Campaign Creative | Raqeeb Hussain',
-    seoDescription: 'Eleven social campaign entries across beauty, wellness, personal care and education: Arata, Dot & Key, Ustraa, Nirmalaya, Learnbay and more.',
+    seoDescription: 'Twelve social entries across beauty, wellness, personal care, education and a 2026 founder series: Arata, Dot & Key, Ustraa, Nirmalaya, Learnbay and more.',
   },
   {
     id: 'websites',
@@ -168,6 +168,43 @@ export const projects: Project[] = [
     look: 'The wordmark at small size against the page background it actually ships on.',
     seoTitle: 'Euphoria Experiences Brand Identity | Raqeeb Hussain',
     seoDescription: 'Euphoria Experiences identity: wordmark and layout system designed for the studio\'s own proposals, portfolio and social presence.',
+  },
+  {
+    id: 'jadda-noura',
+    title: 'Jadda Noura Brand Book',
+    slug: 'jadda-noura',
+    category: 'brand-identity',
+    sourceFolder: 'E:\\Portfolio\\Brand Identity',
+    year: 2026,
+    client: 'Jadda Noura',
+    description: 'Brand identity and a 7-page brand book for Jadda Noura, a unisex organic hair and scalp oil brand built on plant oils and herbs rather than heavy fragrance, with logo clear space and minimum size rules, Lora and Inter type, a five-colour palette, imagery and brand voice. Made with Google Labs Pomelli, as the cover states.',
+    thumbnail: 'assets/brand-identity/jadda-noura/jadda-noura-01.jpg',
+    cardImage: 'assets/brand-identity/jadda-noura/jadda-noura-01-card.webp',
+    slideImage: 'assets/brand-identity/jadda-noura/jadda-noura-01.jpg',
+    slideSubtitle: 'Brand book',
+    slideAspectRatio: '842 / 595',
+    slideObjectFit: 'cover',
+    media: [
+      'assets/brand-identity/jadda-noura/jadda-noura-01.jpg',
+      'assets/brand-identity/jadda-noura/jadda-noura-02.jpg',
+      'assets/brand-identity/jadda-noura/jadda-noura-03.jpg',
+      'assets/brand-identity/jadda-noura/jadda-noura-04.jpg',
+      'assets/brand-identity/jadda-noura/jadda-noura-05.jpg',
+      'assets/brand-identity/jadda-noura/jadda-noura-06.jpg',
+      'assets/brand-identity/jadda-noura/jadda-noura-07.jpg',
+    ],
+    mediaTypes: ['pdf'],
+    pdfRatio: '842/595',
+    originalFiles: ['jadda_noura_brand_book_by_pomelli (1).pdf'],
+    brandColors: ['#EDEAE2', '#1D231E', '#35473B', '#5C5349', '#A88952'],
+    brandFonts: ['Lora', 'Inter'],
+
+    eyebrow: 'BRAND IDENTITY · 2026 · 7 PAGES',
+    lede: 'A seven-page brand book for a hair and scalp oil brand that chooses restraint over fragrance: overview, logo clear space and minimum size, Lora and Inter, the palette, imagery and voice, written so the rules survive into packaging and labels.',
+    facts: '7 pages: cover, brand overview, logo clear space (190 px) and minimum size (1.58 in / 152 px), Lora and Inter specimens, five-colour palette, imagery and brand voice.',
+    look: 'How much of the five-colour palette the book actually uses, and whether the Lora and Inter pairing holds at the small sizes a label needs.',
+    seoTitle: 'Jadda Noura Brand Book | Raqeeb Hussain',
+    seoDescription: 'Jadda Noura brand book: logo clear space and minimum size, Lora and Inter, five colours, imagery and voice for a unisex organic hair and scalp oil brand.',
   },
   // ── PRESENTATION DESIGN ────────────────────────────────────────
   {
@@ -377,29 +414,39 @@ export const projects: Project[] = [
     sourceFolder: 'E:\\Portfolio\\Presentations',
     year: 2025,
     client: 'Safa Al Shams',
-    description: 'Presentation deck for Safa Al Shams.',
+    description: 'Industrial accommodation and furnishing supplier in Dammam, established 1991: three furnishing tiers, in-house fabrication, Aramco approved vendor status and ISO 9001, serving offshore, construction, facility management, oil and gas camps, industrial plants and manpower accommodation.',
     thumbnail: 'assets/presentation/shafa-al-shams/shafa-al-shams-01.jpg',
     cardImage: 'assets/presentation/shafa-al-shams/shafa-al-shams-01-card.webp',
     slideImage: 'assets/presentation/shafa-al-shams/shafa-al-shams-01.jpg',
     slideSubtitle: 'Presentation deck',
-    slideAspectRatio: '2000 / 1125',
-    slideObjectFit: 'cover',
+    slideAspectRatio: '1 / 1',
+    slideObjectFit: 'contain',
     media: [
       'assets/presentation/shafa-al-shams/shafa-al-shams-01.jpg',
       'assets/presentation/shafa-al-shams/shafa-al-shams-02.jpg',
       'assets/presentation/shafa-al-shams/shafa-al-shams-03.jpg',
       'assets/presentation/shafa-al-shams/shafa-al-shams-04.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-05.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-06.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-07.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-08.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-09.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-10.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-11.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-12.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-13.jpg',
+      'assets/presentation/shafa-al-shams/shafa-al-shams-14.jpg',
     ],
     mediaTypes: ['pdf'],
-    pdfRatio: '960/540',
+    pdfRatio: '1/1',
     originalFiles: ['E:\\Portfolio\\Presentations\\Shafa al shams.pdf'],
   
-    eyebrow: 'PRESENTATION · 2025 · 4 PAGES',
-    lede: 'A short deck with no room to hide: four pages to establish the brand and carry the proposal.',
-    facts: '4 pages.',
-    look: 'What is left out. In four pages the editing is the design work.',
-    seoTitle: 'Safa Al Shams Presentation Design | Raqeeb Hussain',
-    seoDescription: 'Four-page presentation for Safa Al Shams: a short deck where the editing carries the argument.',
+    eyebrow: 'PRESENTATION · 2025 · 14 PAGES',
+    lede: 'A fourteen-page corporate portfolio for Safa Al Shams Trading Company: the company since 1991, ten service lines, three furnishing tiers, fabrication, certification and the industries it serves.',
+    facts: '14 pages.',
+    look: 'A square, section-based sequence that moves from company story and service lines to fabrication, certification and contact.',
+    seoTitle: 'Safa Al Shams Corporate Portfolio Design | Raqeeb Hussain',
+    seoDescription: 'Fourteen-page portfolio for Safa Al Shams: industrial accommodation and furnishing in Dammam since 1991, fabrication, ISO 9001 and the sectors served.',
   },
   {
     id: 'stage-nine',
@@ -932,6 +979,84 @@ export const projects: Project[] = [
     seoDescription: 'Editorial poster series (2026) across several brands: Campaign Creative and Marketing Design built on typographic hierarchy rather than product photography.',
   },
 
+  {
+    id: 'designer-founder',
+    title: 'The Designer Who Started Thinking Like a Founder',
+    slug: 'designer-founder',
+    category: 'social-media',
+    sourceFolder: 'E:\\Portfolio\\Social Media',
+    year: 2026,
+    client: 'Personal series',
+    description: 'A 50-post social series from 2026 on the shift from making work look good to making a business work: ten chapters in one voice, from the designer who started thinking like a founder through the lead generation obsession, beyond the screen, Euphoria as more than an agency, the agent fleet, the CashFlowEngine experiment, research into revenue, the standards of working with AI, the creative director, and what comes next in 2027.',
+    thumbnail: 'assets/social/designer-founder/designer-founder-01.jpg',
+    cardImage: 'assets/social/designer-founder/designer-founder-01-card.webp',
+    slideImage: 'assets/social/designer-founder/designer-founder-01.jpg',
+    slideSubtitle: 'the 2026 founder series',
+    slideAspectRatio: '1080 / 1350',
+    slideObjectFit: 'cover',
+    media: [
+      'assets/social/designer-founder/designer-founder-01.jpg',
+      'assets/social/designer-founder/designer-founder-02.jpg',
+      'assets/social/designer-founder/designer-founder-03.jpg',
+      'assets/social/designer-founder/designer-founder-04.jpg',
+      'assets/social/designer-founder/designer-founder-05.jpg',
+      'assets/social/designer-founder/designer-founder-06.jpg',
+      'assets/social/designer-founder/designer-founder-07.jpg',
+      'assets/social/designer-founder/designer-founder-08.jpg',
+      'assets/social/designer-founder/designer-founder-09.jpg',
+      'assets/social/designer-founder/designer-founder-10.jpg',
+      'assets/social/designer-founder/designer-founder-11.jpg',
+      'assets/social/designer-founder/designer-founder-12.jpg',
+      'assets/social/designer-founder/designer-founder-13.jpg',
+      'assets/social/designer-founder/designer-founder-14.jpg',
+      'assets/social/designer-founder/designer-founder-15.jpg',
+      'assets/social/designer-founder/designer-founder-16.jpg',
+      'assets/social/designer-founder/designer-founder-17.jpg',
+      'assets/social/designer-founder/designer-founder-18.jpg',
+      'assets/social/designer-founder/designer-founder-19.jpg',
+      'assets/social/designer-founder/designer-founder-20.jpg',
+      'assets/social/designer-founder/designer-founder-21.jpg',
+      'assets/social/designer-founder/designer-founder-22.jpg',
+      'assets/social/designer-founder/designer-founder-23.jpg',
+      'assets/social/designer-founder/designer-founder-24.jpg',
+      'assets/social/designer-founder/designer-founder-25.jpg',
+      'assets/social/designer-founder/designer-founder-26.jpg',
+      'assets/social/designer-founder/designer-founder-27.jpg',
+      'assets/social/designer-founder/designer-founder-28.jpg',
+      'assets/social/designer-founder/designer-founder-29.jpg',
+      'assets/social/designer-founder/designer-founder-30.jpg',
+      'assets/social/designer-founder/designer-founder-31.jpg',
+      'assets/social/designer-founder/designer-founder-32.jpg',
+      'assets/social/designer-founder/designer-founder-33.jpg',
+      'assets/social/designer-founder/designer-founder-34.jpg',
+      'assets/social/designer-founder/designer-founder-35.jpg',
+      'assets/social/designer-founder/designer-founder-36.jpg',
+      'assets/social/designer-founder/designer-founder-37.jpg',
+      'assets/social/designer-founder/designer-founder-38.jpg',
+      'assets/social/designer-founder/designer-founder-39.jpg',
+      'assets/social/designer-founder/designer-founder-40.jpg',
+      'assets/social/designer-founder/designer-founder-41.jpg',
+      'assets/social/designer-founder/designer-founder-42.jpg',
+      'assets/social/designer-founder/designer-founder-43.jpg',
+      'assets/social/designer-founder/designer-founder-44.jpg',
+      'assets/social/designer-founder/designer-founder-45.jpg',
+      'assets/social/designer-founder/designer-founder-46.jpg',
+      'assets/social/designer-founder/designer-founder-47.jpg',
+      'assets/social/designer-founder/designer-founder-48.jpg',
+      'assets/social/designer-founder/designer-founder-49.jpg',
+      'assets/social/designer-founder/designer-founder-50.jpg',
+    ],
+    mediaTypes: ['image'],
+    originalFiles: ['Preview PDF, all 50 slides (1).pdf'],
+
+    eyebrow: 'SOCIAL MEDIA · 2026 · 50 POSTS',
+    lede: 'One argument per post, numbered across ten chapters: the series moves from what a designer is for, to how a business gets found, to what it takes to run one. Built as a set rather than as fifty singles, so the chapters read in order and one voice holds across the light and dark frames.',
+    facts: '50 posts, 2026',
+    look: 'Type-led frames on black or ivory, one message per slide, with the series stating its own palette as black, ivory and one orange; the orange shows on a handful of frames, and the series alternates light and dark so fifty posts read as a rhythm rather than one background.',
+    seoTitle: 'The Designer Who Started Thinking Like a Founder | Raqeeb Hussain',
+    seoDescription: 'A 50-post 2026 social series on thinking like a founder: ten chapters from the designer who started asking about business, runs, agents and 2027.',
+  },
+
   // ── WEBSITES ───────────────────────────────────────────────────
   {
     id: 'euphoria-website',
@@ -1156,20 +1281,20 @@ export const websiteProjectCount = projects.filter((p) => p.category === 'websit
 
 const brandCategory = categories.find((c) => c.id === 'brand-identity')
 if (brandCategory) {
-  brandCategory.note = `${brandProjectCount} identities: one full document, one wordmark and layout system.`
-  brandCategory.seoDescription = `${brandProjectCount} brand identity projects: Buyology brand document, Euphoria Experiences identity. Logo systems, colour, typography and application, plus Advertising and Visual Systems work.`
+  brandCategory.note = `${brandProjectCount} identities: one full document, one wordmark and layout system, and one brand book.`
+  brandCategory.seoDescription = `${brandProjectCount} brand identity projects: Buyology brand document, Euphoria Experiences identity, Jadda Noura brand book. Logo systems, colour, typography and application, plus Advertising and Visual Systems work.`
 }
 
 const presentationCategory = categories.find((c) => c.id === 'presentation')
 if (presentationCategory) {
-  presentationCategory.note = `${presentationProjectCount} presentation entries, from a 4-page deck to a 40-page corporate brochure, including a 26-page technical proposal.`
+  presentationCategory.note = `${presentationProjectCount} presentation entries, from a 9-page deck to a 40-page corporate brochure, including a 26-page technical proposal.`
   presentationCategory.seoDescription = `${presentationProjectCount} presentation entries: technical proposals, event decks, brand proposals, commercial proposals, event branding and corporate brochures for Flowserve, Blaize, Trillium, White Graphics and others.`
 }
 
 const socialCategory = categories.find((c) => c.id === 'social-media')
 if (socialCategory) {
-  socialCategory.note = `${socialProjectCount} campaign entries, mostly three assets each, kept as a set rather than singles.`
-  socialCategory.seoDescription = `${socialProjectCount} social campaign entries across beauty, wellness, personal care and education: Arata, Dot & Key, Ustraa, Nirmalaya, Learnbay and more. Digital Advertising, Campaign Creative and Marketing Design.`
+  socialCategory.note = `${socialProjectCount} entries, from three-asset campaigns to one 50-post series, kept as sets rather than singles.`
+  socialCategory.seoDescription = `${socialProjectCount} social entries across beauty, wellness, personal care, education and a 2026 founder series: Arata, Dot & Key, Ustraa, Nirmalaya, Learnbay and more. Digital Advertising, Campaign Creative and Marketing Design.`
 }
 
 const websitesCategory = categories.find((c) => c.id === 'websites')

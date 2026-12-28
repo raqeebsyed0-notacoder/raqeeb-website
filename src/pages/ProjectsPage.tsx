@@ -55,7 +55,10 @@ export default function ProjectsPage() {
           <h1 className="text-4xl sm:text-5xl md:text-7xl tracking-wide uppercase font-normal leading-[0.9]">
             WORK
           </h1>
-          <p className="mt-4 max-w-3xl text-lg text-white/80">
+          <p className="mt-4 max-w-3xl text-xs uppercase tracking-widest text-white/50">
+            Graphic Design, Visual Communication, Brand Identity, AI Implementation
+          </p>
+          <p className="mt-3 max-w-3xl text-lg text-white/80">
             {aiProjects.length} AI systems and {projects.length} design projects. The AI work is the
             current practice. The design work is the foundation it stands on.
           </p>
