@@ -49,13 +49,13 @@ export default function AboutPage() {
               <div className="flex gap-3">
                 <Link
                   to="/resume"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-white text-black text-xs tracking-wide uppercase hover:bg-white/90 transition-colors"
+                  className="inline-flex min-h-11 items-center gap-2 px-4 py-2 bg-white text-black text-xs tracking-wide uppercase hover:bg-white/90 transition-colors"
                 >
                   View Resume
                 </Link>
                 <a
                   href="mailto:raqeebsyed0@gmail.com"
-                  className="inline-flex items-center gap-2 px-4 py-2 border border-white/20 text-xs tracking-wide uppercase hover:border-white/40 transition-colors"
+                  className="inline-flex min-h-11 items-center gap-2 px-4 py-2 border border-white/20 text-xs tracking-wide uppercase hover:border-white/40 transition-colors"
                 >
                   Get in Touch
                 </a>

@@ -69,7 +69,7 @@ export default function ProjectsPage() {
             <h2 className="text-2xl tracking-wide uppercase font-normal">AI and Automations</h2>
             <Link
               to="/projects/ai"
-              className="text-xs text-white/50 hover:text-white transition-colors uppercase tracking-widest whitespace-nowrap py-2"
+              className="inline-flex min-h-11 items-center text-xs text-white/50 hover:text-white transition-colors uppercase tracking-widest whitespace-nowrap py-2"
             >
               View All →
             </Link>
@@ -186,7 +186,7 @@ export default function ProjectsPage() {
             </h2>
             <Link
               to="/projects/products"
-              className="text-xs text-white/50 hover:text-white transition-colors uppercase tracking-widest whitespace-nowrap py-2"
+              className="inline-flex min-h-11 items-center text-xs text-white/50 hover:text-white transition-colors uppercase tracking-widest whitespace-nowrap py-2"
             >
               View All →
             </Link>
@@ -239,7 +239,7 @@ export default function ProjectsPage() {
                 </h2>
                 <Link
                   to={`/projects/${category.slug}`}
-                  className="text-xs text-white/50 hover:text-white transition-colors uppercase tracking-widest whitespace-nowrap py-2"
+                  className="inline-flex min-h-11 items-center text-xs text-white/50 hover:text-white transition-colors uppercase tracking-widest whitespace-nowrap py-2"
                 >
                   View All →
                 </Link>

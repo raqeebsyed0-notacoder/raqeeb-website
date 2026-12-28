@@ -121,7 +121,7 @@ export default function ProcessPage() {
                       <li key={link.href}>
                         <a
                           href={link.href}
-                          className="text-sm text-white/80 underline underline-offset-4 hover:text-white transition-colors"
+                          className="inline-flex min-h-6 items-center text-sm text-white/80 underline underline-offset-4 hover:text-white transition-colors"
                         >
                           {link.label}
                         </a>

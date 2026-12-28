@@ -148,7 +148,7 @@ export default function ProjectDetailPage() {
   return (
     <PageLayout>
       <div className="max-w-7xl mx-auto">
-        <Link to={`/projects/${categorySlug}`} className="text-sm text-white/50 hover:text-white transition-colors mb-8 inline-flex items-center py-1.5">
+        <Link to={`/projects/${categorySlug}`} className="text-sm text-white/50 hover:text-white transition-colors mb-8 inline-flex items-center py-1.5 min-h-11">
           ← Back to {categoryTitle}
         </Link>
 
@@ -198,7 +198,7 @@ export default function ProjectDetailPage() {
                     href={v.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2 text-sm text-white/70 hover:text-white border border-white/20 hover:border-white/40 rounded-lg bg-neutral-900 hover:bg-neutral-800 transition"
+                    className="min-h-11 flex items-center gap-2 px-4 py-2 text-sm text-white/70 hover:text-white border border-white/20 hover:border-white/40 rounded-lg bg-neutral-900 hover:bg-neutral-800 transition"
                   >
                     {v.label} <ExternalLink className="w-3.5 h-3.5" />
                   </a>
@@ -350,7 +350,7 @@ export default function ProjectDetailPage() {
           type="button"
           onClick={() => setLightbox(null)}
           aria-label="Close image viewer"
-          className="absolute right-4 top-4 z-10 rounded-full border border-white/25 bg-neutral-900 p-2.5 text-white transition hover:bg-neutral-800"
+          className="absolute right-4 top-4 z-10 min-h-11 min-w-11 rounded-full border border-white/25 bg-neutral-900 p-2.5 text-white transition hover:bg-neutral-800"
         >
           <X className="h-6 w-6" />
         </button>

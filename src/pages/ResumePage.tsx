@@ -146,7 +146,7 @@ export default function ResumePage() {
             <a
               href="/assets/resume/raqeeb-hussain-resume.pdf"
               download
-              className="inline-flex items-center gap-2 border border-white/20 px-4 py-2 text-xs uppercase tracking-widest text-white/80 transition-colors hover:border-white/50 hover:text-white no-print"
+              className="inline-flex min-h-11 items-center gap-2 border border-white/20 px-4 py-2 text-xs uppercase tracking-widest text-white/80 transition-colors hover:border-white/50 hover:text-white no-print"
             >
               <Download size={14} />
               Download resume (PDF)
@@ -158,11 +158,11 @@ export default function ResumePage() {
         </div>
 
         <div className="flex flex-wrap gap-6 text-xs text-white/50 mb-12 pb-8 border-b border-white/10">
-          <a href={`mailto:${EMAIL}`} className="flex items-center gap-1.5 py-1.5 underline underline-offset-4 decoration-white/30">
+          <a href={`mailto:${EMAIL}`} className="flex min-h-11 items-center gap-1.5 py-1.5 underline underline-offset-4 decoration-white/30">
             <Mail size={12} />
             <span className="underline underline-offset-4 decoration-white/30">{EMAIL}</span>
           </a>
-          <a href={`tel:${PHONE.replace(/\s/g, '')}`} className="flex items-center gap-1.5 py-1.5 underline underline-offset-4 decoration-white/30">
+          <a href={`tel:${PHONE.replace(/\s/g, '')}`} className="flex min-h-11 items-center gap-1.5 py-1.5 underline underline-offset-4 decoration-white/30">
             <Phone size={12} />
             <span className="underline underline-offset-4 decoration-white/30">{PHONE}</span>
           </a>
@@ -226,7 +226,7 @@ export default function ResumePage() {
               <li key={entry.href} className="text-sm text-white/80 leading-relaxed">
                 <a
                   href={entry.href}
-                  className="text-white underline underline-offset-4 decoration-white/30 hover:decoration-white"
+                  className="inline-flex min-h-6 items-center text-white underline underline-offset-4 decoration-white/30 hover:decoration-white"
                 >
                   {entry.title}
                 </a>

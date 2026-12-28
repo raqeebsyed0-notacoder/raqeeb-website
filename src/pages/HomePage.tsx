@@ -298,19 +298,19 @@ export default function HomePage() {
           <div className="mt-4 flex flex-wrap gap-4">
             <Link
               to="/projects"
-              className="text-sm text-white/70 underline underline-offset-4 hover:text-white transition-colors"
+              className="inline-flex min-h-11 min-w-11 items-center text-sm text-white/70 underline underline-offset-4 hover:text-white transition-colors"
             >
               See all design work
             </Link>
             <Link
               to="/projects/ai"
-              className="text-sm text-white/70 underline underline-offset-4 hover:text-white transition-colors"
+              className="inline-flex min-h-11 min-w-11 items-center text-sm text-white/70 underline underline-offset-4 hover:text-white transition-colors"
             >
               See AI and Automations
             </Link>
             <Link
               to="/resume"
-              className="text-sm text-white/70 underline underline-offset-4 hover:text-white transition-colors"
+              className="inline-flex min-h-11 min-w-11 items-center text-sm text-white/70 underline underline-offset-4 hover:text-white transition-colors"
             >
               See the resume
             </Link>

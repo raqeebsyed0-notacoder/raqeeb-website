@@ -216,7 +216,7 @@ export default function CategoryPage() {
   return (
     <PageLayout>
       <div className="max-w-7xl mx-auto">
-        <Link to="/projects" className="text-sm text-white/50 hover:text-white transition-colors mb-8 inline-flex items-center py-1.5">
+        <Link to="/projects" className="text-sm text-white/50 hover:text-white transition-colors mb-8 inline-flex items-center py-1.5 min-h-11">
           ← All Projects
         </Link>
 
@@ -259,7 +259,7 @@ export default function CategoryPage() {
                 type="button"
                 onClick={() => setHubViewerOpen((open) => !open)}
                 aria-expanded={hubViewerOpen}
-                className="rounded-lg border border-neutral-800 bg-neutral-950 px-4 py-2 text-xs text-white/80 hover:bg-neutral-900 transition-colors"
+                className="min-h-11 rounded-lg border border-neutral-800 bg-neutral-950 px-4 py-2 text-xs text-white/80 hover:bg-neutral-900 transition-colors"
               >
                 {hubViewerOpen ? 'Hide interactive viewer' : 'Open interactive viewer'}
               </button>
@@ -267,7 +267,7 @@ export default function CategoryPage() {
                 href={activePrimaryLink.url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-sm text-white/60 hover:text-white transition-colors underline underline-offset-4"
+                className="inline-flex min-h-11 min-w-11 items-center text-sm text-white/60 hover:text-white transition-colors underline underline-offset-4"
               >
                 Open diagram full page
               </a>
@@ -360,7 +360,7 @@ export default function CategoryPage() {
                       </h3>
                       <Link
                         to={`/projects/products/${p.slug}`}
-                        className="text-xs text-white/60 hover:text-white underline underline-offset-4"
+                        className="inline-flex min-h-11 min-w-11 items-center text-xs text-white/60 hover:text-white underline underline-offset-4"
                       >
                         Open page →
                       </Link>
