@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import PageLayout from '../components/PageLayout'
-import { getAiProjects, getCategory, getProducts, getProjectsByCategory } from '../data/portfolio'
+import { getAiProjects, getCategory, getProducts, getProjectsByCategory, presentationProjectCount, socialProjectCount } from '../data/portfolio'
 import type { SqueezeSlide } from '../components/ui/carousel-squeeze'
 import SqueezeCarousel from '../components/ui/carousel-squeeze'
 import { HTMLEmbedViewer } from '../components/html-embed-viewer'
@@ -147,10 +147,10 @@ export default function CategoryPage() {
         'Leave-behind documents that still read clearly after the meeting',
       ],
       process: 'Define the decision, the audience order and what must stay legible at distance, then design the system around evidence before argument where technical content is involved.',
-      cta: 'Eight presentation projects, from a 26-page technical proposal to a 40-page corporate brochure. Tell me the decision the deck has to carry and who reads it in the room.',
+      cta: `${presentationProjectCount} presentation projects, from a 26-page technical proposal to a 40-page corporate brochure. Tell me the decision the deck has to carry and who reads it in the room.`,
     },
     'social-media': {
-      hero: 'Campaign creative is a constraint problem: one message, one product, one grid, and a brand that must stay recognisable after the fourth asset. Eleven campaigns kept as sets rather than singles.',
+      hero: `Campaign creative is a constraint problem: one message, one product, one grid, and a brand that must stay recognisable after the fourth asset. ${socialProjectCount} campaigns kept as sets rather than singles.`,
       groups: [
         { label: 'Campaign sets', slugs: ['arata', 'dot-and-key', 'euphoria-campaign', 'learnbay', 'new-herbs', 'nirmalaya', 'organic-b', 'rustic-art', 'satthwa', 'ustraa', 'editorial-posters'] },
       ],
@@ -168,7 +168,7 @@ export default function CategoryPage() {
     websites: {
       hero: 'Website work here is design and layout direction: structure, hierarchy and the visual system a build team can implement.',
       groups: [
-        { label: 'Website design and layout', slugs: ['euphoria-website', 'grc', 'marsa-atelier', 'najd-sands', 'ajdan-presentation'] },
+        { label: 'Website design and layout', slugs: ['euphoria-website', 'grc', 'marsa-atelier', 'najd-sands', 'bluefield-glass', 'ajdan-presentation'] },
       ],
       leadSlug: 'grc',
       capabilities: [

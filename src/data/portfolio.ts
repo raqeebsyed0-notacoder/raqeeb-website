@@ -69,7 +69,7 @@ export const categories: Category[] = [
     lede: 'Website work here is design and layout direction: structure, hierarchy and the visual system a build team can implement. Where a live site exists, it is linked.',
     note: 'GRC is shown as three iterations; the evolution is the point.',
     seoTitle: 'Website Design Work: Agency, Corporate, Hospitality | Raqeeb Hussain',
-    seoDescription: 'Five website entries (GRC shown as three iterations): Euphoria Experiences, GRC, Marsa Atelier, Najd Sands and Bluefield Glass. Design and layout direction.',
+    seoDescription: 'Website design work: agency, corporate, hospitality and interactive presentation entries. Design and layout direction.',
   },
   {
     id: 'ai',
@@ -1149,10 +1149,10 @@ export const projects: Project[] = [
 
 
 // Category copy counts are derived from the project data, not typed by hand.
-const brandProjectCount = projects.filter((p) => p.category === 'brand-identity').length
-const presentationProjectCount = projects.filter((p) => p.category === 'presentation').length
-const socialProjectCount = projects.filter((p) => p.category === 'social-media').length
-const websiteProjectCount = projects.filter((p) => p.category === 'websites').length
+export const brandProjectCount = projects.filter((p) => p.category === 'brand-identity').length
+export const presentationProjectCount = projects.filter((p) => p.category === 'presentation').length
+export const socialProjectCount = projects.filter((p) => p.category === 'social-media').length
+export const websiteProjectCount = projects.filter((p) => p.category === 'websites').length
 
 const brandCategory = categories.find((c) => c.id === 'brand-identity')
 if (brandCategory) {

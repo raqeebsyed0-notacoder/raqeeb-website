@@ -37,12 +37,12 @@ Automations are currently paused; the portfolio labels this explicitly rather th
 
 ## Design Portfolio
 
-The portfolio contains 26 design projects across four disciplines:
+The portfolio contains 27 design projects across four disciplines:
 
 - **2 brand identity projects** - logo systems, visual language and brand guidelines
 - **8 presentation projects** - proposals, event decks, keynotes and corporate brochures
 - **11 social media campaigns** - campaign sets and editorial creative
-- **5 website projects** - website concepts and live digital experiences
+- **6 website projects** - website concepts and live digital experiences
 
 Representative work includes Buyology, Euphoria Experiences, Blaize, Flowserve, Jalal, Arata, Dot & Key, Ustraa, GRC, Marsa Atelier and Bluefield Glass.
 
