@@ -26,7 +26,7 @@ The process is practical: diagnose the existing work, define the input and outpu
 | --- | --- | --- |
 | [Agent Fleet](https://raqeeb-website-mu.vercel.app/#/projects/ai/agent-fleet) | Nine governed agent seats, written role contracts and a single routing lane | Running |
 | [Skills Library](https://raqeeb-website-mu.vercel.app/#/projects/ai/skills-library) | Versioned reusable procedures for repeatable agent behaviour | Running |
-| [OrIO Operations](https://raqeeb-website-mu.vercel.app/#/projects/ai/orio-operations) | Drilling operations console for rig, well and job-cycle reconciliation | Pilot |
+| [Operations & Marketing plugin](https://raqeeb-website-mu.vercel.app/#/projects/ai/operations-marketing-plugin) | Drilling operations console for rig, well and job-cycle reconciliation | Running |
 | [LeadJin](https://raqeeb-website-mu.vercel.app/#/projects/ai/leadjin-portal) | KSA B2B lead discovery, verification and consent-bound outreach | Pilot |
 | [Approval Inbox](https://raqeeb-website-mu.vercel.app/#/projects/ai/approval-inbox) | Human review before agents publish, send or spend | Running |
 | [Paperclip Plugin](https://raqeeb-website-mu.vercel.app/#/projects/ai/paperclip-plugin) | Runtime integration for claiming, reporting and closing work-board tasks | Running |
@@ -63,7 +63,7 @@ Selected public projects from [my GitHub profile](https://github.com/raqeebsyed0
 | Repository | Focus |
 | --- | --- |
 | [leadjin](https://github.com/raqeebsyed0-notacoder/leadjin) | KSA B2B lead intelligence platform |
-| [orio](https://github.com/raqeebsyed0-notacoder/orio) | Operations and market intelligence console |
+| [operations console source](https://github.com/raqeebsyed0-notacoder/orio) | Operations and market intelligence console |
 | [euphoria-experiences](https://github.com/raqeebsyed0-notacoder/euphoria-experiences) | Creative agency website and product work |
 | [euphoria-paperclip-hermes](https://github.com/raqeebsyed0-notacoder/euphoria-paperclip-hermes) | Hermes integration for Paperclip governance and issue operations |
 | [hermes-approval-and-rejection-plugin](https://github.com/raqeebsyed0-notacoder/hermes-approval-and-rejection-plugin) | Human approval workflow for agent actions |

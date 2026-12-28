@@ -67,7 +67,7 @@ export default function CategoryPage() {
 
   const aiGroups: { label: string; slugs: string[] }[] = [
     { label: 'Control plane', slugs: ['agent-fleet', 'approval-inbox'] },
-    { label: 'Products', slugs: ['leadjin-portal', 'orio-operations'] },
+    { label: 'Products', slugs: ['leadjin-portal', 'operations-marketing-plugin'] },
     { label: 'Platform', slugs: ['skills-library', 'hermes-engine', 'paperclip-plugin'] },
     { label: 'Paused', slugs: ['automations'] },
   ]
@@ -86,8 +86,8 @@ export default function CategoryPage() {
   const aiChoosingAid: { question: string; systems: string }[] = [
     { question: 'Technical depth and system architecture', systems: 'Agent Fleet plus Approval Inbox' },
     { question: 'Lead generation', systems: 'Leadjin' },
-    { question: 'Operations teams and customer work', systems: 'Orio Operations' },
-    { question: 'Reliability and verification', systems: 'Orio exception handling and Leadjin provenance' },
+    { question: 'Operations teams and customer work', systems: 'Operations & Marketing plugin' },
+    { question: 'Reliability and verification', systems: 'Operations & Marketing exception handling and Leadjin provenance' },
     { question: 'Automation and integration', systems: 'Paperclip Plugin, and Automations (Paused, nothing running on a schedule today)' },
   ]
 

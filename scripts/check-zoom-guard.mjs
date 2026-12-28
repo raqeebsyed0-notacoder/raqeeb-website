@@ -15,8 +15,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const diagramFiles = [
   'public/assets/ai/diagrams/fleet/fleet-request-chain.html',
   'public/assets/ai/diagrams/fleet/fleet-topology.html',
-  'public/assets/ai/diagrams/orio/orio-market-intel.html',
-  'public/assets/ai/diagrams/orio/orio-operations.html',
+  'public/assets/ai/diagrams/operations-marketing/market-intel-dataflow.html',
+  'public/assets/ai/diagrams/operations-marketing/operations-architecture.html',
   'public/assets/ai/diagrams/platform/fig1-skills-path.html',
   'public/assets/ai/diagrams/platform/fig2-engine-fork.html',
   'public/assets/ai/diagrams/platform/fig3-paperclip.html',

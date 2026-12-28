@@ -41,6 +41,12 @@ export default function ProjectDetailPage() {
   const { category, slug } = useParams<{ category: string; slug: string }>()
   const [lightbox, setLightbox] = useState<LightboxImage | null>(null)
 
+  // Retired slugs still resolve: send the visitor to the current entry, no dead end.
+  const LEGACY_SLUGS: Record<string, string> = {
+    'orio-operations': 'operations-marketing-plugin',
+  }
+  const legacyTarget = category === 'ai' ? LEGACY_SLUGS[slug || ''] : undefined
+
   // Lightbox: Escape closes and body scroll stays locked while it is open.
   useEffect(() => {
     if (!lightbox) return
@@ -55,6 +61,10 @@ export default function ProjectDetailPage() {
       document.body.style.overflow = previousOverflow
     }
   }, [lightbox])
+
+  if (legacyTarget) {
+    return <Navigate to={`/projects/${category}/${legacyTarget}`} replace />
+  }
 
   if (category === 'ai' || category === 'products') {
     const catalogue = category === 'products' ? getProducts() : undefined

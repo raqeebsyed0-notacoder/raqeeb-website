@@ -16,7 +16,7 @@ const sections = [
       'Agent Fleet: nine agent seats and an orchestration lane under one governed board',
       'Skills Library: versioned, reusable agent procedures',
       'LeadJin: KSA lead discovery, verification and pipeline tracking in its own tables',
-      'OrIO Operations: rig, well and job-cycle console with reconciliation',
+      'Operations & Marketing plugin: rig, well and job-cycle console with reconciliation',
       'Approval Inbox: human review in front of irreversible agent actions',
       'Paperclip Plugin: connects the agent runtime to the work board (Running)',
       'Hermes Runtime Integration: runtime configuration with recorded runs (Running)',

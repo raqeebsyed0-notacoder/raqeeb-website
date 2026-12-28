@@ -82,7 +82,7 @@ export const categories: Category[] = [
     lede: 'Systems I designed, built and run. Each one starts from a business problem, not from a model: who does the work now, what it costs, and what a machine can honestly take over.',
     note: `${aiStatusCounts.Running} of these are running today, ${aiStatusCounts.Pilot} are pilots and ${aiStatusCounts.Paused} ${aiStatusCounts.Paused === 1 ? 'is' : 'are'} paused. Each card states which.`,
     seoTitle: 'AI and Automations: Agent Fleets, Automation, Integration | Raqeeb Hussain',
-    seoDescription: `${aiProjects.length} AI systems built and run by Raqeeb Hussain: agent fleet, skills library, LeadJin lead generation, OrIO operations console, approval inbox, plugin integration, runtime integration and automations.`,
+    seoDescription: `${aiProjects.length} AI systems built and run by Raqeeb Hussain: agent fleet, skills library, LeadJin lead generation, Operations & Marketing plugin, approval inbox, plugin integration, runtime integration and automations.`,
   },
   {
     id: 'products',
