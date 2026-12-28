@@ -323,7 +323,7 @@ export default function ProjectDetailPage() {
       <dialog
         ref={lightboxRef}
         aria-label="Image viewer"
-        className="fixed inset-0 m-0 h-dvh w-full max-w-none max-h-none bg-black/95 p-4 flex items-center justify-center"
+        className="fixed inset-0 m-0 h-dvh w-full max-w-none max-h-none bg-black/95 p-4 open:flex items-center justify-center"
         onClick={(e) => {
           if (e.target === e.currentTarget) setLightbox(null)
         }}
