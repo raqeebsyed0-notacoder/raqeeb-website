@@ -1,10 +1,21 @@
 import { useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import PageLayout from '../components/PageLayout'
-import { getAiProjects, getCategory, getProducts, getProjectsByCategory, presentationProjectCount, socialProjectCount } from '../data/portfolio'
+import { getAiProjects, getCategory, getProducts, getProjectsByCategory, presentationProjectCount } from '../data/portfolio'
 import type { SqueezeSlide } from '../components/ui/carousel-squeeze'
 import SqueezeCarousel from '../components/ui/carousel-squeeze'
 import { HTMLEmbedViewer } from '../components/html-embed-viewer'
+
+// Alt text names the project and its discipline on every image a category page shows.
+const DISCIPLINE_BY_CATEGORY: Record<string, string> = {
+  'brand-identity': 'brand identity',
+  presentation: 'presentation design',
+  'social-media': 'social media design',
+  websites: 'website design',
+}
+
+const disciplineOf = (category: string): string =>
+  DISCIPLINE_BY_CATEGORY[category] ?? 'design'
 
 export default function CategoryPage() {
   const { category } = useParams<{ category: string }>()
@@ -118,7 +129,7 @@ export default function CategoryPage() {
     'brand-identity': {
       hero: 'Brand identity is a system, not a logo file. A mark, a palette, a type scale, and the written rules that keep them consistent once your team starts using them.',
       groups: [
-        { label: 'Featured work', slugs: ['buyology', 'euphoria-experiences-brand'] },
+        { label: 'Featured work', slugs: designProjects.map((p) => p.slug) },
       ],
       capabilities: [
         'Logo and wordmark construction',
@@ -129,7 +140,7 @@ export default function CategoryPage() {
         'Full identity document as the deliverable, not a logo file',
       ],
       process: 'Diagnose the business and audience, define the system on one page (input, decision, output, owner), then design the system before production. The rules keep the system consistent once the client team touches them.',
-      cta: 'Two identities shipped so far: one full identity document and one wordmark with a supporting layout system. If your team needs rules it can actually follow, tell me who applies the identity and where it breaks today.',
+      cta: 'Brand work here is a system, not a logo file: identity documents and wordmarks with the layout rules that keep them consistent. If your team needs rules it can actually follow, tell me who applies the identity and where it breaks today.',
     },
     'presentation-design': {
       hero: 'A presentation carries a decision. The design job is to make the argument visible in the order the audience needs it, and to build slides that survive being read aloud, projected, or left behind as a document.',
@@ -147,12 +158,12 @@ export default function CategoryPage() {
         'Leave-behind documents that still read clearly after the meeting',
       ],
       process: 'Define the decision, the audience order and what must stay legible at distance, then design the system around evidence before argument where technical content is involved.',
-      cta: `${presentationProjectCount} presentation projects, from a 4-page deck to a 40-page corporate brochure, including a 26-page technical proposal. Tell me the decision the deck has to carry and who reads it in the room.`,
+      cta: `${presentationProjectCount} presentation projects, from a short proposal deck to a full corporate brochure, including a technical proposal. Tell me the decision the deck has to carry and who reads it in the room.`,
     },
     'social-media': {
-      hero: `Campaign creative is a constraint problem: one message, one product, one grid, and a brand that must stay recognisable after the fourth asset. ${socialProjectCount} campaigns kept as sets rather than singles.`,
+      hero: `Campaign creative is a constraint problem: one message, one product, one grid, and a brand that must stay recognisable across the set. Every campaign here is kept as a set rather than a single post.`,
       groups: [
-        { label: 'Campaign sets', slugs: ['arata', 'dot-and-key', 'euphoria-campaign', 'learnbay', 'new-herbs', 'nirmalaya', 'organic-b', 'rustic-art', 'satthwa', 'ustraa', 'editorial-posters'] },
+        { label: 'Campaign sets', slugs: designProjects.map((p) => p.slug) },
       ],
       leadSlug: 'arata',
       capabilities: [
@@ -168,7 +179,7 @@ export default function CategoryPage() {
     websites: {
       hero: 'Website work here is design and layout direction: structure, hierarchy and the visual system a build team can implement.',
       groups: [
-        { label: 'Website design and layout', slugs: ['euphoria-website', 'grc', 'marsa-atelier', 'najd-sands', 'bluefield-glass', 'ajdan-presentation'] },
+        { label: 'Website design and layout', slugs: designProjects.map((p) => p.slug) },
       ],
       leadSlug: 'euphoria-website',
       capabilities: [
@@ -205,7 +216,7 @@ export default function CategoryPage() {
   return (
     <PageLayout>
       <div className="max-w-7xl mx-auto">
-        <Link to="/projects" className="text-sm text-white/50 hover:text-white transition-colors mb-8 inline-flex items-center py-1.5">
+        <Link to="/projects" className="text-sm text-white/50 hover:text-white transition-colors mb-8 inline-flex items-center py-1.5 min-h-11">
           ← All Projects
         </Link>
 
@@ -248,7 +259,7 @@ export default function CategoryPage() {
                 type="button"
                 onClick={() => setHubViewerOpen((open) => !open)}
                 aria-expanded={hubViewerOpen}
-                className="rounded-lg border border-neutral-800 bg-neutral-950 px-4 py-2 text-xs text-white/80 hover:bg-neutral-900 transition-colors"
+                className="min-h-11 rounded-lg border border-neutral-800 bg-neutral-950 px-4 py-2 text-xs text-white/80 hover:bg-neutral-900 transition-colors"
               >
                 {hubViewerOpen ? 'Hide interactive viewer' : 'Open interactive viewer'}
               </button>
@@ -256,7 +267,7 @@ export default function CategoryPage() {
                 href={activePrimaryLink.url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-sm text-white/60 hover:text-white transition-colors underline underline-offset-4"
+                className="inline-flex min-h-11 min-w-11 items-center text-sm text-white/60 hover:text-white transition-colors underline underline-offset-4"
               >
                 Open diagram full page
               </a>
@@ -314,7 +325,7 @@ export default function CategoryPage() {
                     <div className="aspect-video overflow-hidden bg-[#090f20]">
                       <img
                         src={p.architectureCard}
-                        alt={`${p.title} product interface`}
+                        alt={`${p.title} in-house product interface`}
                         className="h-full w-full object-contain"
                         loading="lazy"
                       />
@@ -349,7 +360,7 @@ export default function CategoryPage() {
                       </h3>
                       <Link
                         to={`/projects/products/${p.slug}`}
-                        className="text-xs text-white/60 hover:text-white underline underline-offset-4"
+                        className="inline-flex min-h-11 min-w-11 items-center text-xs text-white/60 hover:text-white underline underline-offset-4"
                       >
                         Open page →
                       </Link>
@@ -395,7 +406,7 @@ export default function CategoryPage() {
                         <div className="aspect-video overflow-hidden bg-[#090f20]">
                           <img
                             src={p.architectureCard}
-                            alt={`${p.title} architecture diagram`}
+                            alt={`${p.title} AI system architecture diagram`}
                             className="h-full w-full object-contain"
                             loading="lazy"
                           />
@@ -466,7 +477,7 @@ export default function CategoryPage() {
                           <div className="aspect-video overflow-hidden bg-neutral-900">
                             <img
                               src={p.cardImage}
-                              alt={`${p.title} project cover`}
+                              alt={`${p.title} ${disciplineOf(p.category)} project cover`}
                               className="h-full w-full object-cover object-top"
                               loading="lazy"
                             />

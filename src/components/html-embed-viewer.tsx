@@ -70,7 +70,7 @@ export function HTMLEmbedViewer({ src, title, width, height }: { src: string; ti
           <span className="text-sm text-white/70">{title}</span>
           <button
             onClick={() => setIsFullscreen(false)}
-            className="px-3 py-1 text-xs text-white/70 hover:text-white border border-white/20 rounded transition"
+            className="min-h-11 min-w-11 px-3 py-1 text-xs text-white/70 hover:text-white border border-white/20 rounded transition"
           >
             ✕ Close
           </button>
@@ -100,7 +100,7 @@ export function HTMLEmbedViewer({ src, title, width, height }: { src: string; ti
       <div className="flex justify-end">
         <button
           onClick={() => setIsFullscreen(true)}
-          className="px-4 py-2 text-xs text-white/70 hover:text-white border border-white/20 rounded-lg bg-neutral-900 hover:bg-neutral-800 transition"
+          className="min-h-11 px-4 py-2 text-xs text-white/70 hover:text-white border border-white/20 rounded-lg bg-neutral-900 hover:bg-neutral-800 transition"
         >
           ⛶ Full Screen
         </button>

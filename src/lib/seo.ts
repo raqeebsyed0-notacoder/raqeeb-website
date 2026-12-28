@@ -1,6 +1,6 @@
 import { aiProjects, categories, projects, products } from '../data/portfolio'
 
-// Public origin of this hash-router SPA; every emitted URL is absolute.
+// Public origin of this SPA; every emitted URL is absolute and crawlable.
 export const SITE_ORIGIN = 'https://raqeeb-website-mu.vercel.app'
 
 // Real files under public/ — safe to use as share-card images.
@@ -22,16 +22,18 @@ export interface RouteMeta {
 }
 
 // Audited page copy: .audit-2026-11-28/report/content_main.json -> pages.* (seo_title / meta).
+const categoryCount = (id: string) => projects.filter((p) => p.category === id).length
+
 const PAGES: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Raqeeb Hussain: AI Product Builder & Commercial Operator | Agent Systems, Automation & Integration',
+    title: 'Raqeeb Hussain: Graphic Designer & AI Product Builder',
     description:
-      'AI product builder and commercial operator in Dammam, Saudi Arabia. I turn business problems into product requirements, build with AI agents against real repositories and validate the result. Work: LeadJin, Ayar, CashFlowEngine, Agent Fleet, Approval Inbox.',
+      'Graphic designer and AI product builder in Dammam, Saudi Arabia. Brand identity, visual communication, marketing collateral and campaign design alongside AI implementation, agent systems, automation and products.',
   },
   '/about': {
-    title: 'About Raqeeb Hussain: AI Product Builder & Commercial Operator in Dammam',
+    title: 'About Raqeeb Hussain: Graphic Designer & AI Product Builder',
     description:
-      'From visual communication and client-facing sales to AI product building: how Raqeeb Hussain defines requirements, directs AI coding agents and builds systems that hold up in use.',
+      'Graphic design, brand identity and visual communication with client-facing marketing and sales, then AI implementation and product building: how Raqeeb Hussain defines requirements, directs AI coding agents and ships systems that hold up in use.',
   },
   '/process': {
     title: 'How I Work: AI Implementation Process | Raqeeb Hussain',
@@ -39,14 +41,14 @@ const PAGES: Record<string, { title: string; description: string }> = {
       'Seven steps from problem to running system: diagnose, define, design, build with AI agents, integrate, verify, operate.',
   },
   '/projects': {
-    title: 'Work: AI Systems, In-House Products and Design Projects | Raqeeb Hussain',
+    title: 'Graphic Design, Brand Identity, AI Systems & Products | Raqeeb Hussain',
     description:
-      `${aiProjects.length} AI systems, ${products.length} in-house products and ${projects.length} design projects: agent fleets, tools field guides, prototypes, brand identity, presentations and campaigns.`,
+      `${projects.length} design projects (${categoryCount('brand-identity')} brand identity, ${categoryCount('presentation')} presentation, ${categoryCount('social-media')} social media, ${categoryCount('websites')} websites), ${aiProjects.length} AI systems and ${products.length} products: graphic design, brand identity, marketing, campaign creative, agent fleets, automation and tools.`,
   },
   '/resume': {
-    title: 'Resume: Raqeeb Hussain, AI Product Builder & Commercial Operator',
+    title: 'Resume: Raqeeb Hussain, Graphic Designer & AI Product Builder',
     description:
-      'Resume of Raqeeb Hussain: AI product building, agent systems, automation and integration, on a foundation of brand and communication design. Dammam, Saudi Arabia.',
+      'Resume of Raqeeb Hussain: graphic design, brand identity, visual communication and marketing, next to AI implementation, agent systems and automation. Dammam, Saudi Arabia.',
   },
 }
 
@@ -62,7 +64,7 @@ const build = (
   title,
   description,
   image: absoluteImage(imagePath),
-  url: `${SITE_ORIGIN}/#${pathname}`,
+  url: `${SITE_ORIGIN}${pathname}`,
 })
 
 const SITE_DEFAULT: RouteMeta = build(

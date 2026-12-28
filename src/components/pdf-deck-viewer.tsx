@@ -65,14 +65,14 @@ export function PDFDeckViewer({ slides, ratio = "16/9" }: PDFDeckViewerProps) {
         <div className="flex items-center gap-2">
           <button
             onClick={prev}
-            className="p-2 rounded-lg bg-neutral-900 border border-neutral-800 hover:bg-neutral-800 text-white transition"
+            className="min-h-11 min-w-11 p-2 rounded-lg bg-neutral-900 border border-neutral-800 hover:bg-neutral-800 text-white transition"
             aria-label="Previous slide"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={next}
-            className="p-2 rounded-lg bg-neutral-900 border border-neutral-800 hover:bg-neutral-800 text-white transition"
+            className="min-h-11 min-w-11 p-2 rounded-lg bg-neutral-900 border border-neutral-800 hover:bg-neutral-800 text-white transition"
             aria-label="Next slide"
           >
             <ChevronRight className="w-5 h-5" />

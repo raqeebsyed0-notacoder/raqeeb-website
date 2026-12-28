@@ -61,7 +61,7 @@ export default function AiProjectDetail({ project, categorySlug, catalogue }: Ai
       <div className="max-w-7xl mx-auto pb-16">
         <Link
           to={`/projects/${categorySlug}`}
-          className="text-sm text-white/70 hover:text-white transition-colors mb-8 inline-flex items-center py-1.5"
+          className="text-sm text-white/70 hover:text-white transition-colors mb-8 inline-flex items-center py-1.5 min-h-11"
         >
           ← Back to {categoryTitle}
         </Link>
@@ -102,7 +102,7 @@ export default function AiProjectDetail({ project, categorySlug, catalogue }: Ai
                     href={primaryDiagram.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs text-white/70 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 min-h-11 min-w-11 text-xs text-white/70 hover:text-white transition-colors"
                   >
                     Open diagram <Layers className="w-3.5 h-3.5" />
                   </a>
@@ -117,7 +117,7 @@ export default function AiProjectDetail({ project, categorySlug, catalogue }: Ai
                   type="button"
                   onClick={() => setViewerOpen((open) => !open)}
                   aria-expanded={viewerOpen}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-800 bg-neutral-950 px-4 py-2 text-xs text-white/80 hover:bg-neutral-900 transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-11 rounded-lg border border-neutral-800 bg-neutral-950 px-4 py-2 text-xs text-white/80 hover:bg-neutral-900 transition-colors"
                 >
                   <Layers className="h-3.5 w-3.5 text-red-400" />
                   {viewerOpen ? 'Hide interactive viewer' : 'Open interactive viewer'}
@@ -126,7 +126,7 @@ export default function AiProjectDetail({ project, categorySlug, catalogue }: Ai
                   href={activeDiagram.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs text-white/60 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-11 min-w-11 text-xs text-white/60 hover:text-white transition-colors"
                 >
                   Open full page <ExternalLink className="h-3.5 w-3.5" />
                 </a>

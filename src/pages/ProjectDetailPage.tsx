@@ -8,6 +8,17 @@ import AiProjectDetail from '../components/ai-project-detail'
 
 type LightboxImage = { src: string; alt: string }
 
+// Alt text names the project and its design discipline on every image.
+const DISCIPLINE_BY_CATEGORY: Record<string, string> = {
+  'brand-identity': 'brand identity',
+  presentation: 'presentation design',
+  'social-media': 'social media design',
+  websites: 'website design',
+}
+
+const disciplineOf = (category: string): string =>
+  DISCIPLINE_BY_CATEGORY[category] ?? 'design'
+
 // Editorial posters stack: a centered column where each asset is capped at
 // max-w-2xl, except wide strips (natural aspect wider than 2.5 to 1, or a
 // strip/banner filename) which span the full content width at max-w-6xl.
@@ -137,7 +148,7 @@ export default function ProjectDetailPage() {
   return (
     <PageLayout>
       <div className="max-w-7xl mx-auto">
-        <Link to={`/projects/${categorySlug}`} className="text-sm text-white/50 hover:text-white transition-colors mb-8 inline-flex items-center py-1.5">
+        <Link to={`/projects/${categorySlug}`} className="text-sm text-white/50 hover:text-white transition-colors mb-8 inline-flex items-center py-1.5 min-h-11">
           ← Back to {categoryTitle}
         </Link>
 
@@ -168,7 +179,7 @@ export default function ProjectDetailPage() {
               <div className="overflow-hidden">
                 <img
                   src={project.liveFront}
-                  alt={`${project.title} front page. Click to open the linked site`}
+                  alt={`${project.title} ${disciplineOf(project.category)} front page. Click to open the linked site`}
                   className="w-full h-auto object-cover object-top aspect-[16/10] group-hover:scale-[1.01] transition-transform duration-500"
                 />
               </div>
@@ -187,7 +198,7 @@ export default function ProjectDetailPage() {
                     href={v.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2 text-sm text-white/70 hover:text-white border border-white/20 hover:border-white/40 rounded-lg bg-neutral-900 hover:bg-neutral-800 transition"
+                    className="min-h-11 flex items-center gap-2 px-4 py-2 text-sm text-white/70 hover:text-white border border-white/20 hover:border-white/40 rounded-lg bg-neutral-900 hover:bg-neutral-800 transition"
                   >
                     {v.label} <ExternalLink className="w-3.5 h-3.5" />
                   </a>
@@ -200,7 +211,7 @@ export default function ProjectDetailPage() {
         {/* Media rendering */}
         {isPdf ? (
           <PDFDeckViewer
-            slides={project.media.map((src, i) => ({ id: i, image: src, alt: `${project.title} page ${i + 1}` }))}
+            slides={project.media.map((src, i) => ({ id: i, image: src, alt: `${project.title} ${disciplineOf(project.category)} slide ${i + 1}` }))}
             ratio={project.pdfRatio || '16/9'}
           />
         ) : isEditorialPosters ? (
@@ -209,7 +220,7 @@ export default function ProjectDetailPage() {
               <EditorialMediaItem
                 key={i}
                 src={src}
-                alt={`${project.title} page ${i + 1}`}
+                alt={`${project.title} ${disciplineOf(project.category)} page ${i + 1}`}
                 onOpen={openLightbox}
               />
             ))}
@@ -220,7 +231,7 @@ export default function ProjectDetailPage() {
               {grcRowItems.map((src, i) => (
                 <div key={i}>
                   {sequenceLabel(i)}
-                  {mediaCard(src, `${project.title} page ${i + 1}`)}
+                  {mediaCard(src, `${project.title} ${disciplineOf(project.category)} page ${i + 1}`)}
                 </div>
               ))}
             </div>
@@ -236,7 +247,7 @@ export default function ProjectDetailPage() {
             {project.media.map((src, i) => (
               <div key={i} className="mb-6 break-inside-avoid">
                 {sequenceLabel(i)}
-                {mediaCard(src, `${project.title} page ${i + 1}`)}
+                {mediaCard(src, `${project.title} ${disciplineOf(project.category)} page ${i + 1}`)}
               </div>
             ))}
           </div>
@@ -244,7 +255,7 @@ export default function ProjectDetailPage() {
           <div className="mx-auto grid w-full max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2">
             {project.media.map((src, i) => (
               <div key={i}>
-                {mediaCard(src, `${project.title} page ${i + 1}`)}
+                {mediaCard(src, `${project.title} ${disciplineOf(project.category)} page ${i + 1}`)}
               </div>
             ))}
           </div>
@@ -252,7 +263,7 @@ export default function ProjectDetailPage() {
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-6">
             {project.media.map((src, i) => (
               <div key={i} className="mb-6 break-inside-avoid">
-                {mediaCard(src, `${project.title} page ${i + 1}`)}
+                {mediaCard(src, `${project.title} ${disciplineOf(project.category)} page ${i + 1}`)}
               </div>
             ))}
           </div>
@@ -339,7 +350,7 @@ export default function ProjectDetailPage() {
           type="button"
           onClick={() => setLightbox(null)}
           aria-label="Close image viewer"
-          className="absolute right-4 top-4 z-10 rounded-full border border-white/25 bg-neutral-900 p-2.5 text-white transition hover:bg-neutral-800"
+          className="absolute right-4 top-4 z-10 min-h-11 min-w-11 rounded-full border border-white/25 bg-neutral-900 p-2.5 text-white transition hover:bg-neutral-800"
         >
           <X className="h-6 w-6" />
         </button>

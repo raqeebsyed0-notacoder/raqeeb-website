@@ -35,7 +35,9 @@ export default function RouteMeta() {
       canonical.rel = 'canonical'
       document.head.appendChild(canonical)
     }
-    // Hash-router SPA: the real per-route address is the hash URL, so canonical is origin/#pathname.
+    // BrowserRouter SPA: the real per-route address is the path, so canonical is
+    // origin + pathname. The hash form (#/path) is gone; old hash links redirect
+    // to the path through App.tsx's HashLinkRedirect.
     canonical.href = meta.url
   }, [pathname])
 
