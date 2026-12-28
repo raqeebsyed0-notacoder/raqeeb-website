@@ -243,7 +243,7 @@ export const aiProjects: AiProject[] = [
     ],
     contribution: 'Workflow design, the scheduling and triage discipline, and the failure handling.',
     verified: 'All scheduled jobs in the registry are paused, none is enabled, and none has a next run: the scheduler was stopped by decision, not by failure.',
-    limits: 'Paused. Nothing is running on a schedule today. Any page copy that says otherwise is wrong, and the fix is to show the state honestly.',
+    limits: 'Paused. Nothing is running on a schedule today.',
     status: 'Paused',
     role: 'Automation design & monitoring',
     stack: ['Hermes Agent', 'Cron', 'Paperclip', 'MCP'],
