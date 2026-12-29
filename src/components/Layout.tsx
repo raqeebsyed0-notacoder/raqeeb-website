@@ -103,7 +103,7 @@ export function Navbar() {
       ref={menuRef}
       id="mobile-menu"
       tabIndex={-1}
-      className={`fixed inset-0 z-50 overflow-y-auto bg-black/95 backdrop-blur-md flex flex-col transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed inset-0 z-50 overflow-y-auto bg-black/95 backdrop-blur-md text-white flex flex-col transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
       }`}
       inert={!menuOpen}
